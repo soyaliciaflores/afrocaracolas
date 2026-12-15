@@ -7,10 +7,12 @@ import { LANG_TAGS, SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 
 interface Props {
   title: string;
-  description?: string;
+  /** Si viene vacía (null desde Sanity), se usa la descripción del sitio. */
+  description?: string | null;
   image?: ImageMetadata | string;
 }
-const { title, description = SITE_DESCRIPTION, image } = Astro.props;
+const { title, image } = Astro.props;
+const description = Astro.props.description || SITE_DESCRIPTION;
 const pageTitle = title === SITE_TITLE ? SITE_TITLE : `${title} · ${SITE_TITLE}`;
 const lang = LANG_TAGS[Astro.currentLocale ?? 'es'] ?? 'es-MX';
 ---
