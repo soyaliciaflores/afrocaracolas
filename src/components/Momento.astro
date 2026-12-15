@@ -1,28 +1,69 @@
 ---
-// Un momento de la línea del tiempo: año, día, título, resumen y eje.
+// Un momento de la línea del tiempo: año, día, título, resumen y ejes.
 // Va dentro de un <ol>. La fecha es la del evento (fechaEvento, sin hora).
+//   horizontal: punto y año con línea de color debajo (Inicio, En el tiempo).
+//   vertical: año grande y línea corta a la izquierda, texto a la derecha (página de un eje).
+import ChipEje from './ChipEje.astro';
 import { anio, diaYMes } from '../lib/formato';
 import type { NotaResumen } from '../lib/queries';
 
 interface Props {
   momento: NotaResumen & { fecha: string };
-  /** Color de la línea bajo el año y del punto (el del eje, o mango si no tiene). */
+  /** Color de la línea bajo el año y del punto (el del primer eje, o mango si no tiene). */
   color: string;
+  /** Muestra las etiquetas de sus ejes (en la página de un eje no hace falta). */
   mostrarEje?: boolean;
+  variante?: 'horizontal' | 'vertical';
 }
-const { momento: m, color, mostrarEje = true } = Astro.props;
+const { momento: m, color, mostrarEje = true, variante = 'horizontal' } = Astro.props;
+const ejes = mostrarEje ? m.ejes : [];
 ---
 
-<li class="momento" style={`--m-color: ${color}`}>
-  <span class="punto" aria-hidden="true"></span>
-  <p class="anio">
-    <time datetime={m.fecha.slice(0, 10)}>{anio(m.fecha)}</time>
-  </p>
-  <p class="etiqueta fecha">{diaYMes(m.fecha)}</p>
-  <h3>{m.titulo}</h3>
-  {m.resumen && <p class="resumen">{m.resumen}</p>}
-  {mostrarEje && m.eje && <p class="eje">Eje · {m.eje.nombre}</p>}
-</li>
+{
+  variante === 'vertical' ? (
+    <li class="momento momento--vertical" style={`--m-color: ${color}`}>
+      <div class="cuando">
+        <p class="anio">
+          <time datetime={m.fecha.slice(0, 10)}>{anio(m.fecha)}</time>
+        </p>
+        <span class="raya" aria-hidden="true" />
+        <p class="etiqueta fecha">{diaYMes(m.fecha)}</p>
+      </div>
+      <div class="que">
+        <h3>{m.titulo}</h3>
+        {m.resumen && <p class="resumen">{m.resumen}</p>}
+        {ejes.length > 0 && (
+          <ul class="ejes" aria-label="Ejes">
+            {ejes.map((e) => (
+              <li>
+                <ChipEje eje={e} />
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </li>
+  ) : (
+    <li class="momento" style={`--m-color: ${color}`}>
+      <span class="punto" aria-hidden="true" />
+      <p class="anio anio--subrayado">
+        <time datetime={m.fecha.slice(0, 10)}>{anio(m.fecha)}</time>
+      </p>
+      <p class="etiqueta fecha">{diaYMes(m.fecha)}</p>
+      <h3>{m.titulo}</h3>
+      {m.resumen && <p class="resumen">{m.resumen}</p>}
+      {ejes.length > 0 && (
+        <ul class="ejes" aria-label="Ejes">
+          {ejes.map((e) => (
+            <li>
+              <ChipEje eje={e} />
+            </li>
+          ))}
+        </ul>
+      )}
+    </li>
+  )
+}
 
 <style>
   .momento {
@@ -43,6 +84,8 @@ const { momento: m, color, mostrarEje = true } = Astro.props;
     font-weight: 800;
     font-size: 34px;
     line-height: 1;
+  }
+  .anio--subrayado {
     padding-bottom: var(--space-2);
     border-bottom: 4px solid var(--m-color);
     align-self: flex-start;
@@ -59,8 +102,51 @@ const { momento: m, color, mostrarEje = true } = Astro.props;
     font-size: var(--font-size-sm);
     color: var(--color-gris-texto);
   }
-  .eje {
-    font-size: var(--font-size-sm);
-    font-weight: 700;
+  .ejes {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  /* ── Vertical ── */
+  .momento--vertical {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: var(--space-4) 40px;
+    padding-block: 28px;
+    border-top: 2px solid var(--color-linea);
+  }
+  .momento--vertical:last-child {
+    border-bottom: 2px solid var(--color-linea);
+  }
+  .cuando {
+    flex: 0 0 180px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .momento--vertical .anio {
+    font-size: 40px;
+  }
+  .raya {
+    width: 48px;
+    height: 6px;
+    background: var(--m-color);
+  }
+  .que {
+    flex: 1 1 480px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+  .momento--vertical h3 {
+    font-size: clamp(22px, 3vw, 26px);
+  }
+  .momento--vertical .resumen {
+    font-size: inherit;
   }
 </style>

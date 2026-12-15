@@ -18,9 +18,11 @@ const { publicaciones, instagram, titulo = 'Desde territorio · lo más reciente
 const REDES = { instagram: 'Instagram', facebook: 'Facebook', tiktok: 'TikTok' } as const;
 const NEUTRO = { color: 'var(--color-negro-2)', colorTexto: 'var(--color-blanco)' };
 
+// El color de la publicación es el de su primer eje.
 const pubs = publicaciones.slice(0, 4).map((p) => ({
   ...p,
-  tono: p.eje ? colorEje(p.eje.slug) : NEUTRO,
+  tono: p.ejes[0] ? colorEje(p.ejes[0].slug) : NEUTRO,
+  ejes: p.ejes.map((e) => ({ ...e, ...colorEje(e.slug) })),
   detalle: [fechaLarga(p.fecha), p.lugar].filter(Boolean).join(' · '),
 }));
 ---
@@ -103,18 +105,18 @@ const pubs = publicaciones.slice(0, 4).map((p) => ({
           pubs.map((p, i) => (
             <article class="tarjeta" data-pub={i} hidden={i !== 0}>
               <div class="chips">
-                {p.eje && (
-                  <span class="chip" style={`background: ${p.tono.color}; color: ${p.tono.colorTexto}`}>
-                    Eje · {p.eje.nombre}
+                {p.ejes.map((e) => (
+                  <span class="chip" style={`background: ${e.color}; color: ${e.colorTexto}`}>
+                    Eje · {e.nombre}
                   </span>
-                )}
+                ))}
                 <span class="chip chip-gris">{p.detalle}</span>
               </div>
               <h3>{p.titulo}</h3>
               {p.texto && <p class="texto">{p.texto}</p>}
               <div class="acciones">
-                {p.eje && p.proyecto && (
-                  <a class="boton" href={`/ejes/${p.eje.slug}/${p.proyecto.slug}`}>
+                {p.proyecto && (
+                  <a class="boton" href={`/ejes/${p.proyecto.eje}/${p.proyecto.slug}`}>
                     Conoce el proyecto
                   </a>
                 )}

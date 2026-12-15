@@ -10,8 +10,12 @@ interface Props {
   titulo?: string;
   /** Enlace a la línea del tiempo completa. `null` lo oculta. */
   enlace?: { href: string; texto: string } | null;
-  /** Muestra «Eje · …» debajo de cada momento (en la página de un eje no hace falta). */
+  /** Muestra las etiquetas de los ejes de cada momento (en la página de un eje no hace falta). */
   mostrarEje?: boolean;
+  /** horizontal: en fila, con riel (Inicio). vertical: lista de arriba abajo (página de un eje). */
+  variante?: 'horizontal' | 'vertical';
+  /** Color fijo para todas las marcas (en la página de un eje, el de ese eje). */
+  color?: string;
 }
 const {
   momentos,
@@ -19,12 +23,14 @@ const {
   titulo = 'El camino que hemos andado',
   enlace = { href: '/en-el-tiempo', texto: 'Ver la línea del tiempo completa' },
   mostrarEje = true,
+  variante = 'horizontal',
+  color,
 } = Astro.props;
 
-// Sin eje, el momento va en mango.
+// La marca toma el color del primer eje del momento; sin eje, va en mango.
 const lista = momentos
-  .filter((m) => m.fecha)
-  .map((m) => ({ ...m, color: m.eje ? colorEje(m.eje.slug).color : 'var(--color-mango)' }));
+  .filter((m): m is NotaResumen & { fecha: string } => Boolean(m.fecha))
+  .map((m) => ({ ...m, color: color ?? (m.ejes[0] ? colorEje(m.ejes[0].slug).color : 'var(--color-mango)') }));
 ---
 
 <section class="seccion tiempo" aria-labelledby="tiempo-titulo">
@@ -41,11 +47,11 @@ const lista = momentos
       lista.length === 0 ? (
         <Marcador texto="Momentos de la línea del tiempo: márcalos en Notas y momentos" />
       ) : (
-        <div class="linea">
-          <div class="riel" aria-hidden="true" />
+        <div class:list={['linea', `linea--${variante}`]}>
+          {variante === 'horizontal' && <div class="riel" aria-hidden="true" />}
           <ol>
             {lista.map((m) => (
-              <Momento momento={m} color={m.color} mostrarEje={mostrarEje} />
+              <Momento momento={m} color={m.color} mostrarEje={mostrarEje} variante={variante} />
             ))}
           </ol>
         </div>
@@ -90,7 +96,12 @@ const lista = momentos
     height: 4px;
     background: var(--color-linea);
   }
-  ol {
+  .linea--vertical ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .linea--horizontal ol {
     position: relative;
     margin: 0;
     padding: 0;

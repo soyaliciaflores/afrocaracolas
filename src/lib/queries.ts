@@ -40,6 +40,8 @@ export interface EjeResumen {
 
 export interface Eje extends EjeResumen {
   descripcion?: Bloques;
+  /** Frase de la colectiva para «Por qué este eje». */
+  fraseDestacada?: { texto?: string; fuente?: string };
   galeria: Imagen[];
   /** Momentos de la línea del tiempo de este eje, del más antiguo al más reciente. */
   momentos: NotaResumen[];
@@ -51,6 +53,13 @@ export interface EjeRef {
   nombre: string;
 }
 
+/** Proyecto enlazado desde una nota o publicación, con el slug de su eje para armar la URL. */
+export interface ProyectoRef {
+  slug: string;
+  nombre: string;
+  eje: string;
+}
+
 export interface ProyectoResumen {
   _id: string;
   slug: string;
@@ -59,6 +68,8 @@ export interface ProyectoResumen {
   resumen?: string;
   fotoPrincipal?: Imagen;
   eje: EjeRef;
+  /** Si tiene al menos un PDF para descargar. */
+  tieneDescargables: boolean;
 }
 
 export interface Proyecto extends ProyectoResumen {
@@ -87,8 +98,9 @@ export interface NotaResumen {
   resumen?: string;
   tipo: 'noticia' | 'momento' | 'archivoHistorico';
   imagen?: Imagen;
-  eje?: EjeRef;
-  proyecto?: { slug: string; nombre: string };
+  /** Ejes de la nota; el primero da el color en la línea del tiempo. */
+  ejes: EjeRef[];
+  proyecto?: ProyectoRef;
 }
 
 export interface Nota extends NotaResumen {
@@ -106,8 +118,9 @@ export interface PublicacionRedes {
   lugar?: string;
   portada?: Imagen;
   video?: string;
-  eje?: EjeRef;
-  proyecto?: { slug: string; nombre: string };
+  /** Ejes de la publicación; el primero da el color. */
+  ejes: EjeRef[];
+  proyecto?: ProyectoRef;
 }
 
 export interface Integrante {
@@ -174,6 +187,15 @@ const galeria = `"galeria": coalesce(galeria[]${imagen('')}, [])`;
 
 const ejeRef = `"eje": eje->{ "slug": slug.current, "nombre": ${l('nombre')} }`;
 
+// Lista de ejes de una nota o publicación, en el orden del Studio (sin referencias rotas).
+const ejesRef = `"ejes": coalesce(ejes[defined(@->slug.current)]->{ "slug": slug.current, "nombre": ${l('nombre')} }, [])`;
+
+// Proyecto de una nota o publicación. Solo si su eje existe, para poder armar la URL.
+const proyectoRef = `"proyecto": select(defined(proyecto->eje->slug.current) => proyecto->{ "slug": slug.current, "nombre": ${l('nombre')}, "eje": eje->slug.current })`;
+
+// Las publicaciones marcadas «Ocultar del sitio» no aparecen en ninguna parte.
+const publicacionVisible = '_type == "publicacionRedes" && ocultarDelSitio != true';
+
 const proyectoResumen = `{
   _id,
   "slug": slug.current,
@@ -181,7 +203,8 @@ const proyectoResumen = `{
   estado,
   "resumen": ${l('resumen')},
   "fotoPrincipal": ${imagen('fotoPrincipal')},
-  ${ejeRef}
+  ${ejeRef},
+  "tieneDescargables": count(descargables[defined(archivo.asset)]) > 0
 }`;
 
 // Fecha del evento (date). Las notas viejas sin fechaEvento usan publishedAt.
@@ -204,8 +227,8 @@ const notaCampos = `
     "lqip": asset->metadata.lqip,
     "alt": coalesce(altText, "")
   },
-  ${ejeRef},
-  "proyecto": proyecto->{ "slug": slug.current, "nombre": ${l('nombre')} }
+  ${ejesRef},
+  ${proyectoRef}
 `;
 
 const notaResumen = `{${notaCampos}}`;
@@ -220,8 +243,8 @@ const publicacion = `{
   "lugar": ${l('lugar')},
   "portada": ${imagen('portada')},
   "video": video.asset->url,
-  ${ejeRef},
-  "proyecto": proyecto->{ "slug": slug.current, "nombre": ${l('nombre')} }
+  ${ejesRef},
+  ${proyectoRef}
 }`;
 
 const ejeResumen = `
@@ -266,9 +289,10 @@ export function getEje(slug: string, lang: Lang = 'es') {
     `*[_type == "eje" && slug.current == $slug][0]{
       ${ejeResumen},
       "descripcion": ${l('descripcion')},
+      "fraseDestacada": select(defined(fraseDestacada.texto.es) => fraseDestacada{ "texto": ${l('texto')}, "fuente": ${l('fuente')} }),
       ${galeria},
-      "momentos": *[_type == "nota" && enLineaDelTiempo == true && eje._ref == ^._id && defined(${fechaNota})] | order(${fechaNota} asc) ${notaResumen},
-      "publicaciones": *[_type == "publicacionRedes" && eje._ref == ^._id] | order(fecha desc)[0...8] ${publicacion}
+      "momentos": *[_type == "nota" && enLineaDelTiempo == true && ^._id in ejes[]._ref && defined(${fechaNota})] | order(${fechaNota} asc) ${notaResumen},
+      "publicaciones": *[${publicacionVisible} && ^._id in ejes[]._ref] | order(fecha desc)[0...8] ${publicacion}
     }`,
     { slug, lang },
   );
@@ -314,7 +338,7 @@ export function getProyecto(ejeSlug: string, slug: string, lang: Lang = 'es') {
       "destacado": coalesce(destacado, false),
       ${ejeRef},
       "notas": *[_type == "nota" && proyecto._ref == ^._id] | order(${fechaNota} desc) ${notaResumen},
-      "publicaciones": *[_type == "publicacionRedes" && proyecto._ref == ^._id] | order(fecha desc) ${publicacion}
+      "publicaciones": *[${publicacionVisible} && proyecto._ref == ^._id] | order(fecha desc) ${publicacion}
     }`,
     { ejeSlug, slug, lang },
   );
@@ -359,7 +383,7 @@ export async function getMomentosRecientes(limite = 4, lang: Lang = 'es') {
 
 /** Publicaciones de redes más recientes (Inicio). */
 export function getPublicacionesRedes(limite = 8, lang: Lang = 'es') {
-  return fetch<PublicacionRedes[]>(`*[_type == "publicacionRedes"] | order(fecha desc)[0...$limite] ${publicacion}`, {
+  return fetch<PublicacionRedes[]>(`*[${publicacionVisible}] | order(fecha desc)[0...$limite] ${publicacion}`, {
     limite,
     lang,
   });
