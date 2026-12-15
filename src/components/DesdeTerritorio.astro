@@ -1,18 +1,19 @@
 ---
 import { Image } from 'astro:assets';
-import logo from '../../assets/logo.jpeg';
-import ImagenSanity from '../ImagenSanity.astro';
-import Marcador from '../Marcador.astro';
-import { colorEje } from '../../data/ejes';
-import { fechaDeDia } from '../../lib/formato';
-import type { PublicacionRedes } from '../../lib/queries';
-import { urlImagen } from '../../lib/sanity';
+import logo from '../assets/logo.jpeg';
+import ImagenSanity from './ImagenSanity.astro';
+import Marcador from './Marcador.astro';
+import { colorEje } from '../data/ejes';
+import { fechaLarga } from '../lib/formato';
+import type { PublicacionRedes } from '../lib/queries';
+import { urlImagen } from '../lib/sanity';
 
 interface Props {
   publicaciones: PublicacionRedes[];
   instagram?: string;
+  titulo?: string;
 }
-const { publicaciones, instagram } = Astro.props;
+const { publicaciones, instagram, titulo = 'Desde territorio · lo más reciente' } = Astro.props;
 
 const REDES = { instagram: 'Instagram', facebook: 'Facebook', tiktok: 'TikTok' } as const;
 const NEUTRO = { color: 'var(--color-negro-2)', colorTexto: 'var(--color-blanco)' };
@@ -20,7 +21,7 @@ const NEUTRO = { color: 'var(--color-negro-2)', colorTexto: 'var(--color-blanco)
 const pubs = publicaciones.slice(0, 4).map((p) => ({
   ...p,
   tono: p.eje ? colorEje(p.eje.slug) : NEUTRO,
-  detalle: [fechaDeDia(p.fecha), p.lugar].filter(Boolean).join(' · '),
+  detalle: [fechaLarga(p.fecha), p.lugar].filter(Boolean).join(' · '),
 }));
 ---
 
@@ -80,7 +81,7 @@ const pubs = publicaciones.slice(0, 4).map((p) => ({
 
     <div class="contenido">
       <div class="cabecera">
-        <h2 id="territorio-titulo" class="etiqueta">Desde territorio · lo más reciente</h2>
+        <h2 id="territorio-titulo" class="etiqueta">{titulo}</h2>
         {
           instagram && (
             <a class="seguir" href={instagram}>

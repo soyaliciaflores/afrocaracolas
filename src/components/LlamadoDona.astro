@@ -1,15 +1,24 @@
 ---
-// Textos fijos de la referencia de diseño aprobada (docs/diseno/inicio-referencia.html).
+// Llamado a donar en coral: cierra Inicio, Ejes, cada eje y cada proyecto.
+// Textos por defecto de la referencia de diseño aprobada (docs/diseno/inicio-referencia.html).
+// Gema los revisará; en el Bloque 6 pasan a Sanity.
+interface Props {
+  titulo?: string;
+  /** Texto debajo del título. `null` lo oculta. */
+  texto?: string | null;
+}
+
+const {
+  titulo = 'Sostén el trabajo de las Afrocaracolas',
+  texto = 'Tu donativo llega a las comunidades de Afropulco y la Costa Chica. También puedes apoyar con una alianza, en especie o con tu tiempo.',
+} = Astro.props;
 ---
 
 <section class="seccion seccion--clara llamado" aria-labelledby="llamado-titulo">
   <div class="contenedor fila">
     <div class="texto">
-      <h2 id="llamado-titulo" class="titulo-seccion">Sostén el trabajo de las Afrocaracolas</h2>
-      <p>
-        Tu donativo llega a las comunidades de Afropulco y la Costa Chica. También puedes apoyar con una alianza, en
-        especie o con tu tiempo.
-      </p>
+      <h2 id="llamado-titulo" class="titulo-seccion">{titulo}</h2>
+      {texto && <p>{texto}</p>}
     </div>
     <div class="botones">
       <a class="boton" href="/dona">Dona</a>

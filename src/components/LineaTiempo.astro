@@ -1,13 +1,25 @@
 ---
-import Marcador from '../Marcador.astro';
-import { colorEje } from '../../data/ejes';
-import { anio, diaYMes } from '../../lib/formato';
-import type { NotaResumen } from '../../lib/queries';
+import Marcador from './Marcador.astro';
+import { colorEje } from '../data/ejes';
+import Momento from './Momento.astro';
+import type { NotaResumen } from '../lib/queries';
 
 interface Props {
   momentos: NotaResumen[];
+  etiqueta?: string;
+  titulo?: string;
+  /** Enlace a la línea del tiempo completa. `null` lo oculta. */
+  enlace?: { href: string; texto: string } | null;
+  /** Muestra «Eje · …» debajo de cada momento (en la página de un eje no hace falta). */
+  mostrarEje?: boolean;
 }
-const { momentos } = Astro.props;
+const {
+  momentos,
+  etiqueta = 'Afrocaracolas en el tiempo',
+  titulo = 'El camino que hemos andado',
+  enlace = { href: '/en-el-tiempo', texto: 'Ver la línea del tiempo completa' },
+  mostrarEje = true,
+} = Astro.props;
 
 // Sin eje, el momento va en mango.
 const lista = momentos
@@ -19,10 +31,10 @@ const lista = momentos
   <div class="contenedor">
     <div class="encabezado">
       <div class="encabezado-texto">
-        <p class="etiqueta">Afrocaracolas en el tiempo</p>
-        <h2 id="tiempo-titulo" class="titulo-seccion">El camino que hemos andado</h2>
+        <p class="etiqueta">{etiqueta}</p>
+        <h2 id="tiempo-titulo" class="titulo-seccion">{titulo}</h2>
       </div>
-      <a class="ver-todo" href="/en-el-tiempo">Ver la línea del tiempo completa</a>
+      {enlace && <a class="ver-todo" href={enlace.href}>{enlace.texto}</a>}
     </div>
 
     {
@@ -33,16 +45,7 @@ const lista = momentos
           <div class="riel" aria-hidden="true" />
           <ol>
             {lista.map((m) => (
-              <li style={`--m-color: ${m.color}`}>
-                <span class="punto" aria-hidden="true" />
-                <p class="anio">
-                  <time datetime={m.fecha}>{anio(m.fecha!)}</time>
-                </p>
-                <p class="etiqueta fecha">{diaYMes(m.fecha!)}</p>
-                <h3>{m.titulo}</h3>
-                {m.resumen && <p class="resumen">{m.resumen}</p>}
-                {m.eje && <p class="eje">Eje · {m.eje.nombre}</p>}
-              </li>
+              <Momento momento={m} color={m.color} mostrarEje={mostrarEje} />
             ))}
           </ol>
         </div>
@@ -95,44 +98,6 @@ const lista = momentos
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
     gap: 28px;
-  }
-  li {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
-  }
-  .punto {
-    width: 26px;
-    height: 26px;
-    background: var(--m-color);
-    border: 4px solid var(--color-negro);
-    outline: 2px solid var(--m-color);
-  }
-  /* El año va en blanco: algunos colores de eje no llegan a 4.5:1 sobre negro. */
-  .anio {
-    font-family: var(--font-display);
-    font-weight: 800;
-    font-size: 34px;
-    line-height: 1;
-    padding-bottom: var(--space-2);
-    border-bottom: 4px solid var(--m-color);
-    align-self: flex-start;
-  }
-  .fecha {
-    color: #bdb3bf;
-    letter-spacing: 0.08em;
-  }
-  h3 {
-    font-size: 22px;
-    line-height: 1.15;
-  }
-  .resumen {
-    font-size: var(--font-size-sm);
-    color: var(--color-gris-texto);
-  }
-  .eje {
-    font-size: var(--font-size-sm);
-    font-weight: 700;
   }
   /* En una columna el riel horizontal ya no tiene sentido. */
   @media (max-width: 520px) {
