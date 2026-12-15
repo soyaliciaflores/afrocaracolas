@@ -1,0 +1,61 @@
+---
+// «Otros ejes»: los demás ejes como chips de su color.
+import ChipEje from './ChipEje.astro';
+import type { EjeResumen } from '../lib/queries';
+
+interface Props {
+  ejes: Pick<EjeResumen, 'slug' | 'nombre'>[];
+  /** Slug del eje actual, que no se muestra. */
+  actual: string;
+}
+const { ejes, actual } = Astro.props;
+const otros = ejes.filter((e) => e.slug !== actual);
+---
+
+{
+  otros.length > 0 && (
+    <section class="seccion otros" aria-labelledby="otros-titulo">
+      <div class="contenedor">
+        <h2 id="otros-titulo" class="etiqueta">
+          Otros ejes
+        </h2>
+        <ul>
+          {otros.map((e) => (
+            <li>
+              <ChipEje eje={e} href={`/ejes/${e.slug}`} tamano="grande" />
+            </li>
+          ))}
+        </ul>
+        <a class="todos" href="/ejes">
+          Ver todos los ejes
+        </a>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .otros > .contenedor {
+    padding-block: var(--space-8);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+  h2 {
+    font-family: var(--font-body);
+    font-size: var(--font-size-etiqueta);
+    color: var(--color-mango);
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+  .todos {
+    align-self: flex-start;
+    font-weight: 700;
+  }
+</style>

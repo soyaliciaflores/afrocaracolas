@@ -1,0 +1,71 @@
+---
+// Galería de fotos con marco negro y pie de foto opcional. No se muestra si está vacía.
+import ImagenSanity from './ImagenSanity.astro';
+import type { Imagen } from '../lib/queries';
+
+interface Props {
+  imagenes: Imagen[];
+  titulo?: string;
+  id?: string;
+}
+const { imagenes, titulo = 'Galería', id = 'galeria-titulo' } = Astro.props;
+---
+
+{
+  imagenes.length > 0 && (
+    <section class="seccion galeria" aria-labelledby={id}>
+      <div class="contenedor">
+        <h2 id={id} class="titulo-seccion">
+          {titulo}
+        </h2>
+        <ul>
+          {imagenes.map((img) => (
+            <li>
+              <figure>
+                <ImagenSanity
+                  imagen={img}
+                  proporcion={4 / 3}
+                  sizes="(min-width: 1240px) 390px, (min-width: 720px) 45vw, 100vw"
+                  anchos={[360, 560, 780, 1000]}
+                />
+                {img.pie && <figcaption>{img.pie}</figcaption>}
+              </figure>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .galeria .contenedor {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+    gap: var(--space-5);
+  }
+  figure {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+  figure :global(img) {
+    width: 100%;
+    height: auto;
+    border: var(--borde-foto);
+    outline: 2px solid var(--color-linea);
+  }
+  figcaption {
+    font-size: var(--font-size-sm);
+    color: var(--color-gris-texto);
+  }
+</style>

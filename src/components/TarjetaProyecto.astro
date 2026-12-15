@@ -1,0 +1,126 @@
+---
+// Tarjeta de proyecto: foto, estado, nombre y resumen. Toda la tarjeta enlaza a la ficha.
+import ChipEstado from './ChipEstado.astro';
+import ImagenSanity from './ImagenSanity.astro';
+import Marcador from './Marcador.astro';
+import { colorEje } from '../data/ejes';
+import type { ProyectoResumen } from '../lib/queries';
+
+interface Props {
+  proyecto: ProyectoResumen;
+  /** Nivel del título según la página. */
+  nivel?: 'h2' | 'h3';
+}
+const { proyecto: p, nivel = 'h3' } = Astro.props;
+const { color, colorTexto } = colorEje(p.eje.slug);
+const Titulo = nivel;
+---
+
+<article class="tarjeta-proyecto" style={`--e-color: ${color}; --e-tinta: ${colorTexto}`}>
+  <div class="foto">
+    {
+      p.fotoPrincipal ? (
+        <ImagenSanity
+          imagen={p.fotoPrincipal}
+          proporcion={4 / 3}
+          sizes="(min-width: 1240px) 380px, (min-width: 720px) 45vw, 100vw"
+          anchos={[360, 560, 760, 960]}
+        />
+      ) : (
+        <Marcador texto="Foto del proyecto: súbela en el Studio" proporcion="4 / 3" fondo="var(--e-color)" tinta="var(--e-tinta)" />
+      )
+    }
+  </div>
+  <div class="cuerpo">
+    <ChipEstado estado={p.estado} />
+    <Titulo class="nombre">
+      <a href={`/ejes/${p.eje.slug}/${p.slug}`}>{p.nombre}</a>
+    </Titulo>
+    {
+      p.resumen ? (
+        <p class="resumen">{p.resumen}</p>
+      ) : (
+        <Marcador texto="Resumen del proyecto: cárgalo en el Studio" fondo="#f1eef2" tinta="var(--color-negro)" />
+      )
+    }
+    <span class="ver" aria-hidden="true">
+      Conoce el proyecto
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 12h14M13 6l6 6-6 6" />
+      </svg>
+    </span>
+  </div>
+</article>
+
+<style>
+  .tarjeta-proyecto {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: var(--color-blanco);
+    color: var(--color-negro);
+    border: 4px solid var(--color-negro);
+    box-shadow: var(--sombra-solida) var(--e-color);
+    margin: 0 10px 10px 0;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .tarjeta-proyecto:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: 13px 13px 0 var(--e-color);
+  }
+  /* El foco se marca en toda la tarjeta. */
+  .tarjeta-proyecto:has(a:focus-visible) {
+    outline: 3px solid var(--color-foco);
+    outline-offset: 4px;
+  }
+  .tarjeta-proyecto a:focus-visible {
+    outline: none;
+  }
+  .foto {
+    border-bottom: 4px solid var(--color-negro);
+    background: var(--e-color);
+  }
+  .foto :global(img) {
+    width: 100%;
+    height: auto;
+  }
+  .cuerpo {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+    padding: var(--space-5);
+  }
+  .nombre {
+    font-size: clamp(22px, 2.6vw, 28px);
+    line-height: 1.1;
+    hyphens: auto;
+  }
+  .nombre a {
+    color: inherit;
+    text-decoration: none;
+  }
+  /* El enlace cubre toda la tarjeta. */
+  .nombre a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  .tarjeta-proyecto:hover .nombre a {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .resumen {
+    font-size: var(--font-size-sm);
+    color: #3a3245;
+  }
+  .ver {
+    margin-top: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-weight: 700;
+    font-size: var(--font-size-sm);
+  }
+</style>
