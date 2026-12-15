@@ -11,6 +11,7 @@ import RutaNavegacion from '../../../components/RutaNavegacion.astro';
 import TarjetaProyecto from '../../../components/TarjetaProyecto.astro';
 import TextoEnriquecido from '../../../components/TextoEnriquecido.astro';
 import { colorEje } from '../../../data/ejes';
+import { cuantosProyectos } from '../../../lib/formato';
 import { getAjustes, getEje, getEjes, type EjeResumen } from '../../../lib/queries';
 import { urlImagen } from '../../../lib/sanity';
 
@@ -32,6 +33,7 @@ if (!eje) throw new Error(`No se encontró el eje ${resumen.slug} en Sanity.`);
 
 const { color, colorTexto } = colorEje(eje.slug);
 const imagenRedes = eje.fotoPrincipal ? urlImagen(eje.fotoPrincipal, 1200, 630) : undefined;
+const frase = eje.fraseDestacada?.texto ? eje.fraseDestacada : undefined;
 ---
 
 <BaseLayout title={eje.nombre} description={eje.descripcionCorta} image={imagenRedes}>
@@ -40,7 +42,10 @@ const imagenRedes = eje.fotoPrincipal ? urlImagen(eje.fotoPrincipal, 1200, 630) 
       <RutaNavegacion pasos={[{ texto: 'Ejes de trabajo', href: '/ejes' }, { texto: eje.nombre }]} />
       <div class="fila">
         <div class="texto">
-          <p class="etiqueta">Eje {eje.orden} de {ejes.length}</p>
+          <ul class="chips">
+            <li class="chip chip--negro">Eje {eje.orden} de {ejes.length}</li>
+            <li class="chip chip--blanco">{cuantosProyectos(eje.proyectos.length)}</li>
+          </ul>
           <div>
             <h1 id="eje-titulo">{eje.nombre}</h1>
             {eje.nombreCompleto && <p class="completo">{eje.nombreCompleto}</p>}
@@ -52,6 +57,12 @@ const imagenRedes = eje.fotoPrincipal ? urlImagen(eje.fotoPrincipal, 1200, 630) 
               <Marcador texto="Descripción corta del eje: cárgala en el Studio" fondo="var(--color-negro)" />
             )
           }
+          <div class="botones">
+            <a class="boton" href="#proyectos">Ver proyectos</a>
+            <a class="boton" href="#apoya-eje" style="--b-fondo: var(--color-blanco); --b-tinta: var(--color-negro)">
+              Apoya este eje
+            </a>
+          </div>
         </div>
         <div class="foto">
           {
@@ -71,24 +82,45 @@ const imagenRedes = eje.fotoPrincipal ? urlImagen(eje.fotoPrincipal, 1200, 630) 
     </div>
   </section>
 
-  <section class="seccion descripcion" aria-labelledby="descripcion-titulo">
-    <div class="contenedor">
-      <h2 id="descripcion-titulo" class="etiqueta">De qué trata</h2>
+  <section class="seccion porque" aria-labelledby="porque-titulo">
+    <div class:list={['contenedor', { 'con-frase': frase }]}>
+      <div class="descripcion">
+        <div class="encabezado">
+          <p class="etiqueta">Sobre el eje</p>
+          <h2 id="porque-titulo">Por qué este eje</h2>
+        </div>
+        {
+          eje.descripcion?.length ? (
+            <TextoEnriquecido bloques={eje.descripcion} class="descripcion-texto" />
+          ) : (
+            <Marcador texto="Descripción del eje: qué problema atiende y cómo lo trabajan en territorio. Cárgala en el Studio" />
+          )
+        }
+      </div>
       {
-        eje.descripcion?.length ? (
-          <TextoEnriquecido bloques={eje.descripcion} class="descripcion-texto" />
-        ) : (
-          <Marcador texto="Descripción del eje: qué problema atiende y cómo lo trabajan en territorio. Cárgala en el Studio" />
+        frase && (
+          <figure class="frase" style={`--f-fondo: ${color}; --f-tinta: ${colorTexto}`}>
+            <svg width="40" height="32" viewBox="0 0 40 32" aria-hidden="true">
+              <path
+                d="M0 32V18C0 8 5 2 15 0l2 5c-6 2-9 6-9 11h8v16H0Zm22 0V18c0-10 5-16 15-18l2 5c-6 2-9 6-9 11h8v16H22Z"
+                fill="currentColor"
+              />
+            </svg>
+            <blockquote>
+              <p>{frase.texto}</p>
+            </blockquote>
+            {frase.fuente && <figcaption>{frase.fuente}</figcaption>}
+          </figure>
         )
       }
     </div>
   </section>
 
-  <section class="seccion proyectos" aria-labelledby="proyectos-titulo">
+  <section id="proyectos" class="seccion proyectos" aria-labelledby="proyectos-titulo">
     <div class="contenedor">
       <div class="encabezado">
-        <p class="etiqueta">{eje.nombre}</p>
-        <h2 id="proyectos-titulo" class="titulo-seccion">Proyectos</h2>
+        <p class="etiqueta">Proyectos del eje</p>
+        <h2 id="proyectos-titulo" class="titulo-seccion">Lo que sostiene este camino</h2>
       </div>
       {
         eje.proyectos.length > 0 ? (
@@ -108,19 +140,30 @@ const imagenRedes = eje.fotoPrincipal ? urlImagen(eje.fotoPrincipal, 1200, 630) 
 
   {
     eje.publicaciones.length > 0 && (
-      <DesdeTerritorio publicaciones={eje.publicaciones} instagram={ajustes?.redes.instagram} titulo="Desde territorio" />
+      <DesdeTerritorio
+        publicaciones={eje.publicaciones}
+        instagram={ajustes?.redes.instagram}
+        titulo="Desde territorio · Lo más reciente de este eje"
+      />
     )
   }
 
   {
     eje.momentos.length > 0 && (
-      <LineaTiempo momentos={eje.momentos} etiqueta="En el tiempo" titulo={`${eje.nombre} en el tiempo`} mostrarEje={false} />
+      <LineaTiempo
+        momentos={eje.momentos}
+        etiqueta="En el tiempo"
+        titulo={`${eje.nombre} en el tiempo`}
+        mostrarEje={false}
+        variante="vertical"
+        color={color}
+      />
     )
   }
 
   <Galeria imagenes={eje.galeria} />
 
-  <LlamadoDona titulo="Apoya este eje" />
+  <LlamadoDona id="apoya-eje" titulo={`Apoya el eje ${eje.nombre}`} />
 
   <OtrosEjes ejes={ejes} actual={eje.slug} />
 </BaseLayout>
@@ -149,6 +192,31 @@ const imagenRedes = eje.fotoPrincipal ? urlImagen(eje.fotoPrincipal, 1200, 630) 
     align-items: flex-start;
     gap: var(--space-5);
   }
+  .chips {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+  .chip {
+    font-size: 13px;
+    letter-spacing: var(--tracking-etiqueta);
+    text-transform: uppercase;
+    font-weight: 700;
+    line-height: 1.3;
+    padding: 5px 12px;
+    border-radius: var(--radius-sm);
+  }
+  .chip--negro {
+    background: var(--color-negro);
+    color: var(--color-blanco);
+  }
+  .chip--blanco {
+    background: var(--color-blanco);
+    color: var(--color-negro);
+  }
   h1 {
     font-size: clamp(44px, 8vw, 80px);
     line-height: 0.96;
@@ -164,33 +232,74 @@ const imagenRedes = eje.fotoPrincipal ? urlImagen(eje.fotoPrincipal, 1200, 630) 
     max-width: 560px;
     font-size: 20px;
   }
+  .botones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    padding-top: var(--space-1);
+  }
   .foto {
     flex: 1 1 420px;
     min-width: 0;
-    margin-right: 10px;
+    margin-right: 14px;
   }
   .foto :global(img) {
     width: 100%;
     height: auto;
     border: var(--borde-foto);
-    box-shadow: var(--sombra-solida) var(--color-negro);
     background: var(--color-negro);
   }
+  /* Marco negro y sombra negra desplazada, también mientras la foto es un marcador. */
+  .foto :global(img),
+  .foto :global(.marcador) {
+    box-shadow: 14px 14px 0 var(--color-negro);
+  }
 
-  .descripcion > .contenedor {
+  .porque > .contenedor {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: var(--space-8);
+  }
+  .descripcion {
+    flex: 1 1 600px;
+    min-width: 0;
     display: flex;
     flex-direction: column;
-    gap: var(--space-4);
-    max-width: calc(780px + 2 * var(--margen-lateral));
-    margin-inline: auto;
+    gap: var(--space-5);
   }
   .descripcion h2 {
-    font-family: var(--font-body);
-    font-size: var(--font-size-etiqueta);
-    color: var(--color-mango);
+    font-size: clamp(32px, 5vw, 44px);
+    line-height: 1.04;
   }
+  /* Sin frase, la descripción ocupa todo el ancho; el texto se queda en un largo cómodo de leer. */
   .descripcion :global(.descripcion-texto) {
     font-size: 20px;
+    max-width: 72ch;
+  }
+  .frase {
+    flex: 1 1 360px;
+    min-width: 0;
+    margin: 0 10px 10px 0;
+    padding: var(--space-7);
+    background: var(--f-fondo);
+    color: var(--f-tinta);
+    box-shadow: var(--sombra-solida) var(--color-blanco);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .frase blockquote {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(22px, 3vw, 26px);
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+  .frase figcaption {
+    font-size: 15px;
+    font-weight: 700;
   }
 
   .proyectos {
@@ -222,5 +331,11 @@ const imagenRedes = eje.fotoPrincipal ? urlImagen(eje.fotoPrincipal, 1200, 630) 
   }
   .proyectos li > :global(*) {
     flex: 1 1 auto;
+  }
+
+  @media (max-width: 720px) {
+    .frase {
+      padding: var(--space-5);
+    }
   }
 </style>

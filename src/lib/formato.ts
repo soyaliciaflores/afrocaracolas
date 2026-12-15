@@ -46,3 +46,7 @@ export function partirDestacado(texto: string, destacado?: string): [string, str
   if (!destacado || i === -1) return [texto, '', ''];
   return [texto.slice(0, i), destacado, texto.slice(i + destacado.length)];
 }
+
+/** «Sin proyectos cargados», «1 proyecto», «12 proyectos» (tarjetas de /ejes y portada de un eje). */
+export const cuantosProyectos = (n: number) =>
+  n === 0 ? 'Sin proyectos cargados' : n === 1 ? '1 proyecto' : `${n.toLocaleString('es-MX')} proyectos`;

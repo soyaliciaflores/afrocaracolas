@@ -4,12 +4,10 @@ import ImagenSanity from '../../components/ImagenSanity.astro';
 import LlamadoDona from '../../components/LlamadoDona.astro';
 import Marcador from '../../components/Marcador.astro';
 import { colorEje } from '../../data/ejes';
+import { cuantosProyectos } from '../../lib/formato';
 import { getEjes } from '../../lib/queries';
 
 const ejes = (await getEjes()).map((e) => ({ ...e, ...colorEje(e.slug) }));
-
-const cuantosProyectos = (n: number) =>
-  n === 0 ? 'Sin proyectos cargados' : n === 1 ? '1 proyecto' : `${n.toLocaleString('es-MX')} proyectos`;
 
 // Texto provisional aprobado por Alicia; Gema lo revisará.
 const ayuda = 'Elige un eje para ver de qué trata y qué proyectos lo sostienen.';

@@ -6,15 +6,18 @@ interface Props {
   titulo?: string;
   /** Texto debajo del título. `null` lo oculta. */
   texto?: string | null;
+  /** Ancla para enlazar a la sección, por ejemplo «apoya-eje». */
+  id?: string;
 }
 
 const {
   titulo = 'Sostén el trabajo de las Afrocaracolas',
+  id,
   texto = 'Tu donativo llega a las comunidades de Afropulco y la Costa Chica. También puedes apoyar con una alianza, en especie o con tu tiempo.',
 } = Astro.props;
 ---
 
-<section class="seccion seccion--clara llamado" aria-labelledby="llamado-titulo">
+<section id={id} class="seccion seccion--clara llamado" aria-labelledby="llamado-titulo">
   <div class="contenedor fila">
     <div class="texto">
       <h2 id="llamado-titulo" class="titulo-seccion">{titulo}</h2>

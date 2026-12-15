@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Página de eje · Afrocaracolas</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&amp;family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#FFB627}a:hover{color:#FFFFFF}
+a:focus-visible,button:focus-visible{outline:3px solid #FFB627;outline-offset:3px}
+</style>
+</helmet>
+<div style="background: #141013; color: #FFFFFF; font-family: 'Atkinson Hyperlegible', system-ui, sans-serif; font-size: 18px; line-height: 1.6">
+
+<header style="background: #141013">
+<div style="max-width: 1240px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="InicioV2.dc.html" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: #FFFFFF">
+<img src="/_blob/fb0f9bd3c9fe2f97a5efc69422bac25e" alt="Logo de Afrocaracolas" style="width: 56px; height: 56px; border-radius: 999px">
+<span style="font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 800; font-size: 26px; line-height: 1">Afrocaracolas</span>
+</a>
+<nav aria-label="Principal" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; font-size: 16px">
+<a href="InicioV2.dc.html" style="color: #FFFFFF; text-decoration: none">Inicio</a>
+<a href="NosotrasB.dc.html" style="color: #FFFFFF; text-decoration: none">Nosotras</a>
+<a href="#" style="color: #FFB627; text-decoration: none; font-weight: 700">Ejes de trabajo</a>
+<a href="#" style="color: #FFFFFF; text-decoration: none">En el tiempo</a>
+<a href="#" style="color: #FFFFFF; text-decoration: none">Observatorio</a>
+<a href="#" style="color: #FFFFFF; text-decoration: none">Contacto</a>
+<a href="#apoya-eje" style="background: #FF5A36; color: #141013; text-decoration: none; font-weight: 800; padding: 10px 24px; border-radius: 6px">Dona</a>
+</nav>
+</div>
+</header>
+
+<div aria-hidden="true" style="display: flex; height: 14px">
+<sc-for list="{{stripe}}" as="c" hint-placeholder-count="28"><span style="flex: 1 1 0; background: {{c}}"></span></sc-for>
+</div>
+
+<nav aria-label="Ruta" style="background: #141013">
+<div style="max-width: 1240px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 15px">
+<a href="#" style="font-weight: 700">Ejes de trabajo</a>
+<span aria-hidden="true" style="color: #8C828E">›</span>
+<span aria-current="page" style="color: #D8D0D9">{{eje.name}}</span>
+</div>
+</nav>
+
+<section style="background: {{eje.color}}; color: {{eje.ink}}">
+<div style="max-width: 1240px; margin: 0 auto; padding: 64px 24px 80px; display: flex; flex-wrap: wrap; align-items: center; gap: 56px">
+<div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<span style="background: #141013; color: #FFFFFF; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700; padding: 5px 12px; border-radius: 4px">Eje {{eje.n}} de 7</span>
+<span style="background: #FFFFFF; color: #141013; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700; padding: 5px 12px; border-radius: 4px">{{eje.countLabel}}</span>
+</div>
+<h1 style="margin: 0; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 800; font-size: 76px; line-height: 0.98; letter-spacing: -0.025em; text-wrap: balance">{{eje.name}}</h1>
+<sc-if value="{{eje.hasFull}}" hint-placeholder-val="{{false}}">
+<p style="margin: 0; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 600; font-size: 26px; line-height: 1.2">{{eje.full}}</p>
+</sc-if>
+<p style="margin: 0; max-width: 560px; font-size: 20px; font-weight: 700">[Descripción corta del eje: en dos líneas, qué problema atiende y qué cambia en las comunidades.]</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; padding-top: 4px">
+<a href="#proyectos-eje" style="background: #141013; color: #FFFFFF; text-decoration: none; font-weight: 700; padding: 14px 28px; border-radius: 6px">Ver proyectos</a>
+<a href="#apoya-eje" style="background: #FFFFFF; color: #141013; text-decoration: none; font-weight: 800; padding: 14px 28px; border-radius: 6px">Apoya este eje</a>
+</div>
+</div>
+<div style="flex: 1 1 440px; min-width: 0">
+<div data-picture-slot style="width: 100%; aspect-ratio: 4 / 3; background: #2A2228; color: #FFFFFF; border: 6px solid #141013; box-sizing: border-box; box-shadow: 14px 14px 0 #141013; display: flex; align-items: flex-end; padding: 18px; font-size: 15px; font-weight: 700">Foto principal del eje</div>
+</div>
+</div>
+</section>
+
+<section style="background: #141013">
+<div style="max-width: 1240px; margin: 0 auto; padding: 88px 24px; display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-start">
+<div style="flex: 1 1 600px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<p style="margin: 0; font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700; color: #FFB627">Sobre el eje</p>
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 800; font-size: 44px; line-height: 1.04; letter-spacing: -0.02em; text-wrap: balance">Por qué este eje</h2>
+<div style="border: 2px dashed #5A4F5C; padding: 24px; display: flex; flex-direction: column; gap: 12px; color: #D8D0D9">
+<p style="margin: 0; font-weight: 700; color: #FFFFFF">[Descripción completa del eje — la escribe la colectiva]</p>
+<p style="margin: 0">[Párrafo 1: el contexto. Qué viven las mujeres y comunidades afromexicanas en este tema.]</p>
+<p style="margin: 0">[Párrafo 2: cómo lo trabaja Afrocaracolas en territorio y con quién.]</p>
+<p style="margin: 0">[Párrafo 3: qué ha cambiado y qué falta.]</p>
+</div>
+</div>
+<figure style="flex: 1 1 360px; min-width: 0; margin: 0; background: {{eje.color}}; color: {{eje.ink}}; padding: 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px; box-shadow: 10px 10px 0 #FFFFFF">
+<svg width="40" height="32" viewBox="0 0 40 32" aria-hidden="true"><path d="M0 32V18C0 8 5 2 15 0l2 5c-6 2-9 6-9 11h8v16H0Zm22 0V18c0-10 5-16 15-18l2 5c-6 2-9 6-9 11h8v16H22Z" fill="currentColor"></path></svg>
+<blockquote style="margin: 0; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 800; font-size: 26px; line-height: 1.2">{{eje.quote}}</blockquote>
+<figcaption style="font-size: 15px; font-weight: 700">{{eje.quoteSource}}</figcaption>
+</figure>
+</div>
+</section>
+
+<section id="proyectos-eje" style="background: #1F181E">
+<div style="max-width: 1240px; margin: 0 auto; padding: 88px 24px; display: flex; flex-direction: column; gap: 36px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<p style="margin: 0; font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700; color: #FFB627">Proyectos del eje</p>
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 800; font-size: 52px; line-height: 1.02; letter-spacing: -0.02em">Lo que sostiene este camino</h2>
+</div>
+<sc-if value="{{eje.hasProjects}}" hint-placeholder-val="{{true}}">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 28px">
+<a href="ProyectoB.dc.html" style="text-decoration: none; background: #FFFFFF; color: #141013; display: flex; flex-direction: column; box-shadow: 10px 10px 0 {{eje.color}}">
+<div data-picture-slot style="width: 100%; aspect-ratio: 16 / 9; background: #E6E0E7; color: #3A3245; display: flex; align-items: flex-end; padding: 14px; box-sizing: border-box; font-size: 14px; font-weight: 700">Foto del proyecto</div>
+<div style="padding: 26px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<span style="background: #12A150; color: #141013; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 700; padding: 4px 10px; border-radius: 4px">Activo</span>
+</div>
+<h3 style="margin: 0; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 800; font-size: 28px; line-height: 1.1">Agenda Política de los derechos político-electorales de las mujeres afromexicanas</h3>
+<p style="margin: 0; font-size: 17px; color: #3A3245">[Resumen del proyecto en dos líneas.]</p>
+<span style="font-weight: 700; font-size: 16px">Ver proyecto →</span>
+</div>
+</a>
+<a href="ProyectoB.dc.html" style="text-decoration: none; background: #FFFFFF; color: #141013; display: flex; flex-direction: column; box-shadow: 10px 10px 0 {{eje.color}}">
+<div data-picture-slot style="width: 100%; aspect-ratio: 16 / 9; background: #E6E0E7; color: #3A3245; display: flex; align-items: flex-end; padding: 14px; box-sizing: border-box; font-size: 14px; font-weight: 700">Foto del proyecto</div>
+<div style="padding: 26px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<span style="background: #12A150; color: #141013; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 700; padding: 4px 10px; border-radius: 4px">Activo</span>
+<span style="background: #F1EEF2; color: #3A3245; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 700; padding: 4px 10px; border-radius: 4px">Descargable</span>
+</div>
+<h3 style="margin: 0; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 800; font-size: 28px; line-height: 1.1">Cartilla de derechos de las mujeres afromexicanas</h3>
+<p style="margin: 0; font-size: 17px; color: #3A3245">[Resumen del proyecto en dos líneas.]</p>
+<span style="font-weight: 700; font-size: 16px">Ver proyecto →</span>
+</div>
+</a>
+</div>
+</sc-if>
+<sc-if value="{{eje.noProjects}}" hint-placeholder-val="{{false}}">
+<div style="border: 2px dashed #5A4F5C; padding: 32px; font-weight: 700; color: #FFFFFF">[Proyectos del eje: se cargan en el Studio]</div>
+</sc-if>
+</div>
+</section>
+
+<section style="background: #141013">
+<div style="max-width: 1240px; margin: 0 auto; padding: 88px 24px; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<p style="margin: 0; font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700; color: #FFB627">Desde territorio</p>
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 800; font-size: 44px; line-height: 1.04; letter-spacing: -0.02em">Lo más reciente de este eje</h2>
+</div>
+<a href="https://www.instagram.com/afrocaracolas" style="font-weight: 700">Síguenos @afrocaracolas</a>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px">
+<sc-for list="{{posts}}" as="p" hint-placeholder-count="3">
+<article style="display: flex; flex-direction: column; gap: 14px">
+<div style="aspect-ratio: 4 / 5; max-width: 100%; background: {{eje.color}}; color: {{eje.ink}}; border: 4px solid #FFFFFF; box-sizing: border-box; padding: 16px; display: flex; flex-direction: column; justify-content: space-between">
+<span style="align-self: flex-start; width: 48px; height: 48px; border-radius: 999px; background: #141013; display: flex; align-items: center; justify-content: center">
+<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#FFFFFF"></path></svg>
+</span>
+<span style="font-size: 14px; font-weight: 700">[Video o portada de la publicación]</span>
+</div>
+<span style="font-size: 14px; color: #BDB3BF; font-weight: 700">[Fecha] · [Comunidad]</span>
+<h3 style="margin: 0; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 800; font-size: 22px; line-height: 1.15">[Título de la publicación {{p}}]</h3>
+<a href="https://www.instagram.com/afrocaracolas" style="font-weight: 700; font-size: 16px">Ver en Instagram</a>
+</article>
+</sc-for>
+</div>
+<p style="margin: 0; font-size: 14px; color: #8C828E">Esta sección se oculta sola si el eje no tiene publicaciones.</p>
+</div>
+</section>
+
+<section style="background: #1F181E">
+<div style="max-width: 1240px; margin: 0 auto; padding: 88px 24px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<p style="margin: 0; font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700; color: #FFB627">En el tiempo</p>
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 800; font-size: 44px; line-height: 1.04; letter-spacing: -0.02em">Momentos de este eje</h2>
+</div>
+<a href="#" style="font-weight: 700">Ver toda la línea del tiempo</a>
+</div>
+<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 0">
+<li style="display: flex; flex-wrap: wrap; gap: 16px 40px; padding: 28px 0; border-top: 2px solid #3A3038">
+<div style="flex: 0 0 180px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 800; font-size: 40px; line-height: 1">2026</span>
+<span style="width: 48px; height: 6px; background: {{eje.color}}"></span>
+<span style="font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 700; color: #BDB3BF">[Fecha del evento]</span>
+</div>
+<div style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<h3 style="margin: 0; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 800; font-size: 26px; line-height: 1.15">{{eje.momentTitle}}</h3>
+<p style="margin: 0; color: #D8D0D9">{{eje.momentText}}</p>
+<a href="#" style="font-weight: 700; font-size: 16px">Leer la nota</a>
+</div>
+</li>
+<li style="display: flex; flex-wrap: wrap; gap: 16px 40px; padding: 28px 0; border-top: 2px solid #3A3038; border-bottom: 2px solid #3A3038">
+<div style="flex: 0 0 180px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 800; font-size: 40px; line-height: 1">[Año]</span>
+<span style="width: 48px; height: 6px; background: {{eje.color}}"></span>
+<span style="font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 700; color: #BDB3BF">[Fecha]</span>
+</div>
+<div style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<h3 style="margin: 0; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 800; font-size: 26px; line-height: 1.15">[Otro momento del eje]</h3>
+<p style="margin: 0; color: #D8D0D9">[Resumen breve del momento.]</p>
+</div>
+</li>
+</ol>
+</div>
+</section>
+
+<section style="background: #141013">
+<div style="max-width: 1240px; margin: 0 auto; padding: 88px 24px; display: flex; flex-direction: column; gap: 28px">
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 800; font-size: 44px; line-height: 1.04; letter-spacing: -0.02em">Galería</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px">
+<div data-picture-slot style="width: 100%; aspect-ratio: 1 / 1; background: #2A2228; color: #FFFFFF; border: 4px solid {{eje.color}}; box-sizing: border-box; display: flex; align-items: flex-end; padding: 14px; font-size: 14px; font-weight: 700">Foto</div>
+<div data-picture-slot style="width: 100%; aspect-ratio: 1 / 1; background: #2A2228; color: #FFFFFF; border: 4px solid {{eje.color}}; box-sizing: border-box; display: flex; align-items: flex-end; padding: 14px; font-size: 14px; font-weight: 700">Foto</div>
+<div data-picture-slot style="width: 100%; aspect-ratio: 1 / 1; background: #2A2228; color: #FFFFFF; border: 4px solid {{eje.color}}; box-sizing: border-box; display: flex; align-items: flex-end; padding: 14px; font-size: 14px; font-weight: 700">Foto</div>
+<div data-picture-slot style="width: 100%; aspect-ratio: 1 / 1; background: #2A2228; color: #FFFFFF; border: 4px solid {{eje.color}}; box-sizing: border-box; display: flex; align-items: flex-end; padding: 14px; font-size: 14px; font-weight: 700">Foto</div>
+</div>
+</div>
+</section>
+
+<section id="apoya-eje" style="background: #FF5A36; color: #141013">
+<div style="max-width: 1240px; margin: 0 auto; padding: 72px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px">
+<div style="flex: 1 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 800; font-size: 52px; line-height: 1; letter-spacing: -0.02em; text-wrap: balance">Apoya el eje {{eje.name}}</h2>
+<p style="margin: 0; max-width: 580px">Tu donativo sostiene el trabajo de este eje en Afropulco y la Costa Chica.</p>
+</div>
+<a href="#" style="background: #141013; color: #FFFFFF; text-decoration: none; font-weight: 800; padding: 16px 36px; border-radius: 6px; font-size: 18px">Dona</a>
+</div>
+</section>
+
+<section style="background: #141013">
+<div style="max-width: 1240px; margin: 0 auto; padding: 64px 24px; display: flex; flex-direction: column; gap: 20px">
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 800; font-size: 32px; line-height: 1.1">Otros ejes de trabajo</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<sc-for list="{{others}}" as="o" hint-placeholder-count="6">
+<a href="#" style="display: inline-flex; align-items: center; min-height: 44px; background: {{o.color}}; color: {{o.ink}}; text-decoration: none; font-weight: 700; padding: 10px 18px; border-radius: 4px">{{o.name}}</a>
+</sc-for>
+</div>
+</div>
+</section>
+
+<footer style="background: #141013; color: #D8D0D9; border-top: 1px solid #3A3038">
+<div style="max-width: 1240px; margin: 0 auto; padding: 40px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 16px">
+<span style="font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 800; font-size: 20px; color: #FFFFFF">Afrocaracolas · Saberes Itinerantes</span>
+<span>[correo de contacto]</span>
+</div>
+<div aria-hidden="true" style="display: flex; height: 14px">
+<sc-for list="{{stripe}}" as="c" hint-placeholder-count="28"><span style="flex: 1 1 0; background: {{c}}"></span></sc-for>
+</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"eje":{"editor":"enum","options":["Justicia climática y racial","Granja Acuícola","Autonomía política","Autonomía económica","Formación Cimarrona","EICAfro","Investigación afrocentrada"],"default":"Autonomía política"},"$preview":{"width":1440,"height":4560}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var EJES = [
+      { name: 'Justicia climática y racial', color: '#12A150', ink: '#141013' },
+      { name: 'Granja Acuícola', color: '#0A75C2', ink: '#FFFFFF' },
+      { name: 'Autonomía política', color: '#6B1E92', ink: '#FFFFFF' },
+      { name: 'Autonomía económica', color: '#FFB627', ink: '#141013' },
+      { name: 'Formación Cimarrona', color: '#FF5A36', ink: '#141013' },
+      { name: 'EICAfro', color: '#C2185B', ink: '#FFFFFF', full: 'Escuela Itinerante de Cine Afro' },
+      { name: 'Investigación afrocentrada', color: '#13A3A0', ink: '#141013' }
+    ];
+    var pick = this.props.eje ?? 'Autonomía política';
+    var idx = 2;
+    for (var i = 0; i < EJES.length; i++) { if (EJES[i].name === pick) { idx = i; } }
+    var e = EJES[idx];
+    var isPol = e.name === 'Autonomía política';
+    var isClima = e.name === 'Justicia climática y racial';
+    var eje = {
+      n: idx + 1,
+      name: e.name,
+      lower: e.name === 'EICAfro' ? 'la EICAfro' : e.name.charAt(0).toLowerCase() + e.name.slice(1),
+      color: e.color,
+      ink: e.ink,
+      full: e.full || '',
+      hasFull: !!e.full,
+      hasProjects: isPol,
+      noProjects: !isPol,
+      countLabel: isPol ? '2 proyectos' : '[N] proyectos',
+      quote: isPol ? 'Histórica y socioculturalmente nos han colocado fuera de la vida política, pública y de toma de decisiones para la construcción de una democracia más equitativa y racial.' : '[Frase de la colectiva sobre este eje]',
+      quoteSource: isPol ? 'Afrocaracolas, ¿Quiénes somos?' : '[Fuente de la frase]',
+      momentTitle: isPol ? 'Cimarronas al Poder: Impulsamos la Agenda por los Derechos Políticos y la Autonomía Económica en Acapulco' : (isClima ? 'Exigencias y Voces de las Juventudes Afromexicanas: Nuestro Diálogo con el Grupo de Trabajo de Expertos de la ONU' : '[Momento del eje]'),
+      momentText: isPol ? '[Resumen de la nota: IV Encuentro de Mujeres Afromexicanas en Afropulco.]' : (isClima ? '[Resumen de la nota: diálogo con el Grupo de Trabajo de Expertos de la ONU sobre los Afrodescendientes.]' : '[Resumen breve del momento.]')
+    };
+    var others = EJES.filter(function (x) { return x.name !== e.name; });
+    var palette = ['#6B1E92', '#0A75C2', '#FFB627', '#FF5A36', '#12A150', '#C2185B', '#13A3A0'];
+    var stripe = [];
+    for (var k = 0; k < 28; k++) { stripe.push(palette[k % 7]); }
+    return { eje: eje, others: others, stripe: stripe, posts: ['1', '2', '3'] };
+  }
+}
+</script>
+</body>
+</html>
