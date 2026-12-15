@@ -183,7 +183,7 @@ const desdeProyecto = [
         }
       </div>
 
-      <aside class="ficha" aria-labelledby="ficha-titulo">
+      <aside class="ficha" style={`--ficha-sombra: ${color}`} aria-labelledby="ficha-titulo">
         <h2 id="ficha-titulo">Ficha del proyecto</h2>
         {
           ficha.length > 0 && (
@@ -404,7 +404,8 @@ const desdeProyecto = [
     background: var(--color-blanco);
     color: var(--color-negro);
     padding: 28px;
-    box-shadow: var(--sombra-solida) var(--color-verde);
+    /* Sombra del color del eje del proyecto. */
+    box-shadow: var(--sombra-solida) var(--ficha-sombra);
     --color-foco: var(--color-negro);
   }
   .ficha h2 {
