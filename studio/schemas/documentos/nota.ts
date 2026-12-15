@@ -47,10 +47,22 @@ export const nota = defineType({
       initialValue: false,
     }),
     defineField({
+      name: 'fechaEvento',
+      title: 'Fecha del evento',
+      type: 'date',
+      description:
+        'El día en que ocurrió, sin hora. Con esta fecha se ordenan y se muestran los momentos en todo el sitio.',
+      options: { dateFormat: 'DD/MM/YYYY' },
+      validation: (r) =>
+        r.custom((fecha: string | undefined, { document }) =>
+          !fecha && document?.enLineaDelTiempo ? 'Escribe la fecha del evento: la línea del tiempo la necesita.' : true,
+        ),
+    }),
+    defineField({
       name: 'publishedAt',
-      title: 'Fecha',
+      title: 'Fecha de publicación',
       type: 'datetime',
-      description: 'Para noticias, la fecha de publicación. Para momentos y archivo histórico, la fecha en que ocurrió.',
+      description: 'Cuándo se publicó la nota en el sitio. Para la fecha en que ocurrió, usa «Fecha del evento».',
       initialValue: () => new Date().toISOString(),
     }),
     defineField({
@@ -125,19 +137,22 @@ export const nota = defineType({
     }),
   ],
   preview: {
-    select: { title: 'title.es', fecha: 'publishedAt', tipo: 'tipo', media: 'heroImage' },
+    select: { title: 'title.es', fecha: 'fechaEvento', tipo: 'tipo', media: 'heroImage' },
     prepare({ title, fecha, tipo, media }) {
       const tipos: Record<string, string> = { noticia: 'Noticia', momento: 'Momento', archivoHistorico: 'Archivo histórico' };
-      return {
-        title,
-        subtitle: [tipos[tipo] ?? 'Noticia', fecha ? new Date(fecha).toLocaleDateString('es-MX') : 'Sin fecha'].join(' · '),
-        media,
-      };
+      // `fecha` es AAAA-MM-DD: se lee a mediodía para que no cambie de día por la zona horaria.
+      const dia = fecha ? new Date(`${fecha}T12:00:00`).toLocaleDateString('es-MX') : 'Sin fecha del evento';
+      return { title, subtitle: [tipos[tipo] ?? 'Noticia', dia].join(' · '), media };
     },
   },
   orderings: [
     {
-      title: 'Fecha, más reciente',
+      title: 'Fecha del evento, más reciente',
+      name: 'fechaEventoDesc',
+      by: [{ field: 'fechaEvento', direction: 'desc' }],
+    },
+    {
+      title: 'Fecha de publicación, más reciente',
       name: 'publishedAtDesc',
       by: [{ field: 'publishedAt', direction: 'desc' }],
     },
