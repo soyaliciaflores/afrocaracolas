@@ -1,31 +1,510 @@
 ---
+// Ficha de proyecto. Estructura de docs/diseno/proyecto-referencia.html; la portada va en el color del eje.
 import BaseLayout from '../../../layouts/BaseLayout.astro';
-import EnConstruccion from '../../../components/EnConstruccion.astro';
+import ChipEje from '../../../components/ChipEje.astro';
+import ChipEstado from '../../../components/ChipEstado.astro';
+import Galeria from '../../../components/Galeria.astro';
+import ImagenSanity from '../../../components/ImagenSanity.astro';
+import LlamadoDona from '../../../components/LlamadoDona.astro';
+import Marcador from '../../../components/Marcador.astro';
+import RutaNavegacion from '../../../components/RutaNavegacion.astro';
+import TarjetaPublicacion from '../../../components/TarjetaPublicacion.astro';
+import TextoEnriquecido from '../../../components/TextoEnriquecido.astro';
 import { colorEje } from '../../../data/ejes';
-import { getProyecto, getProyectos, type ProyectoResumen } from '../../../lib/queries';
+import { fechaLarga, mesYAnio, tamanoArchivo } from '../../../lib/formato';
+import { getAjustes, getProyecto, getProyectos, type ProyectoResumen } from '../../../lib/queries';
+import { urlImagen } from '../../../lib/sanity';
 
 export async function getStaticPaths() {
   const proyectos = await getProyectos();
   return proyectos.map((proyecto) => ({
     params: { eje: proyecto.eje.slug, proyecto: proyecto.slug },
-    props: { proyecto },
+    props: { resumen: proyecto },
   }));
 }
 
 interface Props {
-  proyecto: ProyectoResumen;
+  resumen: ProyectoResumen;
 }
-const { proyecto: resumen } = Astro.props;
-const proyecto = (await getProyecto(resumen.eje.slug, resumen.slug)) ?? resumen;
-const { color, colorTexto } = colorEje(proyecto.eje.slug);
+const { resumen } = Astro.props;
+const [proyecto, ajustes] = await Promise.all([getProyecto(resumen.eje.slug, resumen.slug), getAjustes()]);
+if (!proyecto) throw new Error(`No se encontró el proyecto ${resumen.eje.slug}/${resumen.slug} en Sanity.`);
+
+const p = proyecto;
+const { color, colorTexto } = colorEje(p.eje.slug);
+const imagenRedes = p.fotoPrincipal ? urlImagen(p.fotoPrincipal, 1200, 630) : undefined;
+
+// «Por qué» es texto largo: cada línea en blanco separa un párrafo.
+const parrafosPorQue = p.porQue?.split(/\n\s*\n/).map((t) => t.trim()).filter(Boolean) ?? [];
+
+// Ficha: cada dato vacío se oculta.
+const ficha = [
+  { etiqueta: 'Dónde', valor: p.lugar },
+  { etiqueta: 'Desde', valor: p.fechaInicio ? mesYAnio(p.fechaInicio) : undefined },
+  { etiqueta: 'Con quién', valor: p.conQuien },
+  { etiqueta: 'Qué falta', valor: p.queFalta },
+].filter((d) => d.valor);
+
+// Cifras en bloques de color, como en la referencia: coral, azul, verde.
+const TONOS_CIFRAS = [
+  { fondo: 'var(--color-coral)', tinta: 'var(--color-negro)' },
+  { fondo: 'var(--color-azul)', tinta: 'var(--color-blanco)' },
+  { fondo: 'var(--color-verde)', tinta: 'var(--color-negro)' },
+];
+
+// La sombra de la cita contrasta con el color del eje.
+const sombraCita = p.eje.slug === 'autonomia-economica' ? 'var(--color-coral)' : 'var(--color-mango)';
+
+// «Desde este proyecto»: publicaciones de redes y notas, de la más reciente a la más antigua.
+// Los mosaicos alternan colores que se leen sobre el azul de la sección.
+const TONOS_MOSAICO = [
+  { color: 'var(--color-mango)', colorTexto: 'var(--color-negro)' },
+  { color: 'var(--color-verde)', colorTexto: 'var(--color-negro)' },
+  { color: 'var(--color-morado)', colorTexto: 'var(--color-blanco)' },
+  { color: 'var(--color-coral)', colorTexto: 'var(--color-negro)' },
+];
+const REDES = { instagram: 'Instagram', facebook: 'Facebook', tiktok: 'TikTok' } as const;
+const TIPOS_NOTA = { noticia: 'Noticia', momento: 'Momento', archivoHistorico: 'Archivo histórico' } as const;
+const desdeProyecto = [
+  ...p.publicaciones.map((pub) => ({
+    clave: pub._id,
+    fecha: pub.fecha,
+    tipo: REDES[pub.red],
+    titulo: pub.titulo,
+    href: pub.url,
+    imagen: pub.portada,
+  })),
+  ...p.notas.map((n) => ({
+    clave: n._id,
+    fecha: n.fecha ?? '',
+    tipo: TIPOS_NOTA[n.tipo],
+    titulo: n.titulo,
+    href: undefined,
+    imagen: n.imagen?.asset ? n.imagen : undefined,
+  })),
+]
+  .sort((a, b) => b.fecha.localeCompare(a.fecha))
+  .map((item, i) => ({
+    ...item,
+    detalle: item.fecha ? fechaLarga(item.fecha) : undefined,
+    tono: TONOS_MOSAICO[i % TONOS_MOSAICO.length],
+  }));
 ---
 
-<BaseLayout title={proyecto.nombre} description={proyecto.resumen}>
-  <EnConstruccion
-    titulo={proyecto.nombre}
-    etiqueta={`Eje · ${proyecto.eje.nombre}`}
-    bloque={4}
-    color={color}
-    colorTexto={colorTexto}
-  />
+<BaseLayout title={p.nombre} description={p.resumen} image={imagenRedes}>
+  <section class="seccion portada" style={`--s-fondo: ${color}; --s-tinta: ${colorTexto}; --color-foco: ${colorTexto}`} aria-labelledby="proyecto-titulo">
+    <div class="contenedor">
+      <RutaNavegacion
+        pasos={[
+          { texto: 'Ejes de trabajo', href: '/ejes' },
+          { texto: p.eje.nombre, href: `/ejes/${p.eje.slug}` },
+          { texto: p.nombre },
+        ]}
+      />
+      <div class="chips">
+        <ChipEje eje={p.eje} prefijo="Eje · " negro />
+        <ChipEstado estado={p.estado} />
+      </div>
+      <h1 id="proyecto-titulo">{p.nombre}</h1>
+    </div>
+  </section>
+
+  <div class="foto-principal">
+    <div class="contenedor">
+      {
+        p.fotoPrincipal ? (
+          <ImagenSanity imagen={p.fotoPrincipal} proporcion={21 / 9} sizes="(min-width: 1240px) 1192px, 100vw" anchos={[480, 800, 1200, 1600, 2000]} prioridad />
+        ) : (
+          <Marcador texto="Foto principal del proyecto: súbela en el Studio" proporcion="21 / 9" fondo="var(--color-negro-2)" marco />
+        )
+      }
+    </div>
+  </div>
+
+  <section class="seccion cuerpo" aria-label="Sobre el proyecto">
+    <div class="contenedor columnas">
+      <div class="principal">
+        <div class="bloque">
+          <h2>Por qué lo hacemos</h2>
+          {
+            parrafosPorQue.length > 0 ? (
+              <div class="texto">
+                {parrafosPorQue.map((t) => (
+                  <p>{t}</p>
+                ))}
+              </div>
+            ) : (
+              <Marcador texto="Por qué lo hacemos: qué problema atiende el proyecto. Cárgalo en el Studio" />
+            )
+          }
+        </div>
+
+        <div class="bloque">
+          <h2>Qué hacemos</h2>
+          {
+            p.queHacemos?.length ? (
+              <TextoEnriquecido bloques={p.queHacemos} class="texto" />
+            ) : (
+              <Marcador texto="Qué hacemos: las actividades del proyecto en territorio. Cárgalo en el Studio" />
+            )
+          }
+        </div>
+
+        {
+          p.cifras.length > 0 && (
+            <div class="bloque">
+              <h2>Lo que ha pasado hasta ahora</h2>
+              <ul class="cifras">
+                {p.cifras.map((c, i) => {
+                  const tono = TONOS_CIFRAS[i % TONOS_CIFRAS.length];
+                  return (
+                    <li style={`--c-fondo: ${tono.fondo}; --c-tinta: ${tono.tinta}`}>
+                      <span class="valor">{c.valor}</span>
+                      <span class="etiqueta-cifra">{c.etiqueta}</span>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          )
+        }
+
+        {
+          p.cita?.texto && (
+            <figure class="cita" style={`--q-fondo: ${color}; --q-tinta: ${colorTexto}; --q-sombra: ${sombraCita}`}>
+              <blockquote>
+                <p>“{p.cita.texto}”</p>
+              </blockquote>
+              {(p.cita.autora || p.cita.comunidad) && (
+                <figcaption>{[p.cita.autora, p.cita.comunidad].filter(Boolean).join(', ')}</figcaption>
+              )}
+            </figure>
+          )
+        }
+      </div>
+
+      <aside class="ficha" aria-labelledby="ficha-titulo">
+        <h2 id="ficha-titulo">Ficha del proyecto</h2>
+        {
+          ficha.length > 0 && (
+            <dl>
+              {ficha.map((d) => (
+                <div>
+                  <dt>{d.etiqueta}</dt>
+                  <dd>{d.valor}</dd>
+                </div>
+              ))}
+            </dl>
+          )
+        }
+        <a class="boton" href="/dona" style="--b-fondo: var(--color-coral); --b-tinta: var(--color-negro)">
+          Quiero apoyar este proyecto
+        </a>
+      </aside>
+    </div>
+  </section>
+
+  {
+    p.descargables.length > 0 && (
+      <section class="seccion descargables" aria-labelledby="descargables-titulo">
+        <div class="contenedor">
+          <h2 id="descargables-titulo" class="titulo-seccion">
+            Descargables
+          </h2>
+          <ul>
+            {p.descargables.map((d) => {
+              const detalle = ['PDF', d.tamano ? tamanoArchivo(d.tamano) : undefined].filter(Boolean).join(' · ');
+              return (
+                <li>
+                  <svg class="icono" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z" />
+                    <path d="M14 3v5h5M9 13h6M9 17h6" />
+                  </svg>
+                  <div class="archivo">
+                    <h3>{d.titulo}</h3>
+                    <p>{detalle}</p>
+                  </div>
+                  <a
+                    class="boton"
+                    href={`${d.url}?dl=`}
+                    download
+                    aria-label={`Descargar ${d.titulo} (${detalle})`}
+                    style="--b-fondo: var(--color-mango); --b-tinta: var(--color-negro)"
+                  >
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M12 4v12M6 10l6 6 6-6M5 20h14" />
+                    </svg>
+                    Descargar
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    desdeProyecto.length > 0 && (
+      <section class="seccion desde" aria-labelledby="desde-titulo">
+        <div class="contenedor">
+          <div class="encabezado">
+            <h2 id="desde-titulo" class="titulo-seccion">
+              Desde este proyecto
+            </h2>
+            {ajustes?.redes.instagram && <a href={ajustes.redes.instagram}>Ver más en Instagram</a>}
+          </div>
+          <ul>
+            {desdeProyecto.map((item) => (
+              <li>
+                <TarjetaPublicacion
+                  tipo={item.tipo}
+                  titulo={item.titulo}
+                  detalle={item.detalle}
+                  href={item.href}
+                  imagen={item.imagen}
+                  tono={item.tono}
+                />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+
+  <Galeria imagenes={p.galeria} />
+
+  <LlamadoDona titulo="¿Quieres que este proyecto siga creciendo?" texto={null} />
 </BaseLayout>
+
+<style>
+  .portada > .contenedor {
+    padding-block: var(--space-6) var(--space-10);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+  h1 {
+    max-width: 980px;
+    font-size: clamp(34px, 7vw, 68px);
+    line-height: 1;
+    hyphens: auto;
+  }
+
+  /* La foto se monta sobre el borde inferior de la portada. */
+  .foto-principal > .contenedor {
+    margin-top: calc(-1 * var(--space-8));
+    position: relative;
+  }
+  .foto-principal :global(img) {
+    width: 100%;
+    height: auto;
+    border: var(--borde-foto);
+    background: var(--color-negro);
+  }
+
+  .cuerpo > .contenedor {
+    padding-block: var(--space-7) 72px;
+  }
+  .columnas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-8);
+    align-items: flex-start;
+  }
+  .principal {
+    flex: 1 1 560px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+  }
+  .bloque {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+  .bloque h2 {
+    font-size: clamp(30px, 4vw, 36px);
+    color: var(--color-mango);
+  }
+  .texto,
+  .bloque :global(.texto) {
+    max-width: 640px;
+    color: #e6e0e7;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75em;
+  }
+  .cifras {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+    gap: var(--space-4);
+  }
+  .cifras li {
+    background: var(--c-fondo);
+    color: var(--c-tinta);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .valor {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 48px;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .etiqueta-cifra {
+    font-size: var(--font-size-sm);
+    font-weight: 700;
+  }
+  .cita {
+    margin: 0 10px 10px 0;
+    padding: var(--space-6);
+    background: var(--q-fondo);
+    color: var(--q-tinta);
+    box-shadow: var(--sombra-solida) var(--q-sombra);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+  .cita blockquote {
+    margin: 0;
+  }
+  .cita blockquote p {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(24px, 3vw, 30px);
+    line-height: 1.2;
+  }
+  .cita figcaption {
+    font-size: 15px;
+  }
+
+  .ficha {
+    flex: 1 1 300px;
+    min-width: 0;
+    margin: 0 10px 10px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    background: var(--color-blanco);
+    color: var(--color-negro);
+    padding: 28px;
+    box-shadow: var(--sombra-solida) var(--color-verde);
+    --color-foco: var(--color-negro);
+  }
+  .ficha h2 {
+    font-size: 24px;
+  }
+  dl {
+    margin: 0;
+    display: grid;
+    gap: 14px;
+    font-size: var(--font-size-sm);
+  }
+  dl > div {
+    display: flex;
+    flex-direction: column;
+    border-top: 3px solid var(--color-negro);
+    padding-top: var(--space-2);
+  }
+  dt {
+    font-weight: 700;
+    color: #4a4255;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  dd {
+    margin: 0;
+  }
+  .ficha .boton {
+    padding: 14px var(--space-5);
+  }
+
+  .descargables {
+    --s-fondo: var(--color-negro-2);
+  }
+  .descargables > .contenedor {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+  .descargables ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+  .descargables li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4);
+    padding: var(--space-4) var(--space-5);
+    border: 2px solid var(--color-linea);
+    border-left: 8px solid var(--color-mango);
+  }
+  .icono {
+    flex: 0 0 auto;
+    color: var(--color-mango);
+  }
+  .archivo {
+    flex: 1 1 260px;
+    min-width: 0;
+  }
+  .archivo h3 {
+    font-size: 22px;
+    line-height: 1.15;
+  }
+  .archivo p {
+    font-size: var(--font-size-sm);
+    color: var(--color-gris-texto);
+  }
+
+  .desde {
+    --s-fondo: var(--color-azul);
+    --color-foco: var(--color-blanco);
+  }
+  .desde > .contenedor {
+    padding-block: 72px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+  .desde .encabezado {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: var(--space-3);
+  }
+  .desde .encabezado a {
+    color: var(--color-blanco);
+    font-weight: 700;
+  }
+  .desde ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr));
+    gap: var(--space-4);
+  }
+</style>
