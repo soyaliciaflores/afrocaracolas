@@ -41,7 +41,8 @@ export interface EjeResumen {
 export interface Eje extends EjeResumen {
   descripcion?: Bloques;
   galeria: Imagen[];
-  notas: NotaResumen[];
+  /** Momentos de la línea del tiempo de este eje, del más antiguo al más reciente. */
+  momentos: NotaResumen[];
   publicaciones: PublicacionRedes[];
 }
 
@@ -81,10 +82,11 @@ export interface NotaResumen {
   _id: string;
   slug: string;
   titulo: string;
+  /** Fecha del evento (AAAA-MM-DD). Si falta, la de publicación (ISO con hora). */
   fecha?: string;
   resumen?: string;
   tipo: 'noticia' | 'momento' | 'archivoHistorico';
-  imagen?: { url: string; alt?: string };
+  imagen?: Imagen;
   eje?: EjeRef;
   proyecto?: { slug: string; nombre: string };
 }
@@ -182,14 +184,26 @@ const proyectoResumen = `{
   ${ejeRef}
 }`;
 
+// Fecha del evento (date). Las notas viejas sin fechaEvento usan publishedAt.
+const fechaNota = 'coalesce(fechaEvento, publishedAt)';
+
 const notaCampos = `
   _id,
   "slug": slug.current,
   "titulo": ${l('title')},
-  "fecha": publishedAt,
+  "fecha": ${fechaNota},
   "resumen": ${l('excerpt')},
   "tipo": coalesce(tipo, "noticia"),
-  "imagen": heroImage{ "url": asset->url, "alt": altText },
+  "imagen": heroImage{
+    asset,
+    crop,
+    hotspot,
+    "url": asset->url,
+    "ancho": asset->metadata.dimensions.width,
+    "alto": asset->metadata.dimensions.height,
+    "lqip": asset->metadata.lqip,
+    "alt": coalesce(altText, "")
+  },
   ${ejeRef},
   "proyecto": proyecto->{ "slug": slug.current, "nombre": ${l('nombre')} }
 `;
@@ -246,14 +260,14 @@ export function getEjes(lang: Lang = 'es') {
   });
 }
 
-/** Un eje con descripción, galería, proyectos, notas y publicaciones (/ejes/[eje]). */
+/** Un eje con descripción, galería, proyectos, momentos y publicaciones (/ejes/[eje]). */
 export function getEje(slug: string, lang: Lang = 'es') {
   return fetch<Eje | null>(
     `*[_type == "eje" && slug.current == $slug][0]{
       ${ejeResumen},
       "descripcion": ${l('descripcion')},
       ${galeria},
-      "notas": *[_type == "nota" && eje._ref == ^._id] | order(publishedAt desc)[0...6] ${notaResumen},
+      "momentos": *[_type == "nota" && enLineaDelTiempo == true && eje._ref == ^._id && defined(${fechaNota})] | order(${fechaNota} asc) ${notaResumen},
       "publicaciones": *[_type == "publicacionRedes" && eje._ref == ^._id] | order(fecha desc)[0...8] ${publicacion}
     }`,
     { slug, lang },
@@ -299,7 +313,7 @@ export function getProyecto(ejeSlug: string, slug: string, lang: Lang = 'es') {
       "descargables": coalesce(descargables[]{ "titulo": ${l('titulo')}, "url": archivo.asset->url, "tamano": archivo.asset->size }, []),
       "destacado": coalesce(destacado, false),
       ${ejeRef},
-      "notas": *[_type == "nota" && proyecto._ref == ^._id] | order(publishedAt desc) ${notaResumen},
+      "notas": *[_type == "nota" && proyecto._ref == ^._id] | order(${fechaNota} desc) ${notaResumen},
       "publicaciones": *[_type == "publicacionRedes" && proyecto._ref == ^._id] | order(fecha desc) ${publicacion}
     }`,
     { ejeSlug, slug, lang },
@@ -309,7 +323,7 @@ export function getProyecto(ejeSlug: string, slug: string, lang: Lang = 'es') {
 /** Notas más recientes de cualquier tipo (Inicio). */
 export function getNotasRecientes(limite = 3, lang: Lang = 'es') {
   return fetch<NotaResumen[]>(
-    `*[_type == "nota" && defined(slug.current)] | order(publishedAt desc)[0...$limite] ${notaResumen}`,
+    `*[_type == "nota" && defined(slug.current)] | order(${fechaNota} desc)[0...$limite] ${notaResumen}`,
     { limite, lang },
   );
 }
@@ -329,7 +343,7 @@ export function getNota(slug: string, lang: Lang = 'es') {
 /** Momentos de la línea del tiempo, del más antiguo al más reciente (/en-el-tiempo). */
 export function getLineaDelTiempo(lang: Lang = 'es') {
   return fetch<NotaResumen[]>(
-    `*[_type == "nota" && enLineaDelTiempo == true] | order(publishedAt asc) ${notaResumen}`,
+    `*[_type == "nota" && enLineaDelTiempo == true && defined(${fechaNota})] | order(${fechaNota} asc) ${notaResumen}`,
     { lang },
   );
 }
@@ -337,7 +351,7 @@ export function getLineaDelTiempo(lang: Lang = 'es') {
 /** Los momentos más recientes de la línea del tiempo, en orden cronológico (Inicio). */
 export async function getMomentosRecientes(limite = 4, lang: Lang = 'es') {
   const recientes = await fetch<NotaResumen[]>(
-    `*[_type == "nota" && enLineaDelTiempo == true && defined(publishedAt)] | order(publishedAt desc)[0...$limite] ${notaResumen}`,
+    `*[_type == "nota" && enLineaDelTiempo == true && defined(${fechaNota})] | order(${fechaNota} desc)[0...$limite] ${notaResumen}`,
     { limite, lang },
   );
   return recientes.reverse();

@@ -2,27 +2,42 @@
 
 const ZONA = 'America/Mexico_City';
 
-/** «8 de marzo» */
-export function diaYMes(iso: string): string {
-  return new Date(iso).toLocaleDateString('es-MX', { day: 'numeric', month: 'long', timeZone: ZONA });
+/**
+ * Convierte una fecha de Sanity en Date.
+ * - `date` (AAAA-MM-DD, sin hora): se lee como mediodía en México para que no cambie de día.
+ * - `datetime` (ISO con hora): se usa tal cual y se muestra en hora de México.
+ */
+function aFecha(fecha: string): Date {
+  return /^\d{4}-\d{2}-\d{2}$/.test(fecha) ? new Date(`${fecha}T12:00:00-06:00`) : new Date(fecha);
 }
+
+const formatear = (fecha: string, opciones: Intl.DateTimeFormatOptions) =>
+  aFecha(fecha).toLocaleDateString('es-MX', { ...opciones, timeZone: ZONA });
+
+/** «8 de marzo» */
+export const diaYMes = (fecha: string) => formatear(fecha, { day: 'numeric', month: 'long' });
 
 /** «8 de marzo de 2021» */
-export function fechaLarga(iso: string): string {
-  return new Date(iso).toLocaleDateString('es-MX', { day: 'numeric', month: 'long', year: 'numeric', timeZone: ZONA });
-}
+export const fechaLarga = (fecha: string) => formatear(fecha, { day: 'numeric', month: 'long', year: 'numeric' });
+
+/** «marzo de 2021» */
+export const mesYAnio = (fecha: string) => formatear(fecha, { month: 'long', year: 'numeric' });
 
 /** «2021» */
-export function anio(iso: string): string {
-  return new Date(iso).toLocaleDateString('es-MX', { year: 'numeric', timeZone: ZONA });
-}
+export const anio = (fecha: string) => formatear(fecha, { year: 'numeric' });
 
-/**
- * Fecha de Sanity tipo `date` (AAAA-MM-DD, sin hora). Se lee como mediodía en México
- * para que no cambie de día por la zona horaria.
- */
-export function fechaDeDia(fecha: string): string {
-  return fechaLarga(`${fecha}T12:00:00-06:00`);
+
+/** Tamaño de archivo en es-MX: «1.2 MB», «850 KB». */
+export function tamanoArchivo(bytes: number): string {
+  const unidades = ['B', 'KB', 'MB', 'GB'];
+  let valor = bytes;
+  let i = 0;
+  while (valor >= 1024 && i < unidades.length - 1) {
+    valor /= 1024;
+    i++;
+  }
+  const decimales = i >= 2 && valor < 10 ? 1 : 0;
+  return `${valor.toLocaleString('es-MX', { maximumFractionDigits: decimales })} ${unidades[i]}`;
 }
 
 /** Separa `texto` en [antes, destacado, después]. Si `destacado` no está en el texto, no destaca nada. */
