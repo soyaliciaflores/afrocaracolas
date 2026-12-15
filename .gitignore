@@ -28,3 +28,6 @@ pnpm-debug.log*
 studio/.sanity/
 studio/node_modules/
 studio/dist/
+
+# Respaldos de Sanity antes de migraciones (no se suben)
+respaldos/

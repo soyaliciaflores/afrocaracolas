@@ -1,4 +1,4 @@
-import { defineField, defineType } from 'sanity';
+import { defineArrayMember, defineField, defineType } from 'sanity';
 
 export const publicacionRedes = defineType({
   name: 'publicacionRedes',
@@ -6,6 +6,13 @@ export const publicacionRedes = defineType({
   type: 'document',
   description: 'Posts de Instagram, Facebook o TikTok que se muestran en el sitio. Se cargan a mano.',
   fields: [
+    defineField({
+      name: 'ocultarDelSitio',
+      title: 'Ocultar del sitio',
+      type: 'boolean',
+      description: 'Actívalo para quitarla del sitio sin borrarla. No la borres: si viene de Instagram, volvería a aparecer.',
+      initialValue: false,
+    }),
     defineField({
       name: 'red',
       title: 'Red social',
@@ -56,22 +63,23 @@ export const publicacionRedes = defineType({
       description: 'Opcional. Región o municipio. No pongas la comunidad de una integrante sin su consentimiento.',
     }),
     defineField({
-      name: 'eje',
-      title: 'Eje',
-      type: 'reference',
-      to: [{ type: 'eje' }],
-      description: 'Opcional. De él toma su color.',
+      name: 'ejes',
+      title: 'Ejes',
+      type: 'array',
+      of: [defineArrayMember({ type: 'reference', to: [{ type: 'eje' }] })],
+      description: 'Opcional. Los ejes de trabajo relacionados; puede ser más de uno. El primero de la lista da el color.',
+      validation: (r) => r.unique().error('Ese eje ya está en la lista.'),
     }),
     defineField({
       name: 'proyecto',
       title: 'Proyecto',
       type: 'reference',
       to: [{ type: 'proyecto' }],
-      description: 'Opcional. Si elegiste un eje, solo aparecen sus proyectos.',
+      description: 'Opcional. Si elegiste ejes, solo aparecen sus proyectos.',
       options: {
         filter: ({ document }) => {
-          const ejeId = (document?.eje as { _ref?: string } | undefined)?._ref;
-          return ejeId ? { filter: 'eje._ref == $ejeId', params: { ejeId } } : {};
+          const ejeIds = ((document?.ejes as { _ref?: string }[] | undefined) ?? []).map((e) => e._ref).filter(Boolean);
+          return ejeIds.length ? { filter: 'eje._ref in $ejeIds', params: { ejeIds } } : {};
         },
       },
     }),
@@ -91,11 +99,11 @@ export const publicacionRedes = defineType({
   ],
   orderings: [{ title: 'Fecha, más reciente', name: 'fechaDesc', by: [{ field: 'fecha', direction: 'desc' }] }],
   preview: {
-    select: { titulo: 'titulo.es', red: 'red', fecha: 'fecha', media: 'portada' },
-    prepare: ({ titulo, red, fecha, media }) => {
+    select: { titulo: 'titulo.es', red: 'red', fecha: 'fecha', media: 'portada', oculta: 'ocultarDelSitio' },
+    prepare: ({ titulo, red, fecha, media, oculta }) => {
       const redes: Record<string, string> = { instagram: 'Instagram', facebook: 'Facebook', tiktok: 'TikTok' };
       const dia = fecha ? new Date(`${fecha}T12:00:00`).toLocaleDateString('es-MX') : 'Sin fecha';
-      return { title: titulo ?? 'Sin título', subtitle: `${redes[red] ?? ''} · ${dia}`, media };
+      return { title: titulo ?? 'Sin título', subtitle: [redes[red], dia, oculta && 'Oculta del sitio'].filter(Boolean).join(' · '), media };
     },
   },
 });
