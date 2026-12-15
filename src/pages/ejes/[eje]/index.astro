@@ -1,33 +1,226 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
-import EnConstruccion from '../../../components/EnConstruccion.astro';
+import DesdeTerritorio from '../../../components/DesdeTerritorio.astro';
+import Galeria from '../../../components/Galeria.astro';
+import ImagenSanity from '../../../components/ImagenSanity.astro';
+import LineaTiempo from '../../../components/LineaTiempo.astro';
+import LlamadoDona from '../../../components/LlamadoDona.astro';
+import Marcador from '../../../components/Marcador.astro';
+import OtrosEjes from '../../../components/OtrosEjes.astro';
+import RutaNavegacion from '../../../components/RutaNavegacion.astro';
+import TarjetaProyecto from '../../../components/TarjetaProyecto.astro';
+import TextoEnriquecido from '../../../components/TextoEnriquecido.astro';
 import { colorEje } from '../../../data/ejes';
-import { getEje, getEjes, type EjeResumen } from '../../../lib/queries';
+import { getAjustes, getEje, getEjes, type EjeResumen } from '../../../lib/queries';
+import { urlImagen } from '../../../lib/sanity';
 
 export async function getStaticPaths() {
   const ejes = await getEjes();
   return ejes.map((eje) => ({
     params: { eje: eje.slug },
-    props: { eje, total: ejes.length },
+    props: { resumen: eje, ejes },
   }));
 }
 
 interface Props {
-  eje: EjeResumen;
-  total: number;
+  resumen: EjeResumen;
+  ejes: EjeResumen[];
 }
-const { eje: resumen, total } = Astro.props;
-const eje = (await getEje(resumen.slug)) ?? resumen;
+const { resumen, ejes } = Astro.props;
+const [eje, ajustes] = await Promise.all([getEje(resumen.slug), getAjustes()]);
+if (!eje) throw new Error(`No se encontró el eje ${resumen.slug} en Sanity.`);
+
 const { color, colorTexto } = colorEje(eje.slug);
+const imagenRedes = eje.fotoPrincipal ? urlImagen(eje.fotoPrincipal, 1200, 630) : undefined;
 ---
 
-<BaseLayout title={eje.nombre} description={eje.descripcionCorta}>
-  <EnConstruccion
-    titulo={eje.nombre}
-    subtitulo={eje.nombreCompleto}
-    etiqueta={`Eje ${eje.orden} de ${total}`}
-    bloque={4}
-    color={color}
-    colorTexto={colorTexto}
-  />
+<BaseLayout title={eje.nombre} description={eje.descripcionCorta} image={imagenRedes}>
+  <section class="seccion portada" style={`--s-fondo: ${color}; --s-tinta: ${colorTexto}; --color-foco: ${colorTexto}`} aria-labelledby="eje-titulo">
+    <div class="contenedor">
+      <RutaNavegacion pasos={[{ texto: 'Ejes de trabajo', href: '/ejes' }, { texto: eje.nombre }]} />
+      <div class="fila">
+        <div class="texto">
+          <p class="etiqueta">Eje {eje.orden} de {ejes.length}</p>
+          <div>
+            <h1 id="eje-titulo">{eje.nombre}</h1>
+            {eje.nombreCompleto && <p class="completo">{eje.nombreCompleto}</p>}
+          </div>
+          {
+            eje.descripcionCorta ? (
+              <p class="corta">{eje.descripcionCorta}</p>
+            ) : (
+              <Marcador texto="Descripción corta del eje: cárgala en el Studio" fondo="var(--color-negro)" />
+            )
+          }
+        </div>
+        <div class="foto">
+          {
+            eje.fotoPrincipal ? (
+              <ImagenSanity
+                imagen={eje.fotoPrincipal}
+                proporcion={4 / 3}
+                sizes="(min-width: 1240px) 560px, (min-width: 960px) 45vw, 100vw"
+                prioridad
+              />
+            ) : (
+              <Marcador texto={`Foto principal del eje: súbela en el Studio`} proporcion="4 / 3" fondo="var(--color-negro)" marco />
+            )
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion descripcion" aria-labelledby="descripcion-titulo">
+    <div class="contenedor">
+      <h2 id="descripcion-titulo" class="etiqueta">De qué trata</h2>
+      {
+        eje.descripcion?.length ? (
+          <TextoEnriquecido bloques={eje.descripcion} class="descripcion-texto" />
+        ) : (
+          <Marcador texto="Descripción del eje: qué problema atiende y cómo lo trabajan en territorio. Cárgala en el Studio" />
+        )
+      }
+    </div>
+  </section>
+
+  <section class="seccion proyectos" aria-labelledby="proyectos-titulo">
+    <div class="contenedor">
+      <div class="encabezado">
+        <p class="etiqueta">{eje.nombre}</p>
+        <h2 id="proyectos-titulo" class="titulo-seccion">Proyectos</h2>
+      </div>
+      {
+        eje.proyectos.length > 0 ? (
+          <ul>
+            {eje.proyectos.map((p) => (
+              <li>
+                <TarjetaProyecto proyecto={p} />
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <Marcador texto="Proyectos del eje: se cargan en el Studio" />
+        )
+      }
+    </div>
+  </section>
+
+  {
+    eje.publicaciones.length > 0 && (
+      <DesdeTerritorio publicaciones={eje.publicaciones} instagram={ajustes?.redes.instagram} titulo="Desde territorio" />
+    )
+  }
+
+  {
+    eje.momentos.length > 0 && (
+      <LineaTiempo momentos={eje.momentos} etiqueta="En el tiempo" titulo={`${eje.nombre} en el tiempo`} mostrarEje={false} />
+    )
+  }
+
+  <Galeria imagenes={eje.galeria} />
+
+  <LlamadoDona titulo="Apoya este eje" />
+
+  <OtrosEjes ejes={ejes} actual={eje.slug} />
 </BaseLayout>
+
+<style>
+  .portada > .contenedor {
+    padding-block: var(--space-6) var(--space-9);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-7);
+  }
+  .portada :global(.ruta a) {
+    color: inherit;
+  }
+  .fila {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-7) var(--space-8);
+  }
+  .texto {
+    flex: 1 1 480px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-5);
+  }
+  h1 {
+    font-size: clamp(44px, 8vw, 80px);
+    line-height: 0.96;
+    letter-spacing: -0.025em;
+    hyphens: auto;
+  }
+  .completo {
+    margin-top: var(--space-3);
+    font-size: clamp(20px, 3vw, 26px);
+    font-weight: 700;
+  }
+  .corta {
+    max-width: 560px;
+    font-size: 20px;
+  }
+  .foto {
+    flex: 1 1 420px;
+    min-width: 0;
+    margin-right: 10px;
+  }
+  .foto :global(img) {
+    width: 100%;
+    height: auto;
+    border: var(--borde-foto);
+    box-shadow: var(--sombra-solida) var(--color-negro);
+    background: var(--color-negro);
+  }
+
+  .descripcion > .contenedor {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    max-width: calc(780px + 2 * var(--margen-lateral));
+    margin-inline: auto;
+  }
+  .descripcion h2 {
+    font-family: var(--font-body);
+    font-size: var(--font-size-etiqueta);
+    color: var(--color-mango);
+  }
+  .descripcion :global(.descripcion-texto) {
+    font-size: 20px;
+  }
+
+  .proyectos {
+    --s-fondo: var(--color-negro-2);
+  }
+  .proyectos > .contenedor {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-7);
+  }
+  .encabezado {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+  .encabezado .etiqueta {
+    color: var(--color-mango);
+  }
+  .proyectos ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr));
+    gap: var(--space-6);
+  }
+  .proyectos li {
+    display: flex;
+  }
+  .proyectos li > :global(*) {
+    flex: 1 1 auto;
+  }
+</style>
