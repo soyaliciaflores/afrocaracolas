@@ -1,5 +1,6 @@
 ---
-// Tarjeta de proyecto: foto, estado, nombre y resumen. Toda la tarjeta enlaza a la ficha.
+// Tarjeta de proyecto: foto, estado (y «Descargable» si tiene PDF), nombre y resumen.
+// Toda la tarjeta enlaza a la ficha.
 import ChipEstado from './ChipEstado.astro';
 import ImagenSanity from './ImagenSanity.astro';
 import Marcador from './Marcador.astro';
@@ -32,7 +33,10 @@ const Titulo = nivel;
     }
   </div>
   <div class="cuerpo">
-    <ChipEstado estado={p.estado} />
+    <div class="chips">
+      <ChipEstado estado={p.estado} />
+      {p.tieneDescargables && <span class="chip-descargable">Descargable</span>}
+    </div>
     <Titulo class="nombre">
       <a href={`/ejes/${p.eje.slug}/${p.slug}`}>{p.nombre}</a>
     </Titulo>
@@ -91,6 +95,24 @@ const Titulo = nivel;
     align-items: flex-start;
     gap: var(--space-3);
     padding: var(--space-5);
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+  .chip-descargable {
+    display: inline-block;
+    background: #f1eef2;
+    color: #3a3245;
+    border: 2px solid #f1eef2;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 700;
+    line-height: 1.3;
+    padding: 3px 10px;
   }
   .nombre {
     font-size: clamp(22px, 2.6vw, 28px);
