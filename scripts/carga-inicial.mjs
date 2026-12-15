@@ -38,6 +38,15 @@ const EJES = [
   ['Investigación afrocentrada', 'investigacion-afrocentrada'],
 ];
 
+// Frases destacadas de los ejes («Por qué este eje»). Textos de Gema, tal cual.
+const FRASES_EJES = {
+  'autonomia-politica': {
+    texto:
+      'Histórica y socioculturalmente nos han colocado fuera de la vida política, pública y de toma de decisiones para la construcción de una democracia más equitativa y racial.',
+    fuente: 'Afrocaracolas, ¿Quiénes somos?',
+  },
+};
+
 // Documentos que se reemplazaron por otro _id. Se borran solo si nada los referencia.
 const REEMPLAZADOS = {
   'eje-elcafro': 'eje-eicafro', // El nombre correcto es EICAfro; ElCAfro fue un error del cierre del Bloque 2.
@@ -257,6 +266,9 @@ let documentos = [
     campos: {
       nombre: local(nombre),
       ...(nombreCompleto && { nombreCompleto: local(nombreCompleto) }),
+      ...(FRASES_EJES[slug] && {
+        fraseDestacada: { texto: local(FRASES_EJES[slug].texto), fuente: local(FRASES_EJES[slug].fuente) },
+      }),
       slug: { _type: 'slug', current: slug },
       orden: i + 1,
     },

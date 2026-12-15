@@ -68,6 +68,28 @@ export const eje = defineType({
       description: 'Qué problema atiende el eje y cómo lo trabajan en territorio.',
     }),
     defineField({
+      name: 'fraseDestacada',
+      title: 'Frase destacada',
+      type: 'object',
+      description:
+        'Opcional. Una frase de la colectiva sobre este eje. Se muestra en un recuadro junto a la descripción, en la sección «Por qué este eje».',
+      options: { collapsible: true, collapsed: false },
+      fields: [
+        defineField({
+          name: 'texto',
+          title: 'Frase',
+          type: 'textoLargoLocal',
+          validation: maxCaracteres(280),
+        }),
+        defineField({
+          name: 'fuente',
+          title: 'Fuente',
+          type: 'textoLocal',
+          description: 'De dónde viene la frase, por ejemplo «Afrocaracolas, ¿Quiénes somos?».',
+        }),
+      ],
+    }),
+    defineField({
       name: 'fotoPrincipal',
       title: 'Foto principal',
       type: 'imagen',
