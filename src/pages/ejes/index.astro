@@ -1,8 +1,183 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import EnConstruccion from '../../components/EnConstruccion.astro';
+import ImagenSanity from '../../components/ImagenSanity.astro';
+import LlamadoDona from '../../components/LlamadoDona.astro';
+import Marcador from '../../components/Marcador.astro';
+import { colorEje } from '../../data/ejes';
+import { getEjes } from '../../lib/queries';
+
+const ejes = (await getEjes()).map((e) => ({ ...e, ...colorEje(e.slug) }));
+
+const cuantosProyectos = (n: number) =>
+  n === 0 ? 'Sin proyectos cargados' : n === 1 ? '1 proyecto' : `${n.toLocaleString('es-MX')} proyectos`;
+
+// Texto provisional aprobado por Alicia; Gema lo revisará.
+const ayuda = 'Elige un eje para ver de qué trata y qué proyectos lo sostienen.';
 ---
 
-<BaseLayout title="Ejes de trabajo">
-  <EnConstruccion titulo="Ejes de trabajo" bloque={4} />
+<BaseLayout title="Ejes de trabajo" description={ayuda}>
+  <section class="seccion encabezado" aria-labelledby="ejes-titulo">
+    <div class="contenedor">
+      <h1 id="ejes-titulo">Ejes de trabajo</h1>
+      <p class="ayuda">{ayuda}</p>
+    </div>
+  </section>
+
+  <section class="seccion lista" aria-label="Los ejes">
+    <div class="contenedor">
+      {ejes.length === 0 && <Marcador texto="Ejes de trabajo: cárgalos en el Studio" />}
+      <ul>
+        {
+          ejes.map((e, i) => (
+            <li>
+              <article class="eje" style={`--e-color: ${e.color}; --e-tinta: ${e.colorTexto}`}>
+                <div class="foto">
+                  {e.fotoPrincipal ? (
+                    <ImagenSanity
+                      imagen={e.fotoPrincipal}
+                      proporcion={16 / 9}
+                      sizes="(min-width: 1240px) 580px, (min-width: 800px) 46vw, 100vw"
+                      anchos={[360, 560, 760, 1000, 1200]}
+                      prioridad={i < 2}
+                    />
+                  ) : (
+                    <Marcador texto={`Foto del eje: ${e.nombre}`} proporcion="16 / 9" fondo="var(--color-negro)" />
+                  )}
+                </div>
+                <div class="cuerpo">
+                  <p class="etiqueta">
+                    Eje {e.orden} de {ejes.length}
+                  </p>
+                  <div>
+                    <h2>
+                      <a href={`/ejes/${e.slug}`}>{e.nombre}</a>
+                    </h2>
+                    {e.nombreCompleto && <p class="completo">{e.nombreCompleto}</p>}
+                  </div>
+                  {e.descripcionCorta ? (
+                    <p class="descripcion">{e.descripcionCorta}</p>
+                  ) : (
+                    <Marcador texto="Descripción corta del eje: cárgala en el Studio" fondo="var(--color-negro)" />
+                  )}
+                  <p class="pie">
+                    <span>{cuantosProyectos(e.proyectos.length)}</span>
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M5 12h14M13 6l6 6-6 6" />
+                    </svg>
+                  </p>
+                </div>
+              </article>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <LlamadoDona />
 </BaseLayout>
+
+<style>
+  .encabezado > .contenedor {
+    padding-block: var(--space-9) var(--space-7);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+  h1 {
+    font-size: clamp(44px, 8vw, 80px);
+    line-height: 0.96;
+  }
+  .ayuda {
+    max-width: 640px;
+    font-size: 20px;
+    color: var(--color-gris-texto);
+  }
+  .lista > .contenedor {
+    padding-block: 0 var(--space-10);
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(380px, 100%), 1fr));
+    gap: var(--space-7) var(--space-6);
+  }
+  li {
+    display: flex;
+  }
+  .eje {
+    position: relative;
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    background: var(--e-color);
+    color: var(--e-tinta);
+    border: 4px solid var(--color-negro);
+    outline: 2px solid var(--e-color);
+    margin-right: 12px;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    --color-foco: var(--color-blanco);
+  }
+  .eje:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: 12px 12px 0 var(--color-blanco);
+  }
+  .eje:has(a:focus-visible) {
+    outline: 3px solid var(--color-blanco);
+    outline-offset: 5px;
+  }
+  .eje a:focus-visible {
+    outline: none;
+  }
+  .foto {
+    border-bottom: 4px solid var(--color-negro);
+    background: var(--color-negro);
+  }
+  .foto :global(img) {
+    width: 100%;
+    height: auto;
+  }
+  .cuerpo {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: var(--space-5) var(--space-5) var(--space-6);
+  }
+  h2 {
+    font-size: clamp(30px, 4vw, 40px);
+    line-height: 1.02;
+  }
+  h2 a {
+    color: inherit;
+    text-decoration: none;
+  }
+  /* El enlace cubre toda la tarjeta. */
+  h2 a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  .eje:hover h2 a {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 5px;
+  }
+  .completo {
+    margin-top: var(--space-2);
+    font-size: 19px;
+    font-weight: 700;
+  }
+  .pie {
+    margin-top: auto;
+    padding-top: var(--space-3);
+    border-top: 3px solid currentColor;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-3);
+    font-weight: 700;
+  }
+</style>
