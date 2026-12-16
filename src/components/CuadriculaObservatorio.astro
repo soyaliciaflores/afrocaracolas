@@ -1,0 +1,24 @@
+---
+// Cuadrícula decorativa de 32 cuadros (uno por estado) en tonos turquesa. Inicio y /observatorio.
+const TONOS = ['#13A3A0', '#0E7C7A', '#7FD3D1', '#3A3038'];
+const cuadros = Array.from({ length: 32 }, (_, j) => TONOS[(j * 5 + 1) % TONOS.length]);
+---
+
+<div class="cuadricula" aria-hidden="true">
+  {cuadros.map((c) => <span style={`background: ${c}`} />)}
+</div>
+
+<style>
+  .cuadricula {
+    flex: 1 1 420px;
+    min-width: 0;
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 6px;
+    background: var(--color-negro);
+    padding: var(--space-4);
+  }
+  span {
+    aspect-ratio: 1 / 1;
+  }
+</style>
