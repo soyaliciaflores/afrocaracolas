@@ -1,6 +1,8 @@
 ---
-// Muestra Portable Text de Sanity: párrafos, subtítulos, citas, listas, negritas, cursivas y enlaces.
-import type { Bloques } from '../lib/queries';
+// Muestra Portable Text de Sanity: párrafos, subtítulos, citas, listas, negritas, cursivas, enlaces
+// y fotos (bloques `imagen` del contenido de las notas, ya resueltos en la consulta).
+import ImagenSanity from './ImagenSanity.astro';
+import type { Bloques, Imagen } from '../lib/queries';
 
 interface Span {
   _type: 'span';
@@ -24,9 +26,17 @@ interface Props {
 const { bloques, class: clase } = Astro.props;
 
 // Agrupa los elementos de lista consecutivos en un solo <ul> u <ol>.
-type Grupo = { tipo: 'bloque'; bloque: Bloque } | { tipo: 'lista'; lista: 'bullet' | 'number'; items: Bloque[] };
+type Grupo =
+  | { tipo: 'bloque'; bloque: Bloque }
+  | { tipo: 'lista'; lista: 'bullet' | 'number'; items: Bloque[] }
+  | { tipo: 'imagen'; imagen: Imagen };
 const grupos: Grupo[] = [];
 for (const b of bloques as Bloque[]) {
+  if (b._type === 'imagen') {
+    const img = b as unknown as Imagen;
+    if (img.asset && img.url) grupos.push({ tipo: 'imagen', imagen: img });
+    continue;
+  }
   if (b._type !== 'block') continue;
   const ultimo = grupos[grupos.length - 1];
   if (b.listItem) {
@@ -64,6 +74,14 @@ const etiqueta = (estilo?: string) =>
 <div class:list={['texto-enriquecido', clase]}>
   {
     grupos.map((g) => {
+      if (g.tipo === 'imagen') {
+        return (
+          <figure class="foto">
+            <ImagenSanity imagen={g.imagen} sizes="(min-width: 820px) 760px, 100vw" anchos={[360, 560, 760, 1024, 1520]} />
+            {g.imagen.pie && <figcaption>{g.imagen.pie}</figcaption>}
+          </figure>
+        );
+      }
       if (g.tipo === 'lista') {
         const Lista = g.lista === 'number' ? 'ol' : 'ul';
         return (
@@ -94,6 +112,21 @@ const etiqueta = (estilo?: string) =>
   .texto-enriquecido :global(ol) {
     margin: 0;
     padding-left: 1.25em;
+  }
+  .foto {
+    margin: var(--space-4) 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+  .foto :global(img) {
+    width: 100%;
+    height: auto;
+    border: var(--borde-foto);
+  }
+  figcaption {
+    font-size: var(--font-size-sm);
+    color: var(--color-gris-texto);
   }
   .texto-enriquecido :global(blockquote) {
     margin: 0;

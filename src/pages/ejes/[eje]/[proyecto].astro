@@ -5,13 +5,14 @@ import ChipEje from '../../../components/ChipEje.astro';
 import ChipEstado from '../../../components/ChipEstado.astro';
 import Galeria from '../../../components/Galeria.astro';
 import ImagenSanity from '../../../components/ImagenSanity.astro';
+import ListaDescargables from '../../../components/ListaDescargables.astro';
 import LlamadoDona from '../../../components/LlamadoDona.astro';
 import Marcador from '../../../components/Marcador.astro';
 import RutaNavegacion from '../../../components/RutaNavegacion.astro';
 import TarjetaPublicacion from '../../../components/TarjetaPublicacion.astro';
 import TextoEnriquecido from '../../../components/TextoEnriquecido.astro';
 import { colorEje } from '../../../data/ejes';
-import { fechaLarga, mesYAnio, tamanoArchivo } from '../../../lib/formato';
+import { fechaLarga, mesYAnio } from '../../../lib/formato';
 import { getAjustes, getProyecto, getProyectos, type ProyectoResumen } from '../../../lib/queries';
 import { urlImagen } from '../../../lib/sanity';
 
@@ -79,7 +80,7 @@ const desdeProyecto = [
     fecha: n.fecha ?? '',
     tipo: TIPOS_NOTA[n.tipo],
     titulo: n.titulo,
-    href: undefined,
+    href: `/en-el-tiempo/${n.slug}`,
     imagen: n.imagen?.asset ? n.imagen : undefined,
   })),
 ]
@@ -204,46 +205,7 @@ const desdeProyecto = [
     </div>
   </section>
 
-  {
-    p.descargables.length > 0 && (
-      <section class="seccion descargables" aria-labelledby="descargables-titulo">
-        <div class="contenedor">
-          <h2 id="descargables-titulo" class="titulo-seccion">
-            Descargables
-          </h2>
-          <ul>
-            {p.descargables.map((d) => {
-              const detalle = ['PDF', d.tamano ? tamanoArchivo(d.tamano) : undefined].filter(Boolean).join(' · ');
-              return (
-                <li>
-                  <svg class="icono" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z" />
-                    <path d="M14 3v5h5M9 13h6M9 17h6" />
-                  </svg>
-                  <div class="archivo">
-                    <h3>{d.titulo}</h3>
-                    <p>{detalle}</p>
-                  </div>
-                  <a
-                    class="boton"
-                    href={`${d.url}?dl=`}
-                    download
-                    aria-label={`Descargar ${d.titulo} (${detalle})`}
-                    style="--b-fondo: var(--color-mango); --b-tinta: var(--color-negro)"
-                  >
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="M12 4v12M6 10l6 6 6-6M5 20h14" />
-                    </svg>
-                    Descargar
-                  </a>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      </section>
-    )
-  }
+  <ListaDescargables archivos={p.descargables} titulo="Descargables" />
 
   {
     desdeProyecto.length > 0 && (
@@ -435,48 +397,6 @@ const desdeProyecto = [
   }
   .ficha .boton {
     padding: 14px var(--space-5);
-  }
-
-  .descargables {
-    --s-fondo: var(--color-negro-2);
-  }
-  .descargables > .contenedor {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-6);
-  }
-  .descargables ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
-  }
-  .descargables li {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-4);
-    padding: var(--space-4) var(--space-5);
-    border: 2px solid var(--color-linea);
-    border-left: 8px solid var(--color-mango);
-  }
-  .icono {
-    flex: 0 0 auto;
-    color: var(--color-mango);
-  }
-  .archivo {
-    flex: 1 1 260px;
-    min-width: 0;
-  }
-  .archivo h3 {
-    font-size: 22px;
-    line-height: 1.15;
-  }
-  .archivo p {
-    font-size: var(--font-size-sm);
-    color: var(--color-gris-texto);
   }
 
   .desde {

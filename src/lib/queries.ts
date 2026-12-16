@@ -83,7 +83,7 @@ export interface Proyecto extends ProyectoResumen {
   galeria: Imagen[];
   cita?: { texto: string; autora?: string; comunidad?: string };
   cifras: { valor: string; etiqueta: string }[];
-  descargables: { titulo: string; url: string; tamano?: number }[];
+  descargables: Descargable[];
   destacado: boolean;
   notas: NotaResumen[];
   publicaciones: PublicacionRedes[];
@@ -103,9 +103,22 @@ export interface NotaResumen {
   proyecto?: ProyectoRef;
 }
 
+/** Archivo para descargar (ficha de proyecto y nota). */
+export interface Descargable {
+  titulo: string;
+  url: string;
+  /** Tamaño en bytes. */
+  tamano?: number;
+  /** Extensión del archivo, por ejemplo «pdf». */
+  formato?: string;
+}
+
 export interface Nota extends NotaResumen {
+  /** Contenido con párrafos, subtítulos y fotos (bloques `imagen` ya resueltos). */
   cuerpo?: Bloques;
-  archivos: { titulo: string; url: string }[];
+  archivos: Descargable[];
+  /** El proyecto completo, para mostrar su tarjeta. */
+  proyectoTarjeta?: ProyectoResumen;
 }
 
 export interface PublicacionRedes {
@@ -136,6 +149,9 @@ export interface Ajustes {
   correo?: string;
   redes: { instagram?: string; facebook?: string; tiktok?: string };
   donorboxUrl?: string;
+  /** Párrafo de bienvenida de /contacto. */
+  textoContacto?: Bloques;
+  avisoPrivacidad?: Bloques;
 }
 
 export interface PaginaInicio {
@@ -167,6 +183,9 @@ export interface PaginaDona {
   usos: { titulo: string; texto?: string; eje?: EjeRef }[];
   otrasFormas?: Bloques;
   preguntasFrecuentes: { pregunta: string; respuesta: string }[];
+  comoDonar?: Bloques;
+  /** Si existe, el botón «Dona» de /dona lleva aquí. */
+  enlaceDonar?: string;
 }
 
 // ── Fragmentos GROQ ───────────────────────────────────────────────────────
@@ -209,6 +228,9 @@ const proyectoResumen = `{
 
 // Fecha del evento (date). Las notas viejas sin fechaEvento usan publishedAt.
 const fechaNota = 'coalesce(fechaEvento, publishedAt)';
+// Orden cronológico; si dos notas tienen la misma fecha, va primero la que se publicó antes.
+const ordenAsc = `order(${fechaNota} asc, publishedAt asc)`;
+const ordenDesc = `order(${fechaNota} desc, publishedAt desc)`;
 
 const notaCampos = `
   _id,
@@ -258,19 +280,45 @@ const ejeResumen = `
   "proyectos": *[_type == "proyecto" && eje._ref == ^._id] | order(nombre.es asc) ${proyectoResumen}
 `;
 
+// Archivo para descargar: título, URL, tamaño y extensión.
+const descargable = `{ "titulo": ${l('titulo')}, "url": archivo.asset->url, "tamano": archivo.asset->size, "formato": archivo.asset->extension }`;
+
+// Contenido con fotos (contenidoLocal): las fotos traen su URL, medidas y textos en el idioma pedido.
+const contenido = (campo: string) => `coalesce(${campo}[$lang], ${campo}.es)[]{
+  ...,
+  _type == "imagen" => {
+    "url": asset->url,
+    "ancho": asset->metadata.dimensions.width,
+    "alto": asset->metadata.dimensions.height,
+    "lqip": asset->metadata.lqip,
+    "alt": ${l('alt')},
+    "pie": ${l('pie')}
+  }
+}`;
+
 // ── Consultas ─────────────────────────────────────────────────────────────
 
 function fetch<T>(query: string, params: Record<string, unknown> = {}): Promise<T> {
   return getSanityClient().fetch<T>(query, { lang: 'es', ...params });
 }
 
-/** Ajustes generales: correo, redes, Donorbox. */
+// Los ajustes se piden en cada página (pie de página): se guardan para no repetir la consulta.
+const ajustesPorIdioma = new Map<Lang, Promise<Ajustes | null>>();
+
+/** Ajustes generales: correo, redes, Donorbox, texto de Contacto y aviso de privacidad. */
 export function getAjustes(lang: Lang = 'es') {
-  return fetch<Ajustes>(
+  if (!ajustesPorIdioma.has(lang)) ajustesPorIdioma.set(lang, consultarAjustes(lang));
+  return ajustesPorIdioma.get(lang)!;
+}
+
+function consultarAjustes(lang: Lang) {
+  return fetch<Ajustes | null>(
     `*[_id == "ajustesSitio"][0]{
       correo,
       "redes": coalesce(redes, {}),
-      donorboxUrl
+      donorboxUrl,
+      "textoContacto": ${l('textoContacto')},
+      "avisoPrivacidad": ${l('avisoPrivacidad')}
     }`,
     { lang },
   );
@@ -291,7 +339,7 @@ export function getEje(slug: string, lang: Lang = 'es') {
       "descripcion": ${l('descripcion')},
       "fraseDestacada": select(defined(fraseDestacada.texto.es) => fraseDestacada{ "texto": ${l('texto')}, "fuente": ${l('fuente')} }),
       ${galeria},
-      "momentos": *[_type == "nota" && enLineaDelTiempo == true && ^._id in ejes[]._ref && defined(${fechaNota})] | order(${fechaNota} asc) ${notaResumen},
+      "momentos": *[_type == "nota" && enLineaDelTiempo == true && ^._id in ejes[]._ref && defined(${fechaNota})] | ${ordenAsc} ${notaResumen},
       "publicaciones": *[${publicacionVisible} && ^._id in ejes[]._ref] | order(fecha desc)[0...8] ${publicacion}
     }`,
     { slug, lang },
@@ -334,10 +382,10 @@ export function getProyecto(ejeSlug: string, slug: string, lang: Lang = 'es') {
       ${galeria},
       "cita": cita{ "texto": ${l('texto')}, "autora": ${l('autora')}, "comunidad": ${l('comunidad')} },
       "cifras": coalesce(cifras[]{ valor, "etiqueta": ${l('etiqueta')} }, []),
-      "descargables": coalesce(descargables[]{ "titulo": ${l('titulo')}, "url": archivo.asset->url, "tamano": archivo.asset->size }, []),
+      "descargables": coalesce(descargables[defined(archivo.asset)]${descargable}, []),
       "destacado": coalesce(destacado, false),
       ${ejeRef},
-      "notas": *[_type == "nota" && proyecto._ref == ^._id] | order(${fechaNota} desc) ${notaResumen},
+      "notas": *[_type == "nota" && proyecto._ref == ^._id] | ${ordenDesc} ${notaResumen},
       "publicaciones": *[${publicacionVisible} && proyecto._ref == ^._id] | order(fecha desc) ${publicacion}
     }`,
     { ejeSlug, slug, lang },
@@ -347,18 +395,24 @@ export function getProyecto(ejeSlug: string, slug: string, lang: Lang = 'es') {
 /** Notas más recientes de cualquier tipo (Inicio). */
 export function getNotasRecientes(limite = 3, lang: Lang = 'es') {
   return fetch<NotaResumen[]>(
-    `*[_type == "nota" && defined(slug.current)] | order(${fechaNota} desc)[0...$limite] ${notaResumen}`,
+    `*[_type == "nota" && defined(slug.current)] | ${ordenDesc}[0...$limite] ${notaResumen}`,
     { limite, lang },
   );
 }
 
-/** Una nota completa con su contenido y archivos. */
+/** Todas las notas con slug, para generar sus páginas (/en-el-tiempo/[slug]). */
+export function getNotas(lang: Lang = 'es') {
+  return fetch<NotaResumen[]>(`*[_type == "nota" && defined(slug.current)] | ${ordenAsc} ${notaResumen}`, { lang });
+}
+
+/** Una nota completa con su contenido, archivos y proyecto (/en-el-tiempo/[slug]). */
 export function getNota(slug: string, lang: Lang = 'es') {
   return fetch<Nota | null>(
     `*[_type == "nota" && slug.current == $slug][0]{
       ${notaCampos},
-      "cuerpo": ${l('body')},
-      "archivos": coalesce(archivos[]{ "titulo": ${l('titulo')}, "url": archivo.asset->url }, [])
+      "cuerpo": ${contenido('body')},
+      "archivos": coalesce(archivos[defined(archivo.asset)]${descargable}, []),
+      "proyectoTarjeta": select(defined(proyecto->eje->slug.current) => proyecto->${proyectoResumen})
     }`,
     { slug, lang },
   );
@@ -367,7 +421,7 @@ export function getNota(slug: string, lang: Lang = 'es') {
 /** Momentos de la línea del tiempo, del más antiguo al más reciente (/en-el-tiempo). */
 export function getLineaDelTiempo(lang: Lang = 'es') {
   return fetch<NotaResumen[]>(
-    `*[_type == "nota" && enLineaDelTiempo == true && defined(${fechaNota})] | order(${fechaNota} asc) ${notaResumen}`,
+    `*[_type == "nota" && enLineaDelTiempo == true && defined(${fechaNota})] | ${ordenAsc} ${notaResumen}`,
     { lang },
   );
 }
@@ -375,7 +429,7 @@ export function getLineaDelTiempo(lang: Lang = 'es') {
 /** Los momentos más recientes de la línea del tiempo, en orden cronológico (Inicio). */
 export async function getMomentosRecientes(limite = 4, lang: Lang = 'es') {
   const recientes = await fetch<NotaResumen[]>(
-    `*[_type == "nota" && enLineaDelTiempo == true && defined(${fechaNota})] | order(${fechaNota} desc)[0...$limite] ${notaResumen}`,
+    `*[_type == "nota" && enLineaDelTiempo == true && defined(${fechaNota})] | ${ordenDesc}[0...$limite] ${notaResumen}`,
     { limite, lang },
   );
   return recientes.reverse();
@@ -446,7 +500,9 @@ export function getPaginaDona(lang: Lang = 'es') {
       "porQueDonar": ${l('porQueDonar')},
       "usos": coalesce(usos[]{ "titulo": ${l('titulo')}, "texto": ${l('texto')}, ${ejeRef} }, []),
       "otrasFormas": ${l('otrasFormas')},
-      "preguntasFrecuentes": coalesce(preguntasFrecuentes[]{ "pregunta": ${l('pregunta')}, "respuesta": ${l('respuesta')} }, [])
+      "preguntasFrecuentes": coalesce(preguntasFrecuentes[]{ "pregunta": ${l('pregunta')}, "respuesta": ${l('respuesta')} }, []),
+      "comoDonar": ${l('comoDonar')},
+      enlaceDonar
     }`,
     { lang },
   );

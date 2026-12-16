@@ -1,0 +1,97 @@
+---
+// Sección de archivos para descargar (ficha de proyecto y nota). Se oculta si no hay archivos.
+import { tamanoArchivo } from '../lib/formato';
+import type { Descargable } from '../lib/queries';
+
+interface Props {
+  archivos: Descargable[];
+  titulo: string;
+  /** Fondo de la sección, para alternar con las vecinas. */
+  fondo?: string;
+}
+const { archivos, titulo, fondo = 'var(--color-negro-2)' } = Astro.props;
+---
+
+{
+  archivos.length > 0 && (
+    <section class="seccion descargables" style={`--s-fondo: ${fondo}`} aria-labelledby="descargables-titulo">
+      <div class="contenedor">
+        <h2 id="descargables-titulo" class="titulo-seccion">
+          {titulo}
+        </h2>
+        <ul>
+          {archivos.map((d) => {
+            const detalle = [d.formato ? d.formato.toUpperCase() : 'Archivo', d.tamano ? tamanoArchivo(d.tamano) : undefined]
+              .filter(Boolean)
+              .join(' · ');
+            return (
+              <li>
+                <svg class="icono" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z" />
+                  <path d="M14 3v5h5M9 13h6M9 17h6" />
+                </svg>
+                <div class="archivo">
+                  <h3>{d.titulo}</h3>
+                  <p>{detalle}</p>
+                </div>
+                <a
+                  class="boton"
+                  href={`${d.url}?dl=`}
+                  download
+                  aria-label={`Descargar ${d.titulo} (${detalle})`}
+                  style="--b-fondo: var(--color-mango); --b-tinta: var(--color-negro)"
+                >
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 4v12M6 10l6 6 6-6M5 20h14" />
+                  </svg>
+                  Descargar
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .descargables > .contenedor {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+  li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4);
+    padding: var(--space-4) var(--space-5);
+    border: 2px solid var(--color-linea);
+    border-left: 8px solid var(--color-mango);
+  }
+  .icono {
+    flex: 0 0 auto;
+    color: var(--color-mango);
+  }
+  .archivo {
+    flex: 1 1 260px;
+    min-width: 0;
+  }
+  .archivo h3 {
+    font-size: 22px;
+    line-height: 1.15;
+  }
+  .archivo p {
+    font-size: var(--font-size-sm);
+    color: var(--color-gris-texto);
+  }
+</style>

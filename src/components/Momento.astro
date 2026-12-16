@@ -1,5 +1,5 @@
 ---
-// Un momento de la línea del tiempo: año, día, título, resumen y ejes.
+// Un momento de la línea del tiempo: año, día, título (enlace a su nota), resumen y ejes.
 // Va dentro de un <ol>. La fecha es la del evento (fechaEvento, sin hora).
 //   horizontal: punto y año con línea de color debajo (Inicio, En el tiempo).
 //   vertical: año grande y línea corta a la izquierda, texto a la derecha (página de un eje).
@@ -30,7 +30,9 @@ const ejes = mostrarEje ? m.ejes : [];
         <p class="etiqueta fecha">{diaYMes(m.fecha)}</p>
       </div>
       <div class="que">
-        <h3>{m.titulo}</h3>
+        <h3>
+          <a href={`/en-el-tiempo/${m.slug}`}>{m.titulo}</a>
+        </h3>
         {m.resumen && <p class="resumen">{m.resumen}</p>}
         {ejes.length > 0 && (
           <ul class="ejes" aria-label="Ejes">
@@ -50,7 +52,9 @@ const ejes = mostrarEje ? m.ejes : [];
         <time datetime={m.fecha.slice(0, 10)}>{anio(m.fecha)}</time>
       </p>
       <p class="etiqueta fecha">{diaYMes(m.fecha)}</p>
-      <h3>{m.titulo}</h3>
+      <h3>
+          <a href={`/en-el-tiempo/${m.slug}`}>{m.titulo}</a>
+        </h3>
       {m.resumen && <p class="resumen">{m.resumen}</p>}
       {ejes.length > 0 && (
         <ul class="ejes" aria-label="Ejes">
@@ -97,6 +101,16 @@ const ejes = mostrarEje ? m.ejes : [];
   h3 {
     font-size: 22px;
     line-height: 1.15;
+  }
+  h3 a {
+    color: inherit;
+    text-decoration-color: var(--m-color);
+    text-decoration-thickness: 3px;
+    text-underline-offset: 5px;
+  }
+  h3 a:hover {
+    color: inherit;
+    text-decoration-color: currentColor;
   }
   .resumen {
     font-size: var(--font-size-sm);
