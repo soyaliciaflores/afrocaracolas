@@ -1,0 +1,44 @@
+---
+// Aviso de privacidad: el texto viene de «Ajustes del sitio → Aviso de privacidad».
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Marcador from '../components/Marcador.astro';
+import TextoEnriquecido from '../components/TextoEnriquecido.astro';
+import { getAjustes } from '../lib/queries';
+
+const ajustes = await getAjustes();
+---
+
+<BaseLayout title="Aviso de privacidad">
+  <section class="seccion aviso" aria-labelledby="aviso-titulo">
+    <div class="contenedor">
+      <h1 id="aviso-titulo">Aviso de privacidad</h1>
+      {
+        ajustes?.avisoPrivacidad?.length ? (
+          <TextoEnriquecido bloques={ajustes.avisoPrivacidad} class="lectura" />
+        ) : (
+          <Marcador texto="Aviso de privacidad — lo redacta la colectiva" />
+        )
+      }
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .aviso > .contenedor {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+  h1 {
+    font-size: clamp(40px, 7vw, 72px);
+    line-height: 1;
+  }
+  .contenedor :global(.lectura) {
+    max-width: 72ch;
+  }
+  .contenedor :global(.lectura h3),
+  .contenedor :global(.lectura h4) {
+    margin-top: var(--space-4);
+    color: var(--color-mango);
+  }
+</style>

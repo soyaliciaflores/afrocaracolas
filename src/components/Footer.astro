@@ -1,8 +1,17 @@
 ---
 import { Image } from 'astro:assets';
 import logo from '../assets/logo.jpeg';
-import { DONA_LINK, FACEBOOK_URL, INSTAGRAM_URL, NAV_LINKS, SITE_TITLE } from '../consts';
+import { DONA_LINK, NAV_LINKS, SITE_TITLE } from '../consts';
+import { getAjustes } from '../lib/queries';
 import Franja from './Franja.astro';
+
+// Correo y redes de «Ajustes del sitio» (los mismos que en /contacto). Lo que esté vacío no aparece.
+const ajustes = await getAjustes();
+const redes = [
+  { nombre: 'Instagram', url: ajustes?.redes.instagram },
+  { nombre: 'Facebook', url: ajustes?.redes.facebook },
+  { nombre: 'TikTok', url: ajustes?.redes.tiktok },
+].filter((r): r is { nombre: string; url: string } => Boolean(r.url));
 
 const year = new Date().getFullYear();
 const enlaces = [...NAV_LINKS.filter((l) => l.href !== '/' && l.href !== '/contacto'), DONA_LINK];
@@ -33,14 +42,17 @@ const enlaces = [...NAV_LINKS.filter((l) => l.href !== '/' && l.href !== '/conta
       <div>
         <p class="columna-titulo">Contacto</p>
         <ul>
+          {ajustes?.correo && <li><a class="correo" href={`mailto:${ajustes.correo}`}>{ajustes.correo}</a></li>}
           <li><a href="/contacto">Contacto</a></li>
-          <li><a href={INSTAGRAM_URL}>Instagram</a></li>
-          <li><a href={FACEBOOK_URL}>Facebook</a></li>
+          {redes.map((r) => <li><a href={r.url}>{r.nombre}</a></li>)}
         </ul>
       </div>
     </div>
   </div>
-  <p class="contenedor derechos">© {year} {SITE_TITLE}</p>
+  <div class="contenedor derechos">
+    <p>© {year} {SITE_TITLE}</p>
+    <a href="/aviso-de-privacidad">Aviso de privacidad</a>
+  </div>
   <Franja />
 </footer>
 
@@ -105,5 +117,12 @@ const enlaces = [...NAV_LINKS.filter((l) => l.href !== '/' && l.href !== '/conta
   }
   .derechos {
     padding-bottom: var(--space-5);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-5);
+  }
+  .correo {
+    overflow-wrap: anywhere;
   }
 </style>

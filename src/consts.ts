@@ -6,8 +6,10 @@ export const SITE_URL = 'https://afrocaracolas.org';
 // Etiqueta de idioma para <html lang> por cada locale de Astro.
 export const LANG_TAGS: Record<string, string> = { es: 'es-MX', en: 'en' };
 
-export const INSTAGRAM_URL = 'https://www.instagram.com/afrocaracolas';
-export const FACEBOOK_URL = 'https://www.facebook.com/share/198J1UVWpK/';
+// Observatorio: el mismo nombre y la misma pregunta en el Inicio y en /observatorio.
+export const NOMBRE_INDICE = 'IACA (Índice de Armonización Constitucional Afromexicano)';
+export const PREGUNTA_OBSERVATORIO =
+  '¿Qué tanto han avanzado los congresos de los 32 estados en reconocer a los pueblos afromexicanos como sujetos de derechos? Publicaremos el índice con resultados por entidad.';
 
 export const NAV_LINKS = [
   { href: '/', label: 'Inicio' },
