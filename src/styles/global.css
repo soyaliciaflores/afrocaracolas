@@ -122,6 +122,11 @@ img {
   padding-inline: var(--margen-lateral);
 }
 
+/* Lo que se oculta con el atributo hidden no se muestra aunque tenga display propio. */
+[hidden] {
+  display: none !important;
+}
+
 .sr-only {
   position: absolute !important;
   width: 1px;
