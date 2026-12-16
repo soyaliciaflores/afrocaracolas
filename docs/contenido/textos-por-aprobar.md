@@ -184,11 +184,11 @@ La lista de campos vive en `studio/schemas/textosSitio.json`: si se agrega un te
 | Texto | Dónde aparece | Dónde se edita | Origen |
 |---|---|---|---|
 | Saberes Itinerantes | Pie de página, bajo el nombre. | Pie de página → Lema bajo el logo | Ref. Inicio |
-| Colectiva antirracista y afrofeminista de mujeres afromexicanas. Afropulco y Costa Chica, Guerrero. | Pie de página, bajo el logo. | Pie de página → Descripción | Ref. Inicio |
+| Colectiva antirracista y afrofeminista de mujeres afromexicanas. Afropulco y Costa Chica, Guerrero. | Pie de página, bajo el logo. **Imagen para redes:** `public/imagen-redes.png` lleva escrita la frase «Colectiva antirracista y afrofeminista de mujeres afromexicanas»; si cambia, volver a correr `node scripts/imagen-redes.mjs`. | Pie de página → Descripción | Ref. Inicio |
 | Sitio | Título de la columna de enlaces. | Pie de página → Columna «Sitio» | Ref. Inicio |
 | Contacto | Título de la columna de contacto. | Pie de página → Columna «Contacto» | Ref. Inicio |
 | Aviso de privacidad | Enlace del pie de página y título de su página. | Pie de página → Aviso de privacidad | Alicia |
-| Colectiva antirracista y afrofeminista de mujeres afromexicanas en Afropulco y la Costa Chica de Guerrero. | Lo que ven buscadores y redes en las páginas que no tienen descripción propia. | Pie de página → Descripción para buscadores | Laura (con las palabras de CLAUDE.md) |
+| Colectiva antirracista y afrofeminista de mujeres afromexicanas en Afropulco y la Costa Chica de Guerrero. | Lo que ven buscadores y redes en las páginas que no tienen descripción propia. **Imagen para redes:** `public/imagen-redes.png` lleva escrita la frase «Colectiva antirracista y afrofeminista de mujeres afromexicanas»; si cambia, volver a correr `node scripts/imagen-redes.mjs`. | Pie de página → Descripción para buscadores | Laura (con las palabras de CLAUDE.md) |
 
 ## Página no encontrada
 
