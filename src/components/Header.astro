@@ -72,12 +72,33 @@ function estado(href: string) {
     boton.setAttribute('aria-label', abierto ? 'Cerrar menú' : 'Abrir menú');
   }
 
-  boton?.addEventListener('click', () => poner(boton.getAttribute('aria-expanded') !== 'true'));
+  const abierto = () => boton?.getAttribute('aria-expanded') === 'true';
+
+  boton?.addEventListener('click', () => poner(!abierto()));
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && boton?.getAttribute('aria-expanded') === 'true') {
+    if (!boton || !menu || !abierto()) return;
+    if (e.key === 'Escape') {
       poner(false);
       boton.focus();
+      return;
     }
+    // Con el menú abierto, el tabulador da vuelta entre el botón y los enlaces del menú.
+    if (e.key === 'Tab') {
+      const enfocables = [boton, ...menu.querySelectorAll<HTMLElement>('a')];
+      const primero = enfocables[0];
+      const ultimo = enfocables[enfocables.length - 1];
+      if (e.shiftKey && document.activeElement === primero) {
+        e.preventDefault();
+        ultimo.focus();
+      } else if (!e.shiftKey && document.activeElement === ultimo) {
+        e.preventDefault();
+        primero.focus();
+      }
+    }
+  });
+  // Si la pantalla crece y el menú deja de ser colapsable, se cierra para no atrapar el foco.
+  window.matchMedia('(min-width: 1081px)').addEventListener('change', (e) => {
+    if (e.matches) poner(false);
   });
 </script>
 
