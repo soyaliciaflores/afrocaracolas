@@ -24,6 +24,7 @@ Objetivo del sitio: que una persona donante entienda qué hace la colectiva en t
 - Todo el trabajo va en la rama `rediseno`. Nunca hagas commit ni push a `main` ni merge a `main` sin una instrucción explícita.
 - Producción (afrocaracolas.org) hoy es una página "Próximamente" subida a mano con Netlify Drop. No está conectada a este repo. No toques Netlify ni el DNS (Namecheap).
 - El sitio nuevo se despliega en Vercel desde `rediseno` (rama de producción en Vercel): https://afrocaracolas.vercel.app y el Preview https://afrocaracolas-git-rediseno-imaliciaflores.vercel.app. El dominio afrocaracolas.org no se conecta hasta que Gema apruebe el lanzamiento.
+- Publicar en el Studio reconstruye el sitio en 1–2 minutos mediante un webhook de Sanity a un Deploy Hook de Vercel, rama `rediseno`.
 - Commits pequeños y en español, que digan qué cambió (`Agrega franja multicolor al header`).
 - No instales, quites ni actualices dependencias sin que el bloque lo pida. Si crees que hace falta una, propónla en el reporte.
 - Nunca subas secretos. `.env` y `.env.local` deben estar en `.gitignore`.
