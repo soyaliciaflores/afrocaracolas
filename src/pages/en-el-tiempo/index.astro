@@ -120,6 +120,7 @@ const descripcion = 'El camino que hemos andado, desde 2021.';
   const botones = [...document.querySelectorAll<HTMLButtonElement>('[data-filtro]')];
   const anios = [...document.querySelectorAll<HTMLElement>('[data-anio]')];
   const estado = document.querySelector<HTMLElement>('[data-estado]');
+  const reciente = document.querySelector<HTMLElement>('[data-ir-reciente]');
   const ejes = new Set(botones.map((b) => b.dataset.filtro).filter(Boolean));
 
   function aplicar(eje: string) {
@@ -136,6 +137,8 @@ const descripcion = 'El camino que hemos andado, desde 2021.';
       total += visibles;
     }
     if (estado) estado.textContent = total === 0 ? 'Todavía no hay momentos de este eje' : '';
+    // Sin momentos visibles no hay a dónde bajar.
+    if (reciente) reciente.hidden = total === 0;
   }
 
   // #eje-autonomia-politica → ese eje; cualquier otra cosa → todos.
@@ -156,7 +159,7 @@ const descripcion = 'El camino que hemos andado, desde 2021.';
   });
 
   // «Ir a lo más reciente» baja al último año visible sin borrar el filtro de la URL.
-  document.querySelector('[data-ir-reciente]')?.addEventListener('click', (e) => {
+  reciente?.addEventListener('click', (e) => {
     const visibles = anios.filter((a) => !a.hidden);
     const destino = visibles[visibles.length - 1];
     if (!destino) return;

@@ -48,6 +48,10 @@ const vecinos = [
   anterior && { nota: anterior, etiqueta: 'Momento anterior', clase: 'anterior' },
   siguiente && { nota: siguiente, etiqueta: 'Momento siguiente', clase: 'siguiente' },
 ].filter((v): v is { nota: NotaResumen; etiqueta: string; clase: string } => Boolean(v));
+
+// Después de la portada (negro), las secciones visibles alternan negro secundario y negro.
+const visibles = ['contenido', ...(n.archivos.length ? ['archivos'] : []), ...(n.proyectoTarjeta || n.ejes.length ? ['relacionado'] : []), ...(vecinos.length ? ['vecinos'] : [])];
+const fondo = (s: string) => (visibles.indexOf(s) % 2 === 0 ? 'var(--color-negro-2)' : 'var(--color-negro)');
 ---
 
 <BaseLayout title={n.titulo} description={n.resumen} image={imagenRedes}>
@@ -95,7 +99,7 @@ const vecinos = [
     </div>
   </section>
 
-  <section class="seccion contenido" aria-label="Contenido de la nota">
+  <section class="seccion contenido" style={`--s-fondo: ${fondo('contenido')}`} aria-label="Contenido de la nota">
     <div class="contenedor">
       {
         n.cuerpo?.length ? (
@@ -107,11 +111,11 @@ const vecinos = [
     </div>
   </section>
 
-  <ListaDescargables archivos={n.archivos} titulo="Archivos" fondo="var(--color-negro)" />
+  <ListaDescargables archivos={n.archivos} titulo="Archivos" fondo={fondo('archivos')} />
 
   {
     (n.proyectoTarjeta || n.ejes.length > 0) && (
-      <section class="seccion relacionado" aria-label="Relacionado">
+      <section class="seccion relacionado" style={`--s-fondo: ${fondo('relacionado')}`} aria-label="Relacionado">
         <div class="contenedor">
           {n.proyectoTarjeta && (
             <div class="bloque">
@@ -140,7 +144,7 @@ const vecinos = [
 
   {
     vecinos.length > 0 && (
-      <nav class="seccion vecinos" aria-label="Línea del tiempo">
+      <nav class="seccion vecinos" style={`--s-fondo: ${fondo('vecinos')}`} aria-label="Línea del tiempo">
         <div class="contenedor">
           <ul>
             {vecinos.map((v) => (
@@ -245,9 +249,6 @@ const vecinos = [
     box-shadow: 14px 14px 0 var(--foto-sombra);
   }
 
-  .contenido {
-    --s-fondo: var(--color-negro-2);
-  }
   /* Columna de lectura de unos 72 caracteres. */
   .contenido :global(.lectura) {
     max-width: 72ch;
@@ -264,9 +265,6 @@ const vecinos = [
     color: var(--color-mango);
   }
 
-  .relacionado {
-    --s-fondo: var(--color-negro-2);
-  }
   .relacionado > .contenedor {
     display: flex;
     flex-wrap: wrap;
@@ -358,6 +356,13 @@ const vecinos = [
   @media (max-width: 680px) {
     .vecinos li {
       flex-basis: 100%;
+    }
+    /* Una debajo de otra, las dos tarjetas se leen mejor alineadas a la izquierda. */
+    .vecinos .siguiente {
+      text-align: left;
+    }
+    .vecinos .siguiente a {
+      align-items: flex-start;
     }
   }
 </style>
