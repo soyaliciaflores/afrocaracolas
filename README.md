@@ -52,5 +52,10 @@ Van en `.env.local` (no se sube al repo). La plantilla es `.env.example`.
 | `SANITY_PROJECT_ID` | Proyecto de Sanity (`zw44t9i9`). Obligatoria: sin ella el build falla. | Local y Vercel |
 | `SANITY_DATASET` | Dataset de Sanity (`production`). Obligatoria: sin ella el build falla. | Local y Vercel |
 | `SANITY_WRITE_TOKEN` | Token con permiso de escritura, solo para `npm run carga-inicial`. | Solo local |
+| `PUBLIC_ANALYTICS` | Opcional. Con `true` carga Vercel Web Analytics; sin ella no se carga nada. Ver `docs/lanzamiento.md`. | Vercel |
 
-La URL de Donorbox, el correo y las redes se editan en el Studio, en **Ajustes del sitio**.
+La URL de Donorbox, el correo y las redes se editan en el Studio, en **Ajustes del sitio**. Los títulos, botones y avisos fijos de cada página, en **Textos del sitio** (lista de campos: `studio/schemas/textosSitio.json`; se cargan con `npm run carga-inicial -- --solo=textosSitio`).
+
+La imagen por defecto para compartir en redes es `public/imagen-redes.png`; se vuelve a generar con `node scripts/imagen-redes.mjs` (usa el Chrome instalado).
+
+El día del lanzamiento, sigue `docs/lanzamiento.md`.
