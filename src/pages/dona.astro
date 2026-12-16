@@ -1,8 +1,241 @@
 ---
+// Dona: por qué donar, en qué se usa, cómo donar, otras formas de apoyar y preguntas frecuentes.
+// Textos de «Página Dona» en Sanity. No menciona donataria ni deducibilidad.
 import BaseLayout from '../layouts/BaseLayout.astro';
-import EnConstruccion from '../components/EnConstruccion.astro';
+import Marcador from '../components/Marcador.astro';
+import TextoEnriquecido from '../components/TextoEnriquecido.astro';
+import { colorEje } from '../data/ejes';
+import { primeraFrase } from '../lib/formato';
+import { getPaginaDona } from '../lib/queries';
+
+const dona = await getPaginaDona();
+
+// Sin eje, el borde de la tarjeta alterna coral, azul y verde (como en el Inicio).
+const ALTERNOS = ['var(--color-coral)', 'var(--color-azul)', 'var(--color-verde)'];
+const usos = (dona?.usos ?? []).map((u, i) => ({
+  ...u,
+  color: u.eje ? colorEje(u.eje.slug).color : ALTERNOS[i % ALTERNOS.length],
+}));
+const preguntas = dona?.preguntasFrecuentes ?? [];
+const hrefDona = dona?.enlaceDonar ?? '#como-donar';
+
+// Las secciones opcionales se ocultan si están vacías; las visibles alternan negro y negro secundario.
+const secciones = ['usos', 'como', ...(dona?.otrasFormas?.length ? ['otras'] : []), ...(preguntas.length ? ['preguntas'] : [])];
+const fondo = (s: string) => (secciones.indexOf(s) % 2 === 0 ? 'var(--color-negro)' : 'var(--color-negro-2)');
 ---
 
-<BaseLayout title="Dona">
-  <EnConstruccion titulo="Dona" bloque={5} color="var(--color-coral)" colorTexto="var(--color-negro)" />
+<BaseLayout title="Dona" description={primeraFrase(dona?.porQueDonar)}>
+  <section class="seccion seccion--clara portada" aria-labelledby="dona-titulo">
+    <div class="contenedor">
+      <h1 id="dona-titulo">Dona</h1>
+      {
+        dona?.porQueDonar?.length ? (
+          <TextoEnriquecido bloques={dona.porQueDonar} class="por-que" />
+        ) : (
+          <Marcador texto="Por qué donar: cárgalo en Página Dona" fondo="var(--color-negro)" />
+        )
+      }
+      <a class="boton grande" href={hrefDona}>Dona</a>
+    </div>
+  </section>
+
+  <section class="seccion usos" style={`--s-fondo: ${fondo('usos')}`} aria-labelledby="usos-titulo">
+    <div class="contenedor">
+      <h2 id="usos-titulo" class="titulo-seccion">En qué usamos tu donativo</h2>
+      <div class="tarjetas">
+        {
+          usos.length > 0
+            ? usos.map((u) => (
+                <article style={`--u-color: ${u.color}`}>
+                  <h3>{u.titulo}</h3>
+                  {u.texto && <p>{u.texto}</p>}
+                </article>
+              ))
+            : ALTERNOS.map((color) => (
+                <article style={`--u-color: ${color}`}>
+                  <Marcador texto="Uso del donativo: título y descripción. Cárgalo en Página Dona" fondo="var(--color-negro)" />
+                </article>
+              ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section id="como-donar" class="seccion como" style={`--s-fondo: ${fondo('como')}`} aria-labelledby="como-titulo">
+    <div class="contenedor">
+      <h2 id="como-titulo" class="titulo-seccion">Cómo donar</h2>
+      {
+        dona?.comoDonar?.length ? (
+          <TextoEnriquecido bloques={dona.comoDonar} class="lectura" />
+        ) : (
+          <p class="lectura">Escríbenos y te contamos cómo apoyar.</p>
+        )
+      }
+      <div class="botones">
+        {dona?.enlaceDonar && <a class="boton" href={dona.enlaceDonar} style="--b-fondo: var(--color-coral); --b-tinta: var(--color-negro)">Dona</a>}
+        <a class="boton" href="/contacto" style="--b-fondo: var(--color-blanco); --b-tinta: var(--color-negro)">Escríbenos</a>
+      </div>
+    </div>
+  </section>
+
+  {
+    dona?.otrasFormas?.length ? (
+      <section class="seccion otras" style={`--s-fondo: ${fondo('otras')}`} aria-labelledby="otras-titulo">
+        <div class="contenedor">
+          <h2 id="otras-titulo" class="titulo-seccion">
+            Otras formas de apoyar
+          </h2>
+          <TextoEnriquecido bloques={dona.otrasFormas} class="lectura" />
+        </div>
+      </section>
+    ) : null
+  }
+
+  {
+    preguntas.length > 0 && (
+      <section class="seccion preguntas" style={`--s-fondo: ${fondo('preguntas')}`} aria-labelledby="preguntas-titulo">
+        <div class="contenedor">
+          <h2 id="preguntas-titulo" class="titulo-seccion">
+            Preguntas frecuentes
+          </h2>
+          <div class="lista-preguntas">
+            {preguntas.map((p) => (
+              <details>
+                <summary>
+                  <span>{p.pregunta}</span>
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M6 9l6 6 6-6" />
+                  </svg>
+                </summary>
+                <div class="respuesta">
+                  {p.respuesta.split(/\n\s*\n/).map((t) => (
+                    <p>{t.trim()}</p>
+                  ))}
+                </div>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
 </BaseLayout>
+
+<style>
+  .portada {
+    --s-fondo: var(--color-coral);
+    --s-tinta: var(--color-negro);
+  }
+  .portada > .contenedor {
+    padding-block: var(--space-9);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-5);
+  }
+  h1 {
+    font-size: clamp(56px, 10vw, 112px);
+    line-height: 0.92;
+  }
+  .portada :global(.por-que) {
+    max-width: 64ch;
+    font-size: 21px;
+  }
+  .boton.grande {
+    padding: var(--space-4) 44px;
+    font-size: 20px;
+  }
+
+  .usos > .contenedor,
+  .como > .contenedor,
+  .otras > .contenedor,
+  .preguntas > .contenedor {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-6);
+  }
+  .tarjetas {
+    align-self: stretch;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+    gap: 20px;
+  }
+  article {
+    background: var(--color-negro-2);
+    color: var(--color-blanco);
+    border: 2px solid var(--color-linea);
+    border-top: 10px solid var(--u-color);
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+  article h3 {
+    font-size: 26px;
+    line-height: 1.1;
+  }
+  article p {
+    font-size: var(--font-size-sm);
+    color: var(--color-gris-texto);
+  }
+
+  .contenedor :global(.lectura) {
+    max-width: 72ch;
+    font-size: 19px;
+  }
+  .botones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  .lista-preguntas {
+    align-self: stretch;
+    max-width: 880px;
+    display: flex;
+    flex-direction: column;
+  }
+  details {
+    border-top: 2px solid var(--color-linea);
+  }
+  details:last-child {
+    border-bottom: 2px solid var(--color-linea);
+  }
+  summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-4);
+    padding-block: 20px;
+    cursor: pointer;
+    list-style: none;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(20px, 2.4vw, 24px);
+    line-height: 1.2;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary:hover span {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  summary svg {
+    flex: 0 0 auto;
+    color: var(--color-mango);
+    transition: transform 0.15s ease;
+  }
+  details[open] summary svg {
+    transform: rotate(180deg);
+  }
+  .respuesta {
+    max-width: 72ch;
+    padding-bottom: var(--space-5);
+    color: var(--color-gris-texto);
+    display: flex;
+    flex-direction: column;
+    gap: 0.75em;
+  }
+</style>
