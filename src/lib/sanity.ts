@@ -33,3 +33,12 @@ export function urlImagen(fuente: SanityImageSource, ancho: number, alto?: numbe
   b = alto ? b.height(Math.round(alto)).fit('crop') : b.fit('max');
   return b.url();
 }
+
+/**
+ * Imagen para compartir en redes (og:image): 1200×630, recortada por el punto focal, en JPG.
+ * JPG y no formato automático porque algunas apps (WhatsApp) no leen bien WebP al compartir.
+ */
+export function urlImagenRedes(fuente: SanityImageSource): string {
+  _builder ??= createImageUrlBuilder(getSanityClient());
+  return _builder.image(fuente).width(1200).height(630).fit('crop').format('jpg').quality(80).url();
+}

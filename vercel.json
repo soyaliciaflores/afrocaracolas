@@ -1,5 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "trailingSlash": false,
   "redirects": [
     { "source": "/quienes-somos", "destination": "/nosotras", "statusCode": 301 },
     { "source": "/donar", "destination": "/dona", "statusCode": 301 }

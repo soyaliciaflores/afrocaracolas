@@ -12,7 +12,7 @@ import TextoEnriquecido from '../../components/TextoEnriquecido.astro';
 import { colorEje } from '../../data/ejes';
 import { fechaLarga } from '../../lib/formato';
 import { getLineaDelTiempo, getNota, getNotas, getTextos, type NotaResumen } from '../../lib/queries';
-import { urlImagen } from '../../lib/sanity';
+import { urlImagenRedes } from '../../lib/sanity';
 
 export async function getStaticPaths() {
   const [notas, linea] = await Promise.all([getNotas(), getLineaDelTiempo()]);
@@ -44,7 +44,7 @@ const n = nota;
 // La foto toma el color del primer eje; sin eje, mango.
 const colorFoto = n.ejes[0] ? colorEje(n.ejes[0].slug).color : 'var(--color-mango)';
 const foto = n.imagen?.asset ? n.imagen : undefined;
-const imagenRedes = foto ? urlImagen(foto, 1200, 630) : undefined;
+const imagenRedes = foto ? urlImagenRedes(foto) : undefined;
 const vecinos = [
   anterior && { nota: anterior, etiqueta: t.anterior, clase: 'anterior' },
   siguiente && { nota: siguiente, etiqueta: t.siguiente, clase: 'siguiente' },

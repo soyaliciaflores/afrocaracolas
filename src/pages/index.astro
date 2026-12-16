@@ -8,7 +8,8 @@ import Donativo from '../components/inicio/Donativo.astro';
 import LineaTiempo from '../components/LineaTiempo.astro';
 import Observatorio from '../components/inicio/Observatorio.astro';
 import LlamadoDona from '../components/LlamadoDona.astro';
-import { SITE_TITLE } from '../consts';
+import logo from '../assets/logo.jpeg';
+import { SITE_TITLE, SITE_URL } from '../consts';
 import {
   getAjustes,
   getEjes,
@@ -17,7 +18,7 @@ import {
   getPaginaInicio,
   getPublicacionesRedes,
 } from '../lib/queries';
-import { urlImagen } from '../lib/sanity';
+import { urlImagenRedes } from '../lib/sanity';
 
 const [inicio, ejes, publicaciones, dona, momentos, ajustes] = await Promise.all([
   getPaginaInicio(),
@@ -29,10 +30,22 @@ const [inicio, ejes, publicaciones, dona, momentos, ajustes] = await Promise.all
 ]);
 
 const fotoRedes = inicio?.fotosPortada[0];
-const imagenRedes = fotoRedes ? urlImagen(fotoRedes, 1200, 630) : undefined;
+const imagenRedes = fotoRedes ? urlImagenRedes(fotoRedes) : undefined;
+
+// Datos estructurados para buscadores: quiénes somos, logo, sitio y redes de «Ajustes del sitio».
+const organizacion = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: SITE_TITLE,
+  url: SITE_URL,
+  logo: new URL(logo.src, SITE_URL).href,
+  ...(ajustes?.correo && { email: ajustes.correo }),
+  sameAs: Object.values(ajustes?.redes ?? {}).filter(Boolean),
+};
 ---
 
 <BaseLayout title={inicio?.etiquetaPortada ?? SITE_TITLE} description={inicio?.subtituloPortada} image={imagenRedes}>
+  <script type="application/ld+json" set:html={JSON.stringify(organizacion)} />
   <Portada inicio={inicio} />
   <QuienesSomos inicio={inicio} totalEjes={ejes.length} />
   <EjesSelector ejes={ejes} />

@@ -7,7 +7,7 @@ import { getTextos } from '../lib/queries';
 const t = (await getTextos()).noEncontrada;
 ---
 
-<BaseLayout title={t.titulo}>
+<BaseLayout title={t.titulo} noindex>
   <section class="seccion no-encontrada" aria-labelledby="no-encontrada-titulo">
     <div class="contenedor">
       <p class="codigo" aria-hidden="true">404</p>

@@ -11,8 +11,10 @@ interface Props {
   /** Si viene vacía (null desde Sanity), se usa la descripción del sitio. */
   description?: string | null;
   image?: ImageMetadata | string;
+  /** Para páginas que no deben aparecer en buscadores (la 404). */
+  noindex?: boolean;
 }
-const { title, image } = Astro.props;
+const { title, image, noindex } = Astro.props;
 const description = Astro.props.description || (await getTextos()).pie.descripcionSitio;
 const pageTitle = title === SITE_TITLE ? SITE_TITLE : `${title} · ${SITE_TITLE}`;
 const lang = LANG_TAGS[Astro.currentLocale ?? 'es'] ?? 'es-MX';
@@ -22,7 +24,7 @@ const lang = LANG_TAGS[Astro.currentLocale ?? 'es'] ?? 'es-MX';
 <html lang={lang}>
   <head>
     <script is:inline>document.documentElement.classList.add('js');</script>
-    <BaseHead title={pageTitle} description={description} image={image} />
+    <BaseHead title={pageTitle} description={description} image={image} noindex={noindex} />
   </head>
   <body>
     <a class="saltar" href="#contenido">Saltar al contenido</a>

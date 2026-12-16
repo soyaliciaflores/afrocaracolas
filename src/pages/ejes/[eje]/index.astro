@@ -13,7 +13,7 @@ import TextoEnriquecido from '../../../components/TextoEnriquecido.astro';
 import { colorEje } from '../../../data/ejes';
 import { cuantosProyectos, rellenar } from '../../../lib/formato';
 import { getAjustes, getEje, getEjes, getTextos, type EjeResumen } from '../../../lib/queries';
-import { urlImagen } from '../../../lib/sanity';
+import { urlImagenRedes } from '../../../lib/sanity';
 
 export async function getStaticPaths() {
   const ejes = await getEjes();
@@ -33,7 +33,7 @@ const t = textos.eje;
 if (!eje) throw new Error(`No se encontró el eje ${resumen.slug} en Sanity.`);
 
 const { color, colorTexto } = colorEje(eje.slug);
-const imagenRedes = eje.fotoPrincipal ? urlImagen(eje.fotoPrincipal, 1200, 630) : undefined;
+const imagenRedes = eje.fotoPrincipal ? urlImagenRedes(eje.fotoPrincipal) : undefined;
 const frase = eje.fraseDestacada?.texto ? eje.fraseDestacada : undefined;
 ---
 

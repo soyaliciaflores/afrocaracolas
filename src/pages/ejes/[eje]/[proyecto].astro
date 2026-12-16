@@ -14,7 +14,7 @@ import TextoEnriquecido from '../../../components/TextoEnriquecido.astro';
 import { colorEje } from '../../../data/ejes';
 import { fechaLarga, mesYAnio } from '../../../lib/formato';
 import { getAjustes, getProyecto, getProyectos, getTextos, type ProyectoResumen } from '../../../lib/queries';
-import { urlImagen } from '../../../lib/sanity';
+import { urlImagenRedes } from '../../../lib/sanity';
 
 export async function getStaticPaths() {
   const proyectos = await getProyectos();
@@ -34,7 +34,7 @@ if (!proyecto) throw new Error(`No se encontró el proyecto ${resumen.eje.slug}/
 
 const p = proyecto;
 const { color, colorTexto } = colorEje(p.eje.slug);
-const imagenRedes = p.fotoPrincipal ? urlImagen(p.fotoPrincipal, 1200, 630) : undefined;
+const imagenRedes = p.fotoPrincipal ? urlImagenRedes(p.fotoPrincipal) : undefined;
 
 // «Por qué» es texto largo: cada línea en blanco separa un párrafo.
 const parrafosPorQue = p.porQue?.split(/\n\s*\n/).map((t) => t.trim()).filter(Boolean) ?? [];
