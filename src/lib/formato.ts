@@ -50,3 +50,13 @@ export function partirDestacado(texto: string, destacado?: string): [string, str
 /** «Sin proyectos cargados», «1 proyecto», «12 proyectos» (tarjetas de /ejes y portada de un eje). */
 export const cuantosProyectos = (n: number) =>
   n === 0 ? 'Sin proyectos cargados' : n === 1 ? '1 proyecto' : `${n.toLocaleString('es-MX')} proyectos`;
+
+/** Primera oración de un texto con formato de Sanity (para la descripción en buscadores). */
+export function primeraFrase(bloques?: { _type: string; [campo: string]: unknown }[]): string | undefined {
+  const primero = bloques?.find((b) => b._type === 'block');
+  const hijos = (primero?.children ?? []) as { text?: string }[];
+  const texto = hijos.map((c) => c.text ?? '').join('').trim();
+  if (!texto) return undefined;
+  const fin = texto.search(/[.!?](\s|$)/);
+  return fin === -1 ? texto : texto.slice(0, fin + 1);
+}
