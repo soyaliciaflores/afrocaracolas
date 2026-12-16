@@ -1,0 +1,183 @@
+{
+  "inicio": {
+    "titulo": "Inicio",
+    "textos": {
+      "botonDona": { "titulo":"Portada: botón Dona", "donde":"Portada del Inicio, botón amarillo.", "es":"Dona" },
+      "botonConoce": { "titulo":"Portada: botón junto a Dona", "donde":"Portada del Inicio, botón que lleva a Ejes de trabajo.", "es":"Conoce nuestro trabajo" },
+      "quienesEtiqueta": { "titulo":"Quiénes somos: etiqueta", "donde":"Sección «Quiénes somos», sobre la frase grande.", "es":"¿Quiénes somos las Afrocaracolas?" },
+      "datoDesde": { "titulo":"Quiénes somos: dato «Desde»", "donde":"Título del primer dato (el año de inicio).", "es":"Desde" },
+      "datoTerritorio": { "titulo":"Quiénes somos: dato «Territorio»", "donde":"Título del segundo dato.", "es":"Territorio" },
+      "datoEjes": { "titulo":"Quiénes somos: dato «Ejes de trabajo»", "donde":"Título del tercer dato (cuántos ejes hay).", "es":"Ejes de trabajo" },
+      "botonHistoria": { "titulo":"Quiénes somos: botón", "donde":"Botón que lleva a Nosotras.", "es":"Conoce nuestra historia" },
+      "ejesEtiqueta": { "titulo":"Selector de ejes: etiqueta", "donde":"Sobre el título del selector de ejes.", "es":"Ejes de trabajo" },
+      "ejesTitulo": { "titulo":"Selector de ejes: título", "donde":"Título del selector de ejes.", "es":"Siete caminos, un mismo territorio" },
+      "ejesAyuda": { "titulo":"Selector de ejes: texto de ayuda", "donde":"Bajo el título del selector de ejes.", "es":"Elige un eje para ver de qué trata y qué proyectos lo sostienen." },
+      "ejesVerTodos": { "titulo":"Selector de ejes: enlace a todos", "donde":"Enlace a la página Ejes de trabajo, junto al título.", "es":"Ver todos los ejes" },
+      "ejesProyectos": { "titulo":"Selector de ejes: «Proyectos»", "donde":"Sobre la lista de proyectos del eje elegido.", "es":"Proyectos" },
+      "ejesIrAlEje": { "titulo":"Selector de ejes: enlace al eje", "donde":"Enlace al final del eje elegido. {eje} se cambia por el nombre del eje.", "es":"Ir al eje {eje}" },
+      "territorioTitulo": { "titulo":"Desde territorio: título", "donde":"Título de las publicaciones de redes del Inicio.", "es":"Desde territorio · lo más reciente" },
+      "territorioSiguenos": { "titulo":"Desde territorio: enlace a Instagram", "donde":"Enlace a Instagram junto al título (Inicio y página de eje).", "es":"Síguenos @afrocaracolas" },
+      "territorioConoceProyecto": { "titulo":"Desde territorio: botón al proyecto", "donde":"Botón de una publicación que tiene proyecto (Inicio y página de eje).", "es":"Conoce el proyecto" },
+      "territorioVerEn": { "titulo":"Desde territorio: botón a la red", "donde":"Botón que abre la publicación. {red} se cambia por Instagram, Facebook o TikTok.", "es":"Ver en {red}" },
+      "territorioMas": { "titulo":"Desde territorio: «Más publicaciones»", "donde":"Sobre las miniaturas de las demás publicaciones.", "es":"Más publicaciones" },
+      "donativoEtiqueta": { "titulo":"Tu donativo: etiqueta", "donde":"Sección amarilla del donativo, sobre el título.", "es":"Tu donativo en territorio" },
+      "donativoTitulo": { "titulo":"Tu donativo: título", "donde":"Título de la sección amarilla del donativo.", "es":"¿Qué hacemos con tu donativo?" },
+      "donativoBoton": { "titulo":"Tu donativo: botón", "donde":"Botón negro de la sección del donativo.", "es":"Dona" },
+      "tiempoEtiqueta": { "titulo":"Línea del tiempo: etiqueta", "donde":"Sobre el título de la línea del tiempo del Inicio.", "es":"Afrocaracolas en el tiempo" },
+      "tiempoTitulo": { "titulo":"Línea del tiempo: título", "donde":"Título de la línea del tiempo del Inicio.", "es":"El camino que hemos andado" },
+      "tiempoVerCompleta": { "titulo":"Línea del tiempo: enlace", "donde":"Enlace a En el tiempo (Inicio y página de eje).", "es":"Ver la línea del tiempo completa" },
+      "observatorioBoton": { "titulo":"Observatorio: botón", "donde":"Botón de la sección turquesa del Observatorio en el Inicio.", "es":"Conoce el Observatorio" },
+      "llamadoTitulo": { "titulo":"Llamado a donar: título", "donde":"Sección coral al final del Inicio, de Ejes de trabajo y de cada nota.", "es":"Sostén el trabajo de las Afrocaracolas" },
+      "llamadoTexto": { "titulo":"Llamado a donar: texto", "donde":"Bajo el título del llamado a donar (Inicio, Ejes de trabajo y notas).", "es":"Tu donativo llega a las comunidades de Afropulco y la Costa Chica. También puedes apoyar con una alianza, en especie o con tu tiempo." },
+      "llamadoBotonDona": { "titulo":"Llamado a donar: botón Dona", "donde":"Botón negro de todos los llamados a donar.", "es":"Dona" },
+      "llamadoBotonOtras": { "titulo":"Llamado a donar: botón blanco", "donde":"Botón blanco de todos los llamados a donar; lleva a Contacto.", "es":"Otras formas de apoyar" }
+    }
+  },
+  "ejes": {
+    "titulo": "Ejes de trabajo",
+    "textos": {
+      "titulo": { "titulo":"Título de la página", "donde":"Título de la página Ejes de trabajo.", "es":"Ejes de trabajo" },
+      "ayuda": { "titulo":"Texto bajo el título", "donde":"Bajo el título de Ejes de trabajo. También es la descripción para buscadores.", "es":"Elige un eje para ver de qué trata y qué proyectos lo sostienen." },
+      "numeroEje": { "titulo":"Número del eje", "donde":"En cada tarjeta de eje, en el selector del Inicio y en la portada de cada eje. {numero} es el orden del eje y {total} cuántos ejes hay.", "es":"Eje {numero} de {total}" },
+      "sinProyectos": { "titulo":"Sin proyectos", "donde":"Pie de la tarjeta y portada de un eje que todavía no tiene proyectos.", "es":"Sin proyectos cargados" },
+      "unProyecto": { "titulo":"Un proyecto", "donde":"Pie de la tarjeta y portada de un eje con un proyecto.", "es":"1 proyecto" },
+      "variosProyectos": { "titulo":"Varios proyectos", "donde":"Pie de la tarjeta y portada de un eje con varios proyectos. {numero} es cuántos.", "es":"{numero} proyectos" }
+    }
+  },
+  "eje": {
+    "titulo": "Página de eje",
+    "textos": {
+      "botonVerProyectos": { "titulo":"Portada: botón negro", "donde":"Portada del eje, botón que baja a los proyectos.", "es":"Ver proyectos" },
+      "botonApoya": { "titulo":"Portada: botón blanco", "donde":"Portada del eje, botón que baja al llamado a donar.", "es":"Apoya este eje" },
+      "porqueEtiqueta": { "titulo":"Por qué este eje: etiqueta", "donde":"Sobre el título de la descripción del eje.", "es":"Sobre el eje" },
+      "porqueTitulo": { "titulo":"Por qué este eje: título", "donde":"Título de la descripción del eje.", "es":"Por qué este eje" },
+      "proyectosEtiqueta": { "titulo":"Proyectos: etiqueta", "donde":"Sobre el título de la sección de proyectos.", "es":"Proyectos del eje" },
+      "proyectosTitulo": { "titulo":"Proyectos: título", "donde":"Título de la sección de proyectos.", "es":"Lo que sostiene este camino" },
+      "territorioTitulo": { "titulo":"Desde territorio: título", "donde":"Título de las publicaciones de redes del eje.", "es":"Desde territorio · Lo más reciente de este eje" },
+      "tiempoEtiqueta": { "titulo":"Momentos: etiqueta", "donde":"Sobre el título de los momentos del eje.", "es":"En el tiempo" },
+      "tiempoTitulo": { "titulo":"Momentos: título", "donde":"Título de los momentos del eje. {eje} se cambia por el nombre del eje.", "es":"{eje} en el tiempo" },
+      "donaTitulo": { "titulo":"Llamado a donar: título", "donde":"Llamado a donar al final del eje. {eje} se cambia por el nombre del eje.", "es":"Apoya el eje {eje}" },
+      "donaTexto": { "titulo":"Llamado a donar: texto", "donde":"Bajo el título del llamado a donar del eje.", "es":"Tu donativo sostiene el trabajo de este eje en Afropulco y la Costa Chica." },
+      "galeria": { "titulo":"Galería", "donde":"Título de la galería de fotos (eje y proyecto).", "es":"Galería" },
+      "otrosEjes": { "titulo":"Otros ejes", "donde":"Etiqueta sobre los demás ejes, al final de la página.", "es":"Otros ejes" },
+      "verTodos": { "titulo":"Enlace a todos los ejes", "donde":"Bajo los otros ejes, al final de la página.", "es":"Ver todos los ejes" },
+      "chipActivo": { "titulo":"Chip «Activo»", "donde":"Estado de un proyecto activo (tarjetas y ficha).", "es":"Activo" },
+      "chipConcluido": { "titulo":"Chip «Concluido»", "donde":"Estado de un proyecto concluido (tarjetas y ficha).", "es":"Concluido" },
+      "chipDescargable": { "titulo":"Chip «Descargable»", "donde":"Tarjeta de un proyecto que tiene PDF.", "es":"Descargable" },
+      "tarjetaConoce": { "titulo":"Tarjeta de proyecto: enlace", "donde":"Al pie de cada tarjeta de proyecto.", "es":"Conoce el proyecto" }
+    }
+  },
+  "proyecto": {
+    "titulo": "Proyecto",
+    "textos": {
+      "porQue": { "titulo":"Título «Por qué»", "donde":"Primer título de la columna principal.", "es":"Por qué lo hacemos" },
+      "queHacemos": { "titulo":"Título «Qué hacemos»", "donde":"Segundo título de la columna principal.", "es":"Qué hacemos" },
+      "cifras": { "titulo":"Título de las cifras", "donde":"Sobre los recuadros de cifras.", "es":"Lo que ha pasado hasta ahora" },
+      "ficha": { "titulo":"Ficha: título", "donde":"Título de la columna blanca.", "es":"Ficha del proyecto" },
+      "fichaDonde": { "titulo":"Ficha: «Dónde»", "donde":"Dato de la ficha.", "es":"Dónde" },
+      "fichaDesde": { "titulo":"Ficha: «Desde»", "donde":"Dato de la ficha.", "es":"Desde" },
+      "fichaConQuien": { "titulo":"Ficha: «Con quién»", "donde":"Dato de la ficha.", "es":"Con quién" },
+      "fichaQueFalta": { "titulo":"Ficha: «Qué falta»", "donde":"Dato de la ficha.", "es":"Qué falta" },
+      "botonApoyar": { "titulo":"Ficha: botón", "donde":"Botón coral de la ficha.", "es":"Quiero apoyar este proyecto" },
+      "descargables": { "titulo":"Descargables: título", "donde":"Título de la lista de PDF del proyecto.", "es":"Descargables" },
+      "descargar": { "titulo":"Botón Descargar", "donde":"Botón de cada archivo (proyecto y nota).", "es":"Descargar" },
+      "desdeProyecto": { "titulo":"Desde este proyecto: título", "donde":"Título de los mosaicos de publicaciones y notas.", "es":"Desde este proyecto" },
+      "verMasInstagram": { "titulo":"Desde este proyecto: enlace", "donde":"Enlace a Instagram junto al título de los mosaicos.", "es":"Ver más en Instagram" },
+      "tipoNoticia": { "titulo":"Mosaico: «Noticia»", "donde":"Chip de un mosaico que es una noticia.", "es":"Noticia" },
+      "tipoMomento": { "titulo":"Mosaico: «Momento»", "donde":"Chip de un mosaico que es un momento.", "es":"Momento" },
+      "tipoArchivo": { "titulo":"Mosaico: «Archivo histórico»", "donde":"Chip de un mosaico que es archivo histórico.", "es":"Archivo histórico" },
+      "donaTitulo": { "titulo":"Llamado a donar: título", "donde":"Llamado a donar al final del proyecto.", "es":"¿Quieres que este proyecto siga creciendo?" }
+    }
+  },
+  "nota": {
+    "titulo": "Nota",
+    "textos": {
+      "chipArchivo": { "titulo":"Chip «Archivo histórico»", "donde":"Portada de una nota de tipo Archivo histórico.", "es":"Archivo histórico" },
+      "archivos": { "titulo":"Archivos: título", "donde":"Título de la lista de archivos para descargar.", "es":"Archivos" },
+      "proyecto": { "titulo":"Título sobre el proyecto", "donde":"Sobre la tarjeta del proyecto de la nota.", "es":"El proyecto" },
+      "masDeEsteEje": { "titulo":"Título sobre los ejes", "donde":"Sobre los chips que llevan a los ejes de la nota.", "es":"Más de este eje" },
+      "anterior": { "titulo":"Momento anterior", "donde":"Enlace al momento anterior de la línea del tiempo.", "es":"Momento anterior" },
+      "siguiente": { "titulo":"Momento siguiente", "donde":"Enlace al momento siguiente de la línea del tiempo.", "es":"Momento siguiente" }
+    }
+  },
+  "enElTiempo": {
+    "titulo": "En el tiempo",
+    "textos": {
+      "titulo": { "titulo":"Título de la página", "donde":"Título de En el tiempo.", "es":"Afrocaracolas en el tiempo" },
+      "intro": { "titulo":"Texto bajo el título", "donde":"Bajo el título. También es la descripción para buscadores.", "es":"El camino que hemos andado, desde 2021." },
+      "todos": { "titulo":"Filtro: «Todos»", "donde":"Primer botón del filtro por eje.", "es":"Todos" },
+      "irReciente": { "titulo":"Botón a lo más reciente", "donde":"Botón que baja al último año.", "es":"Ir a lo más reciente" },
+      "sinMomentos": { "titulo":"Aviso sin momentos", "donde":"Aparece cuando el filtro no deja ningún momento.", "es":"Todavía no hay momentos de este eje" }
+    }
+  },
+  "nosotras": {
+    "titulo": "Nosotras",
+    "textos": {
+      "titulo": { "titulo":"Título de la página", "donde":"Portada morada de Nosotras.", "es":"¿Quiénes somos las Afrocaracolas?" },
+      "mision": { "titulo":"Título «Misión»", "donde":"Recuadro amarillo.", "es":"Misión" },
+      "vision": { "titulo":"Título «Visión»", "donde":"Recuadro turquesa.", "es":"Visión" },
+      "porQue": { "titulo":"Etiqueta del nombre", "donde":"Sobre el texto grande junto al logo.", "es":"¿Por qué Afrocaracolas?" },
+      "comoTrabajamos": { "titulo":"Título «Cómo trabajamos»", "donde":"Título de sección.", "es":"Cómo trabajamos" },
+      "incidencia": { "titulo":"Título «Nuestra incidencia»", "donde":"Título de sección.", "es":"Nuestra incidencia" },
+      "saberes": { "titulo":"Título «Saberes Itinerantes»", "donde":"Recuadro coral.", "es":"Saberes Itinerantes" },
+      "comoEmpezamos": { "titulo":"Título «Cómo empezamos»", "donde":"Título de sección.", "es":"Cómo empezamos" },
+      "verLinea": { "titulo":"Botón a la línea del tiempo", "donde":"Bajo «Cómo empezamos».", "es":"Ver la línea del tiempo" },
+      "integrantes": { "titulo":"Título «Integrantes»", "donde":"Solo aparece si hay integrantes publicadas.", "es":"Integrantes" }
+    }
+  },
+  "dona": {
+    "titulo": "Dona",
+    "textos": {
+      "titulo": { "titulo":"Título de la página", "donde":"Portada coral de Dona.", "es":"Dona" },
+      "botonDona": { "titulo":"Botón principal", "donde":"Botón negro de la portada. Lleva al «Enlace para donar» de Página Dona, si existe.", "es":"Dona" },
+      "usos": { "titulo":"Título de los usos", "donde":"Sobre las tarjetas de usos del donativo.", "es":"En qué usamos tu donativo" },
+      "como": { "titulo":"Título «Cómo donar»", "donde":"Título de sección.", "es":"Cómo donar" },
+      "comoRespaldo": { "titulo":"Texto mientras no hay «Cómo donar»", "donde":"Aparece mientras «Cómo donar» esté vacío en Página Dona.", "es":"Escríbenos y te contamos cómo apoyar." },
+      "botonEscribenos": { "titulo":"Botón a Contacto", "donde":"Bajo «Cómo donar».", "es":"Escríbenos" },
+      "otras": { "titulo":"Título «Otras formas de apoyar»", "donde":"Solo aparece si esa sección tiene texto.", "es":"Otras formas de apoyar" },
+      "preguntas": { "titulo":"Título «Preguntas frecuentes»", "donde":"Solo aparece si hay preguntas.", "es":"Preguntas frecuentes" }
+    }
+  },
+  "contacto": {
+    "titulo": "Contacto",
+    "textos": {
+      "titulo": { "titulo":"Título de la página", "donde":"Portada verde de Contacto.", "es":"Contacto" },
+      "correo": { "titulo":"Título del correo", "donde":"Sobre el recuadro del correo.", "es":"Escríbenos" },
+      "copiar": { "titulo":"Botón copiar", "donde":"Botón que copia el correo.", "es":"Copiar correo" },
+      "copiado": { "titulo":"Aviso al copiar", "donde":"Aparece unos segundos después de copiar.", "es":"Correo copiado" },
+      "noCopiado": { "titulo":"Aviso si no se pudo copiar", "donde":"Aparece si el navegador no deja copiar.", "es":"No se pudo copiar. El correo quedó seleccionado: cópialo con tu teclado." },
+      "abrir": { "titulo":"Enlace al programa de correo", "donde":"Botón blanco junto a «Copiar correo».", "es":"Abrir en tu correo" },
+      "redes": { "titulo":"Título de las redes", "donde":"Sobre los botones de redes.", "es":"Síguenos" }
+    }
+  },
+  "observatorio": {
+    "titulo": "Observatorio",
+    "textos": {
+      "chipObservatorio": { "titulo":"Chip negro", "donde":"Portada del Observatorio y sección del Inicio.", "es":"Observatorio" },
+      "chipProximamente": { "titulo":"Chip blanco", "donde":"Portada del Observatorio y sección del Inicio.", "es":"Próximamente" },
+      "nombreIndice": { "titulo":"Nombre completo del índice", "donde":"Título de la portada del Observatorio y de su sección en el Inicio (primera vez que se nombra en cada página).", "es":"Índice de Armonización Constitucional Afromexicano (IACA)" },
+      "pregunta": { "titulo":"Pregunta", "donde":"Bajo el nombre del índice (Observatorio e Inicio). También es la descripción para buscadores.", "es":"¿Qué tanto han avanzado los congresos de los 32 estados en reconocer a los pueblos afromexicanos como sujetos de derechos? Publicaremos el índice con resultados por entidad." },
+      "queSera": { "titulo":"Título sobre el párrafo", "donde":"Título de la segunda sección del Observatorio.", "es":"¿Qué será el Observatorio?" },
+      "parteDelEje": { "titulo":"«Parte del eje»", "donde":"Antes del enlace al eje Investigación afrocentrada (Observatorio e Inicio).", "es":"Parte del eje" }
+    }
+  },
+  "pie": {
+    "titulo": "Pie de página",
+    "textos": {
+      "lema": { "titulo":"Lema bajo el logo", "donde":"Pie de página, bajo el nombre.", "es":"Saberes Itinerantes" },
+      "descripcion": { "titulo":"Descripción", "donde":"Pie de página, bajo el logo.", "es":"Colectiva antirracista y afrofeminista de mujeres afromexicanas. Afropulco y Costa Chica, Guerrero." },
+      "columnaSitio": { "titulo":"Columna «Sitio»", "donde":"Título de la columna de enlaces.", "es":"Sitio" },
+      "columnaContacto": { "titulo":"Columna «Contacto»", "donde":"Título de la columna de contacto.", "es":"Contacto" },
+      "avisoPrivacidad": { "titulo":"Aviso de privacidad", "donde":"Enlace del pie de página y título de su página.", "es":"Aviso de privacidad" },
+      "descripcionSitio": { "titulo":"Descripción para buscadores", "donde":"Lo que ven buscadores y redes en las páginas que no tienen descripción propia.", "es":"Colectiva antirracista y afrofeminista de mujeres afromexicanas en Afropulco y la Costa Chica de Guerrero." }
+    }
+  },
+  "noEncontrada": {
+    "titulo": "Página no encontrada",
+    "textos": {
+      "titulo": { "titulo":"Título", "donde":"Página que aparece cuando una dirección no existe (404).", "es":"No encontramos esta página" },
+      "botonInicio": { "titulo":"Botón al Inicio", "donde":"Página 404.", "es":"Ir al Inicio" },
+      "botonEjes": { "titulo":"Botón a los ejes", "donde":"Página 404.", "es":"Ver los ejes de trabajo" }
+    }
+  }
+}

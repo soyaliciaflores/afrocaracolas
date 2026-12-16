@@ -257,6 +257,22 @@ const MOMENTOS = [
   },
 ];
 
+// ── Textos del sitio ──────────────────────────────────────────────────────
+// Los textos fijos de cada página, con el texto que tienen hoy (studio/schemas/textosSitio.json).
+// Se cargan campo por campo: un texto nuevo en el catálogo se llena aunque su página ya exista.
+
+const catalogoTextos = JSON.parse(leer('studio/schemas/textosSitio.json'));
+const textosSitio = {
+  _id: 'textosSitio',
+  _type: 'textosSitio',
+  base: Object.fromEntries(Object.keys(catalogoTextos).map((pagina) => [pagina, {}])),
+  campos: Object.fromEntries(
+    Object.entries(catalogoTextos).flatMap(([pagina, { textos }]) =>
+      Object.entries(textos).map(([campo, { es }]) => [`${pagina}.${campo}`, local(es)]),
+    ),
+  ),
+};
+
 // ── Documentos ────────────────────────────────────────────────────────────
 
 let documentos = [
@@ -284,6 +300,7 @@ let documentos = [
     },
   })),
   { _id: 'ajustesSitio', _type: 'ajustesSitio', campos: { redes: REDES } },
+  textosSitio,
   { _id: 'paginaNosotras', _type: 'paginaNosotras', campos: paginaNosotras },
   {
     _id: 'paginaInicio',
@@ -331,8 +348,9 @@ const client = createClient({
 });
 
 const tx = client.transaction();
-for (const { _id, _type, campos } of documentos) {
+for (const { _id, _type, campos, base } of documentos) {
   tx.createIfNotExists({ _id, _type });
+  if (base) tx.patch(_id, (p) => p.setIfMissing(base));
   tx.patch(_id, (p) => (forzar ? p.set(campos) : p.setIfMissing(campos)));
 }
 await tx.commit({ visibility: 'sync' });
