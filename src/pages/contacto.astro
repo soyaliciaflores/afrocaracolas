@@ -1,8 +1,184 @@
 ---
+// Contacto: correo y redes de «Ajustes del sitio». Sin formulario por ahora.
 import BaseLayout from '../layouts/BaseLayout.astro';
-import EnConstruccion from '../components/EnConstruccion.astro';
+import IconoRed from '../components/IconoRed.astro';
+import Marcador from '../components/Marcador.astro';
+import TextoEnriquecido from '../components/TextoEnriquecido.astro';
+import { primeraFrase } from '../lib/formato';
+import { getAjustes } from '../lib/queries';
+
+const ajustes = await getAjustes();
+const correo = ajustes?.correo;
+const NOMBRES = { instagram: 'Instagram', facebook: 'Facebook', tiktok: 'TikTok' } as const;
+const redes = (Object.keys(NOMBRES) as (keyof typeof NOMBRES)[])
+  .filter((red) => ajustes?.redes[red])
+  .map((red) => ({ red, nombre: NOMBRES[red], url: ajustes!.redes[red]! }));
 ---
 
-<BaseLayout title="Contacto">
-  <EnConstruccion titulo="Contacto" bloque={5} />
+<BaseLayout title="Contacto" description={primeraFrase(ajustes?.textoContacto)}>
+  <section class="seccion seccion--clara portada" aria-labelledby="contacto-titulo">
+    <div class="contenedor">
+      <h1 id="contacto-titulo">Contacto</h1>
+      {ajustes?.textoContacto?.length ? <TextoEnriquecido bloques={ajustes.textoContacto} class="bienvenida" /> : null}
+    </div>
+  </section>
+
+  <section class="seccion correo" aria-labelledby="correo-titulo">
+    <div class="contenedor">
+      <h2 id="correo-titulo" class="titulo-seccion">Escríbenos</h2>
+      {
+        correo ? (
+          <div class="tarjeta">
+            <p class="direccion" id="correo-direccion">{correo}</p>
+            <div class="botones">
+              <button type="button" class="boton copiar" data-copiar={correo} style="--b-fondo: var(--color-mango); --b-tinta: var(--color-negro)">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="12" height="12" rx="1" />
+                  <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1" />
+                </svg>
+                Copiar correo
+              </button>
+              <a class="boton" href={`mailto:${correo}`} style="--b-fondo: var(--color-blanco); --b-tinta: var(--color-negro)">
+                <IconoRed red="correo" tamano={20} />
+                Abrir en tu correo
+              </a>
+            </div>
+            <p class="aviso" role="status" data-aviso />
+          </div>
+        ) : (
+          <Marcador texto="Correo de contacto: cárgalo en Ajustes del sitio" />
+        )
+      }
+    </div>
+  </section>
+
+  {
+    redes.length > 0 && (
+      <section class="seccion redes" aria-labelledby="redes-titulo">
+        <div class="contenedor">
+          <h2 id="redes-titulo" class="titulo-seccion">
+            Síguenos
+          </h2>
+          <ul>
+            {redes.map((r) => (
+              <li>
+                <a class="boton" href={r.url} style="--b-fondo: var(--color-blanco); --b-tinta: var(--color-negro)">
+                  <IconoRed red={r.red} />
+                  {r.nombre}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
 </BaseLayout>
+
+<script>
+  const boton = document.querySelector<HTMLButtonElement>('[data-copiar]');
+  const aviso = document.querySelector<HTMLElement>('[data-aviso]');
+  const direccion = document.getElementById('correo-direccion');
+  let espera: number | undefined;
+
+  boton?.addEventListener('click', async () => {
+    if (!aviso) return;
+    try {
+      await navigator.clipboard.writeText(boton.dataset.copiar ?? '');
+      aviso.textContent = 'Correo copiado';
+    } catch {
+      // Sin permiso para el portapapeles: deja el correo seleccionado para copiarlo a mano.
+      if (direccion) window.getSelection()?.selectAllChildren(direccion);
+      aviso.textContent = 'No se pudo copiar. El correo quedó seleccionado: cópialo con tu teclado.';
+    }
+    window.clearTimeout(espera);
+    espera = window.setTimeout(() => (aviso.textContent = ''), 4000);
+  });
+</script>
+
+<style>
+  .portada {
+    --s-fondo: var(--color-verde);
+    --s-tinta: var(--color-negro);
+  }
+  .portada > .contenedor {
+    padding-block: var(--space-9);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+  h1 {
+    font-size: clamp(48px, 9vw, 96px);
+    line-height: 0.95;
+  }
+  .portada :global(.bienvenida) {
+    max-width: 64ch;
+    font-size: 21px;
+  }
+
+  .correo > .contenedor,
+  .redes > .contenedor {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-6);
+  }
+  .tarjeta {
+    max-width: 100%;
+    margin: 0 10px 10px 0;
+    padding: var(--space-6);
+    background: var(--color-blanco);
+    color: var(--color-negro);
+    border: 4px solid var(--color-negro);
+    box-shadow: var(--sombra-solida) var(--color-verde);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+    --color-foco: var(--color-negro);
+  }
+  .direccion {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(22px, 4vw, 40px);
+    line-height: 1.1;
+    overflow-wrap: anywhere;
+    user-select: all;
+  }
+  .botones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+  button.boton {
+    font-family: inherit;
+    cursor: pointer;
+  }
+  .copiar {
+    border-color: var(--color-negro);
+  }
+  .botones a.boton {
+    border-color: var(--color-negro);
+  }
+  /* Sin JavaScript el botón de copiar no funciona: se oculta. */
+  :global(html:not(.js)) .copiar {
+    display: none;
+  }
+  .aviso {
+    font-weight: 700;
+  }
+  .aviso:empty {
+    display: none;
+  }
+
+  .redes {
+    --s-fondo: var(--color-negro-2);
+  }
+  .redes ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+</style>
