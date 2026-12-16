@@ -1,181 +1,199 @@
 # Textos fijos por aprobar
 
-Estos textos están escritos en el código del sitio y no se editan en Sanity. Gema los revisa; en el Bloque 6 pasan a Sanity. Incluye los bloques 3, 4 y 5.
+Títulos, botones y avisos fijos del sitio (bloques 3, 4, 5 y 6a). Gema los revisa y los cambia ella misma en el Studio:
+**Textos del sitio** → la pestaña de la página → el campo que dice la columna «Dónde se edita».
 
 No incluye:
 - los marcadores entre corchetes (`[…]`), porque solo avisan qué falta cargar;
-- los nombres del menú, que vienen del mapa del sitio en `CLAUDE.md`;
-- los textos que ya vienen de Sanity.
+- el menú, el nombre del sitio y los nombres de los ejes, que no se editan aquí;
+- los textos largos de cada página (Nosotras, Dona, ejes, proyectos, notas), que ya están en sus propios documentos del Studio.
+
+**Marcas entre llaves.** `{eje}` es el nombre del eje, `{numero}` y `{total}` son números y `{red}` es Instagram, Facebook o TikTok. El sitio las cambia por el dato que corresponde: hay que dejarlas tal cual.
 
 **Origen** dice de dónde salió cada texto:
 - **Ref. Inicio / Ref. eje / Ref. proyecto**: de la referencia de diseño aprobada (`docs/diseno/…-referencia.html`).
 - **Alicia**: lo pidió Alicia en la instrucción del bloque.
 - **Laura**: lo escribió Laura porque ninguna referencia lo traía.
 
-## En varias páginas
+La lista de campos vive en `studio/schemas/textosSitio.json`: si se agrega un texto, se agrega ahí y se corre `npm run carga-inicial -- --solo=textosSitio`.
 
-| Texto | Dónde aparece | Origen |
-|---|---|---|
-| Colectiva antirracista y afrofeminista de mujeres afromexicanas en Afropulco y la Costa Chica de Guerrero. | Descripción para buscadores y redes, cuando la página no tiene una propia | Laura (con las palabras de `CLAUDE.md`) |
-| Saberes Itinerantes | Pie de página, bajo el logo | Ref. Inicio |
-| Colectiva antirracista y afrofeminista de mujeres afromexicanas. Afropulco y Costa Chica, Guerrero. | Pie de página | Ref. Inicio |
-| Sitio · Contacto (títulos de columna) | Pie de página | Ref. Inicio |
-| Sostén el trabajo de las Afrocaracolas | Llamado a donar en coral: Inicio y /ejes | Ref. Inicio |
-| Tu donativo llega a las comunidades de Afropulco y la Costa Chica. También puedes apoyar con una alianza, en especie o con tu tiempo. | Llamado a donar: Inicio y /ejes | Ref. Inicio |
-| Dona · Otras formas de apoyar (botones) | Llamado a donar | Ref. Inicio |
-| Desde territorio · lo más reciente | Inicio, sección de publicaciones de redes | Ref. Inicio |
-| Síguenos @afrocaracolas | Publicaciones de redes (Inicio y página de eje) | Ref. Inicio |
-| Conoce el proyecto · Ver en Instagram / Facebook / TikTok | Publicaciones de redes | Ref. Inicio |
-| Más publicaciones | Publicaciones de redes, sobre las miniaturas | Ref. Inicio |
-| Conoce el proyecto | Tarjetas de proyecto | Ref. Inicio |
-| Activo | Chip de estado del proyecto | Ref. eje |
-| Concluido | Chip de estado del proyecto | Laura |
-| Descargable | Chip en la tarjeta de un proyecto con PDF | Ref. eje |
-| Galería | Título de la galería de fotos (eje y proyecto) | Ref. eje |
-| Otros ejes · Ver todos los ejes | Final de la página de eje («Otros ejes» lo pidió Alicia; la referencia dice «Otros ejes de trabajo») | Alicia / Laura |
-| Ejes de trabajo › … | Ruta de navegación | Alicia |
-| Aviso de privacidad | Pie de página, enlace | Alicia |
-| Archivo histórico | Chip de tipo de nota (portada de la nota) | Laura (con el nombre del Studio) |
-| [Nombre del momento] (con enlace) | Títulos de los momentos del Inicio, de cada eje y de En el tiempo: llevan a su nota | Alicia |
+## Inicio
 
-## Inicio (Bloque 3)
+| Texto | Dónde aparece | Dónde se edita | Origen |
+|---|---|---|---|
+| Dona | Portada del Inicio, botón amarillo. | Inicio → Portada: botón Dona | Ref. Inicio |
+| Conoce nuestro trabajo | Portada del Inicio, botón que lleva a Ejes de trabajo. | Inicio → Portada: botón junto a Dona | Ref. Inicio |
+| ¿Quiénes somos las Afrocaracolas? | Sección «Quiénes somos», sobre la frase grande. | Inicio → Quiénes somos: etiqueta | Ref. Inicio |
+| Desde | Título del primer dato (el año de inicio). | Inicio → Quiénes somos: dato «Desde» | Ref. Inicio |
+| Territorio | Título del segundo dato. | Inicio → Quiénes somos: dato «Territorio» | Ref. Inicio |
+| Ejes de trabajo | Título del tercer dato (cuántos ejes hay). | Inicio → Quiénes somos: dato «Ejes de trabajo» | Ref. Inicio |
+| Conoce nuestra historia | Botón que lleva a Nosotras. | Inicio → Quiénes somos: botón | Ref. Inicio |
+| Ejes de trabajo | Sobre el título del selector de ejes. | Inicio → Selector de ejes: etiqueta | Ref. Inicio |
+| Siete caminos, un mismo territorio | Título del selector de ejes. | Inicio → Selector de ejes: título | Ref. Inicio |
+| Elige un eje para ver de qué trata y qué proyectos lo sostienen. | Bajo el título del selector de ejes. | Inicio → Selector de ejes: texto de ayuda | Ref. Inicio |
+| Ver todos los ejes | Enlace a la página Ejes de trabajo, junto al título. | Inicio → Selector de ejes: enlace a todos | Ref. Inicio |
+| Proyectos | Sobre la lista de proyectos del eje elegido. | Inicio → Selector de ejes: «Proyectos» | Ref. Inicio |
+| Ir al eje {eje} | Enlace al final del eje elegido. {eje} se cambia por el nombre del eje. | Inicio → Selector de ejes: enlace al eje | Ref. Inicio |
+| Desde territorio · lo más reciente | Título de las publicaciones de redes del Inicio. | Inicio → Desde territorio: título | Ref. Inicio |
+| Síguenos @afrocaracolas | Enlace a Instagram junto al título (Inicio y página de eje). | Inicio → Desde territorio: enlace a Instagram | Ref. Inicio |
+| Conoce el proyecto | Botón de una publicación que tiene proyecto (Inicio y página de eje). | Inicio → Desde territorio: botón al proyecto | Ref. Inicio |
+| Ver en {red} | Botón que abre la publicación. {red} se cambia por Instagram, Facebook o TikTok. | Inicio → Desde territorio: botón a la red | Ref. Inicio |
+| Más publicaciones | Sobre las miniaturas de las demás publicaciones. | Inicio → Desde territorio: «Más publicaciones» | Ref. Inicio |
+| Tu donativo en territorio | Sección amarilla del donativo, sobre el título. | Inicio → Tu donativo: etiqueta | Ref. Inicio |
+| ¿Qué hacemos con tu donativo? | Título de la sección amarilla del donativo. | Inicio → Tu donativo: título | Ref. Inicio |
+| Dona | Botón negro de la sección del donativo. | Inicio → Tu donativo: botón | Ref. Inicio |
+| Afrocaracolas en el tiempo | Sobre el título de la línea del tiempo del Inicio. | Inicio → Línea del tiempo: etiqueta | Ref. Inicio |
+| El camino que hemos andado | Título de la línea del tiempo del Inicio. | Inicio → Línea del tiempo: título | Ref. Inicio |
+| Ver la línea del tiempo completa | Enlace a En el tiempo (Inicio y página de eje). | Inicio → Línea del tiempo: enlace | Ref. Inicio |
+| Conoce el Observatorio | Botón de la sección turquesa del Observatorio en el Inicio. | Inicio → Observatorio: botón | Laura |
+| Sostén el trabajo de las Afrocaracolas | Sección coral al final del Inicio, de Ejes de trabajo y de cada nota. | Inicio → Llamado a donar: título | Ref. Inicio |
+| Tu donativo llega a las comunidades de Afropulco y la Costa Chica. También puedes apoyar con una alianza, en especie o con tu tiempo. | Bajo el título del llamado a donar (Inicio, Ejes de trabajo y notas). | Inicio → Llamado a donar: texto | Ref. Inicio |
+| Dona | Botón negro de todos los llamados a donar. | Inicio → Llamado a donar: botón Dona | Ref. Inicio |
+| Otras formas de apoyar | Botón blanco de todos los llamados a donar; lleva a Contacto. | Inicio → Llamado a donar: botón blanco | Ref. Inicio |
 
-| Texto | Dónde aparece | Origen |
-|---|---|---|
-| Conoce nuestro trabajo | Portada, botón junto a Dona | Ref. Inicio |
-| ¿Quiénes somos las Afrocaracolas? | Sección Quiénes somos, etiqueta | Ref. Inicio |
-| Desde · Territorio · Ejes de trabajo | Quiénes somos, títulos de las tres cifras | Ref. Inicio |
-| Conoce nuestra historia | Quiénes somos, botón | Ref. Inicio |
-| Ejes de trabajo | Selector de ejes, etiqueta | Ref. Inicio |
-| Siete caminos, un mismo territorio | Selector de ejes, título | Ref. Inicio |
-| Elige un eje para ver de qué trata y qué proyectos lo sostienen. | Selector de ejes, texto de ayuda | Ref. Inicio |
-| Ver todos los ejes | Selector de ejes | Ref. Inicio |
-| Proyectos | Selector de ejes, sobre la lista de proyectos | Ref. Inicio |
-| Ir al eje [Nombre] | Selector de ejes, enlace | Ref. Inicio |
-| Tu donativo en territorio | Sección del donativo, etiqueta | Ref. Inicio |
-| ¿Qué hacemos con tu donativo? | Sección del donativo, título | Ref. Inicio |
-| Afrocaracolas en el tiempo | Línea del tiempo, etiqueta | Ref. Inicio |
-| El camino que hemos andado | Línea del tiempo, título | Ref. Inicio |
-| Ver la línea del tiempo completa | Línea del tiempo (Inicio y página de eje) | Ref. Inicio |
-| Observatorio · Próximamente | Sección Observatorio, chips | Ref. Inicio |
-| IACA (Índice de Armonización Constitucional Afromexicano) | Sección Observatorio, título (antes «Índice Afromexicano de Armonización Legislativa») | Alicia |
-| ¿Qué tanto han avanzado los congresos de los 32 estados en reconocer a los pueblos afromexicanos como sujetos de derechos? Publicaremos el índice con resultados por entidad. | Sección Observatorio | Ref. Inicio |
-| Parte del eje Investigación afrocentrada | Sección Observatorio (ahora enlaza al eje) | Ref. Inicio |
-| Conoce el Observatorio | Sección Observatorio, botón | Laura |
+## Ejes de trabajo
 
-## Ejes de trabajo, /ejes (Bloque 4)
+| Texto | Dónde aparece | Dónde se edita | Origen |
+|---|---|---|---|
+| Ejes de trabajo | Título de la página Ejes de trabajo. | Ejes de trabajo → Título de la página | Ref. Inicio |
+| Elige un eje para ver de qué trata y qué proyectos lo sostienen. | Bajo el título de Ejes de trabajo. También es la descripción para buscadores. | Ejes de trabajo → Texto bajo el título | Ref. Inicio |
+| Eje {numero} de {total} | En cada tarjeta de eje, en el selector del Inicio y en la portada de cada eje. {numero} es el orden del eje y {total} cuántos ejes hay. | Ejes de trabajo → Número del eje | Ref. eje |
+| Sin proyectos cargados | Pie de la tarjeta y portada de un eje que todavía no tiene proyectos. | Ejes de trabajo → Sin proyectos | Laura |
+| 1 proyecto | Pie de la tarjeta y portada de un eje con un proyecto. | Ejes de trabajo → Un proyecto | Laura |
+| {numero} proyectos | Pie de la tarjeta y portada de un eje con varios proyectos. {numero} es cuántos. | Ejes de trabajo → Varios proyectos | Ref. eje |
 
-| Texto | Dónde aparece | Origen |
-|---|---|---|
-| Ejes de trabajo | Título de la página | Alicia |
-| Elige un eje para ver de qué trata y qué proyectos lo sostienen. | Bajo el título; también es la descripción para buscadores | Alicia |
-| Eje N de 7 | Cada tarjeta | Ref. eje |
-| Sin proyectos cargados · 1 proyecto · N proyectos | Pie de cada tarjeta | Laura («N proyectos» de Ref. eje) |
+## Página de eje
 
-## Página de un eje, /ejes/[eje] (Bloque 4 y ajustes)
+| Texto | Dónde aparece | Dónde se edita | Origen |
+|---|---|---|---|
+| Ver proyectos | Portada del eje, botón que baja a los proyectos. | Página de eje → Portada: botón negro | Ref. eje |
+| Apoya este eje | Portada del eje, botón que baja al llamado a donar. | Página de eje → Portada: botón blanco | Ref. eje |
+| Sobre el eje | Sobre el título de la descripción del eje. | Página de eje → Por qué este eje: etiqueta | Ref. eje |
+| Por qué este eje | Título de la descripción del eje. | Página de eje → Por qué este eje: título | Ref. eje |
+| Proyectos del eje | Sobre el título de la sección de proyectos. | Página de eje → Proyectos: etiqueta | Ref. eje |
+| Lo que sostiene este camino | Título de la sección de proyectos. | Página de eje → Proyectos: título | Ref. eje |
+| Desde territorio · Lo más reciente de este eje | Título de las publicaciones de redes del eje. | Página de eje → Desde territorio: título | Ref. eje |
+| En el tiempo | Sobre el título de los momentos del eje. | Página de eje → Momentos: etiqueta | Ref. eje |
+| {eje} en el tiempo | Título de los momentos del eje. {eje} se cambia por el nombre del eje. | Página de eje → Momentos: título | Laura (la referencia dice «Momentos de este eje»; Alicia eligió este) |
+| Apoya el eje {eje} | Llamado a donar al final del eje. {eje} se cambia por el nombre del eje. | Página de eje → Llamado a donar: título | Ref. eje |
+| Tu donativo sostiene el trabajo de este eje en Afropulco y la Costa Chica. | Bajo el título del llamado a donar del eje. | Página de eje → Llamado a donar: texto | Ref. eje (aprobado por Alicia) |
+| Galería | Título de la galería de fotos (eje y proyecto). | Página de eje → Galería | Ref. eje |
+| Otros ejes | Etiqueta sobre los demás ejes, al final de la página. | Página de eje → Otros ejes | Alicia (la referencia dice «Otros ejes de trabajo») |
+| Ver todos los ejes | Bajo los otros ejes, al final de la página. | Página de eje → Enlace a todos los ejes | Laura |
+| Activo | Estado de un proyecto activo (tarjetas y ficha). | Página de eje → Chip «Activo» | Ref. eje |
+| Concluido | Estado de un proyecto concluido (tarjetas y ficha). | Página de eje → Chip «Concluido» | Laura |
+| Descargable | Tarjeta de un proyecto que tiene PDF. | Página de eje → Chip «Descargable» | Ref. eje |
+| Conoce el proyecto | Al pie de cada tarjeta de proyecto. | Página de eje → Tarjeta de proyecto: enlace | Ref. Inicio |
 
-| Texto | Dónde aparece | Origen |
-|---|---|---|
-| Eje N de 7 · N proyectos | Portada, chips sobre el título | Ref. eje |
-| Ver proyectos · Apoya este eje | Portada, botones | Ref. eje |
-| Sobre el eje | «Por qué este eje», etiqueta | Ref. eje |
-| Por qué este eje | Título de la sección de la descripción | Ref. eje |
-| Proyectos del eje | Sección de proyectos, etiqueta | Ref. eje |
-| Lo que sostiene este camino | Sección de proyectos, título | Ref. eje |
-| Desde territorio · Lo más reciente de este eje | Publicaciones de redes del eje | Ref. eje |
-| En el tiempo | Momentos del eje, etiqueta | Ref. eje |
-| [Nombre del eje] en el tiempo | Momentos del eje, título (la referencia dice «Momentos de este eje») | Laura |
-| Apoya el eje [Nombre] | Llamado a donar, título | Ref. eje |
-| Tu donativo sostiene el trabajo de este eje en Afropulco y la Costa Chica. | Llamado a donar, párrafo | Ref. eje (aprobado por Alicia) |
+## Proyecto
 
-## Ficha de proyecto, /ejes/[eje]/[proyecto] (Bloque 4)
+| Texto | Dónde aparece | Dónde se edita | Origen |
+|---|---|---|---|
+| Por qué lo hacemos | Primer título de la columna principal. | Proyecto → Título «Por qué» | Ref. proyecto |
+| Qué hacemos | Segundo título de la columna principal. | Proyecto → Título «Qué hacemos» | Ref. proyecto |
+| Lo que ha pasado hasta ahora | Sobre los recuadros de cifras. | Proyecto → Título de las cifras | Ref. proyecto |
+| Ficha del proyecto | Título de la columna blanca. | Proyecto → Ficha: título | Ref. proyecto |
+| Dónde | Dato de la ficha. | Proyecto → Ficha: «Dónde» | Ref. proyecto |
+| Desde | Dato de la ficha. | Proyecto → Ficha: «Desde» | Ref. proyecto |
+| Con quién | Dato de la ficha. | Proyecto → Ficha: «Con quién» | Ref. proyecto |
+| Qué falta | Dato de la ficha. | Proyecto → Ficha: «Qué falta» | Ref. proyecto |
+| Quiero apoyar este proyecto | Botón coral de la ficha. | Proyecto → Ficha: botón | Alicia |
+| Descargables | Título de la lista de PDF del proyecto. | Proyecto → Descargables: título | Laura |
+| Descargar | Botón de cada archivo (proyecto y nota). | Proyecto → Botón Descargar | Laura |
+| Desde este proyecto | Título de los mosaicos de publicaciones y notas. | Proyecto → Desde este proyecto: título | Ref. proyecto |
+| Ver más en Instagram | Enlace a Instagram junto al título de los mosaicos. | Proyecto → Desde este proyecto: enlace | Ref. proyecto |
+| Noticia | Chip de un mosaico que es una noticia. | Proyecto → Mosaico: «Noticia» | Laura (con los nombres del Studio) |
+| Momento | Chip de un mosaico que es un momento. | Proyecto → Mosaico: «Momento» | Laura (con los nombres del Studio) |
+| Archivo histórico | Chip de un mosaico que es archivo histórico. | Proyecto → Mosaico: «Archivo histórico» | Laura (con los nombres del Studio) |
+| ¿Quieres que este proyecto siga creciendo? | Llamado a donar al final del proyecto. | Proyecto → Llamado a donar: título | Ref. proyecto |
 
-| Texto | Dónde aparece | Origen |
-|---|---|---|
-| Por qué lo hacemos | Columna principal, título | Ref. proyecto |
-| Qué hacemos | Columna principal, título | Ref. proyecto |
-| Lo que ha pasado hasta ahora | Título de las cifras | Ref. proyecto |
-| Ficha del proyecto | Columna lateral, título | Ref. proyecto |
-| Dónde · Desde · Con quién · Qué falta | Columna lateral, datos | Ref. proyecto |
-| Quiero apoyar este proyecto | Columna lateral, botón | Alicia |
-| Descargables | Título de la sección de PDF | Laura |
-| PDF · [tamaño] · Descargar | Cada descargable | Laura |
-| Desde este proyecto | Mosaicos de publicaciones y notas, título | Ref. proyecto |
-| Noticia · Momento · Archivo histórico · Instagram · Facebook · TikTok | Chips de tipo en los mosaicos | Laura (con los nombres del Studio) |
-| Ver más en Instagram | Bajo los mosaicos | Ref. proyecto |
-| ¿Quieres que este proyecto siga creciendo? | Llamado a donar, título | Ref. proyecto |
+## Nota
 
-## Nota o momento, /en-el-tiempo/[nota] (Bloque 5)
+| Texto | Dónde aparece | Dónde se edita | Origen |
+|---|---|---|---|
+| Archivo histórico | Portada de una nota de tipo Archivo histórico. | Nota → Chip «Archivo histórico» | Laura (con el nombre del Studio) |
+| Archivos | Título de la lista de archivos para descargar. | Nota → Archivos: título | Alicia |
+| El proyecto | Sobre la tarjeta del proyecto de la nota. | Nota → Título sobre el proyecto | Laura |
+| Más de este eje | Sobre los chips que llevan a los ejes de la nota. | Nota → Título sobre los ejes | Alicia |
+| Momento anterior | Enlace al momento anterior de la línea del tiempo. | Nota → Momento anterior | Laura |
+| Momento siguiente | Enlace al momento siguiente de la línea del tiempo. | Nota → Momento siguiente | Laura |
 
-| Texto | Dónde aparece | Origen |
-|---|---|---|
-| En el tiempo › [Título] | Ruta de navegación | Alicia |
-| Archivos | Título de la lista de archivos para descargar | Alicia |
-| PDF / JPG / MP3… · [tamaño] · Descargar | Cada archivo (el formato sale de la extensión del archivo) | Laura |
-| El proyecto | Título sobre la tarjeta del proyecto de la nota | Laura |
-| Más de este eje | Título sobre los chips de sus ejes | Alicia |
-| Momento anterior · Momento siguiente | Navegación entre momentos de la línea del tiempo | Laura |
+## En el tiempo
 
-## Afrocaracolas en el tiempo, /en-el-tiempo (Bloque 5)
+| Texto | Dónde aparece | Dónde se edita | Origen |
+|---|---|---|---|
+| Afrocaracolas en el tiempo | Título de En el tiempo. | En el tiempo → Título de la página | Ref. Inicio |
+| El camino que hemos andado, desde 2021. | Bajo el título. También es la descripción para buscadores. | En el tiempo → Texto bajo el título | Alicia |
+| Todos | Primer botón del filtro por eje. | En el tiempo → Filtro: «Todos» | Alicia |
+| Ir a lo más reciente | Botón que baja al último año. | En el tiempo → Botón a lo más reciente | Alicia |
+| Todavía no hay momentos de este eje | Aparece cuando el filtro no deja ningún momento. | En el tiempo → Aviso sin momentos | Alicia |
 
-| Texto | Dónde aparece | Origen |
-|---|---|---|
-| Afrocaracolas en el tiempo | Título de la página | Alicia |
-| El camino que hemos andado, desde 2021. | Bajo el título; también es la descripción para buscadores | Alicia |
-| Todos | Primer chip del filtro por eje | Alicia |
-| Ir a lo más reciente | Botón que baja al último año | Alicia |
-| Todavía no hay momentos de este eje | Aviso cuando el filtro no deja ningún momento | Alicia |
+## Nosotras
 
-## Nosotras, /nosotras (Bloque 5)
+| Texto | Dónde aparece | Dónde se edita | Origen |
+|---|---|---|---|
+| ¿Quiénes somos las Afrocaracolas? | Portada morada de Nosotras. | Nosotras → Título de la página | Ref. Inicio |
+| Misión | Recuadro amarillo. | Nosotras → Título «Misión» | Alicia |
+| Visión | Recuadro turquesa. | Nosotras → Título «Visión» | Alicia |
+| ¿Por qué Afrocaracolas? | Sobre el texto grande junto al logo. | Nosotras → Etiqueta del nombre | Alicia |
+| Cómo trabajamos | Título de sección. | Nosotras → Título «Cómo trabajamos» | Alicia |
+| Nuestra incidencia | Título de sección. | Nosotras → Título «Nuestra incidencia» | Alicia |
+| Saberes Itinerantes | Recuadro coral. | Nosotras → Título «Saberes Itinerantes» | Ref. Inicio |
+| Cómo empezamos | Título de sección. | Nosotras → Título «Cómo empezamos» | Alicia |
+| Ver la línea del tiempo | Bajo «Cómo empezamos». | Nosotras → Botón a la línea del tiempo | Alicia |
+| Integrantes | Solo aparece si hay integrantes publicadas. | Nosotras → Título «Integrantes» | Laura |
 
-| Texto | Dónde aparece | Origen |
-|---|---|---|
-| ¿Quiénes somos las Afrocaracolas? | Título de la página | Alicia (igual que en el Inicio) |
-| Misión · Visión | Títulos de los dos recuadros | Alicia |
-| ¿Por qué Afrocaracolas? | Etiqueta de la sección del nombre | Alicia |
-| Cómo trabajamos · Nuestra incidencia | Títulos de sección | Alicia |
-| Saberes Itinerantes | Título del recuadro coral | Alicia |
-| Cómo empezamos | Título de sección | Alicia |
-| Ver la línea del tiempo | Botón bajo «Cómo empezamos» | Alicia |
-| Integrantes | Título de sección (solo aparece si hay integrantes publicadas) | Laura |
+## Dona
 
-## Dona, /dona (Bloque 5)
+| Texto | Dónde aparece | Dónde se edita | Origen |
+|---|---|---|---|
+| Dona | Portada coral de Dona. | Dona → Título de la página | Alicia |
+| Dona | Botón negro de la portada. Lleva al «Enlace para donar» de Página Dona, si existe. | Dona → Botón principal | Alicia |
+| En qué usamos tu donativo | Sobre las tarjetas de usos del donativo. | Dona → Título de los usos | Alicia |
+| Cómo donar | Título de sección. | Dona → Título «Cómo donar» | Alicia |
+| Escríbenos y te contamos cómo apoyar. | Aparece mientras «Cómo donar» esté vacío en Página Dona. | Dona → Texto mientras no hay «Cómo donar» | Alicia |
+| Escríbenos | Bajo «Cómo donar». | Dona → Botón a Contacto | Alicia |
+| Otras formas de apoyar | Solo aparece si esa sección tiene texto. | Dona → Título «Otras formas de apoyar» | Alicia |
+| Preguntas frecuentes | Solo aparece si hay preguntas. | Dona → Título «Preguntas frecuentes» | Alicia |
 
-| Texto | Dónde aparece | Origen |
-|---|---|---|
-| Dona | Título de la página y botón principal | Alicia |
-| En qué usamos tu donativo | Título de sección | Alicia |
-| Cómo donar | Título de sección | Alicia |
-| Escríbenos y te contamos cómo apoyar. | Cómo donar, mientras «Cómo donar» esté vacío en el Studio | Alicia |
-| Escríbenos | Botón a Contacto | Alicia |
-| Otras formas de apoyar | Título de sección (solo si tiene texto) | Alicia |
-| Preguntas frecuentes | Título de sección (solo si hay preguntas) | Alicia |
+## Contacto
 
-## Contacto, /contacto (Bloque 5)
+| Texto | Dónde aparece | Dónde se edita | Origen |
+|---|---|---|---|
+| Contacto | Portada verde de Contacto. | Contacto → Título de la página | Alicia |
+| Escríbenos | Sobre el recuadro del correo. | Contacto → Título del correo | Alicia |
+| Copiar correo | Botón que copia el correo. | Contacto → Botón copiar | Alicia |
+| Correo copiado | Aparece unos segundos después de copiar. | Contacto → Aviso al copiar | Alicia |
+| No se pudo copiar. El correo quedó seleccionado: cópialo con tu teclado. | Aparece si el navegador no deja copiar. | Contacto → Aviso si no se pudo copiar | Laura |
+| Abrir en tu correo | Botón blanco junto a «Copiar correo». | Contacto → Enlace al programa de correo | Laura |
+| Síguenos | Sobre los botones de redes. | Contacto → Título de las redes | Laura |
 
-| Texto | Dónde aparece | Origen |
-|---|---|---|
-| Contacto | Título de la página | Alicia |
-| Escríbenos | Título de la sección del correo | Laura |
-| Copiar correo | Botón | Alicia |
-| Correo copiado | Aviso al copiar | Alicia |
-| No se pudo copiar. El correo quedó seleccionado: cópialo con tu teclado. | Aviso si el navegador no deja copiar | Laura |
-| Abrir en tu correo | Enlace mailto | Laura |
-| Síguenos | Título de la sección de redes | Laura |
-| Instagram · Facebook · TikTok | Botones de redes (solo las que tengan enlace) | Laura |
+## Observatorio
 
-## Observatorio, /observatorio (Bloque 5)
+| Texto | Dónde aparece | Dónde se edita | Origen |
+|---|---|---|---|
+| Observatorio | Portada del Observatorio y sección del Inicio. | Observatorio → Chip negro | Ref. Inicio |
+| Próximamente | Portada del Observatorio y sección del Inicio. | Observatorio → Chip blanco | Ref. Inicio |
+| Índice de Armonización Constitucional Afromexicano (IACA) | Título de la portada del Observatorio y de su sección en el Inicio (primera vez que se nombra en cada página). | Observatorio → Nombre completo del índice | Alicia |
+| ¿Qué tanto han avanzado los congresos de los 32 estados en reconocer a los pueblos afromexicanos como sujetos de derechos? Publicaremos el índice con resultados por entidad. | Bajo el nombre del índice (Observatorio e Inicio). También es la descripción para buscadores. | Observatorio → Pregunta | Ref. Inicio |
+| ¿Qué será el Observatorio? | Título de la segunda sección del Observatorio. | Observatorio → Título sobre el párrafo | Laura |
+| Parte del eje | Antes del enlace al eje Investigación afrocentrada (Observatorio e Inicio). | Observatorio → «Parte del eje» | Ref. Inicio |
 
-| Texto | Dónde aparece | Origen |
-|---|---|---|
-| Observatorio · Próximamente | Chips de la portada | Ref. Inicio |
-| IACA (Índice de Armonización Constitucional Afromexicano) | Título de la página | Alicia |
-| ¿Qué tanto han avanzado los congresos de los 32 estados…? Publicaremos el índice con resultados por entidad. | Portada; también es la descripción para buscadores | Ref. Inicio |
-| ¿Qué será el Observatorio? | Título sobre el párrafo pendiente | Laura |
-| Parte del eje [Investigación afrocentrada] | Bajo el párrafo, con enlace al eje | Ref. Inicio |
+## Pie de página
 
-## Aviso de privacidad, /aviso-de-privacidad (Bloque 5)
+| Texto | Dónde aparece | Dónde se edita | Origen |
+|---|---|---|---|
+| Saberes Itinerantes | Pie de página, bajo el nombre. | Pie de página → Lema bajo el logo | Ref. Inicio |
+| Colectiva antirracista y afrofeminista de mujeres afromexicanas. Afropulco y Costa Chica, Guerrero. | Pie de página, bajo el logo. | Pie de página → Descripción | Ref. Inicio |
+| Sitio | Título de la columna de enlaces. | Pie de página → Columna «Sitio» | Ref. Inicio |
+| Contacto | Título de la columna de contacto. | Pie de página → Columna «Contacto» | Ref. Inicio |
+| Aviso de privacidad | Enlace del pie de página y título de su página. | Pie de página → Aviso de privacidad | Alicia |
+| Colectiva antirracista y afrofeminista de mujeres afromexicanas en Afropulco y la Costa Chica de Guerrero. | Lo que ven buscadores y redes en las páginas que no tienen descripción propia. | Pie de página → Descripción para buscadores | Laura (con las palabras de CLAUDE.md) |
 
-| Texto | Dónde aparece | Origen |
-|---|---|---|
-| Aviso de privacidad | Título de la página | Alicia |
+## Página no encontrada
+
+| Texto | Dónde aparece | Dónde se edita | Origen |
+|---|---|---|---|
+| No encontramos esta página | Página que aparece cuando una dirección no existe (404). | Página no encontrada → Título | Alicia |
+| Ir al Inicio | Página 404. | Página no encontrada → Botón al Inicio | Laura |
+| Ver los ejes de trabajo | Página 404. | Página no encontrada → Botón a los ejes | Laura |
