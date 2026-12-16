@@ -108,6 +108,18 @@ export const ajustesSitio = defineType({
       description: 'Aparece en Contacto y en el pie de página.',
     }),
     defineField({
+      name: 'textoContacto',
+      title: 'Texto de bienvenida de Contacto',
+      type: 'bloqueLocal',
+      description: 'Opcional. Un párrafo al inicio de la página Contacto. Si lo dejas vacío, no aparece.',
+    }),
+    defineField({
+      name: 'avisoPrivacidad',
+      title: 'Aviso de privacidad',
+      type: 'bloqueLocal',
+      description: 'El texto completo de la página «Aviso de privacidad» (enlazada desde el pie de página).',
+    }),
+    defineField({
       name: 'redes',
       title: 'Redes sociales',
       type: 'object',
@@ -171,6 +183,20 @@ export const paginaDona = defineType({
           preview: { select: { title: 'titulo.es', subtitle: 'eje.nombre.es' } },
         }),
       ],
+    }),
+    defineField({
+      name: 'comoDonar',
+      title: 'Cómo donar',
+      type: 'bloqueLocal',
+      description:
+        'Los pasos para donar (cuenta, plataforma…). Si lo dejas vacío, la página dice «Escríbenos y te contamos cómo apoyar» con un botón a Contacto.',
+    }),
+    defineField({
+      name: 'enlaceDonar',
+      title: 'Enlace para donar',
+      type: 'url',
+      description: 'Opcional. Si lo llenas, el botón «Dona» de esta página lleva a esta dirección.',
+      validation: (r) => r.uri({ scheme: ['https'] }).error('Escribe una dirección completa que empiece con https://'),
     }),
     defineField({
       name: 'otrasFormas',
