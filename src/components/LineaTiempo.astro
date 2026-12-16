@@ -2,7 +2,7 @@
 import Marcador from './Marcador.astro';
 import { colorEje } from '../data/ejes';
 import Momento from './Momento.astro';
-import type { NotaResumen } from '../lib/queries';
+import { getTextos, type NotaResumen } from '../lib/queries';
 
 interface Props {
   momentos: NotaResumen[];
@@ -17,11 +17,12 @@ interface Props {
   /** Color fijo para todas las marcas (en la página de un eje, el de ese eje). */
   color?: string;
 }
+const t = (await getTextos()).inicio;
 const {
   momentos,
-  etiqueta = 'Afrocaracolas en el tiempo',
-  titulo = 'El camino que hemos andado',
-  enlace = { href: '/en-el-tiempo', texto: 'Ver la línea del tiempo completa' },
+  etiqueta = t.tiempoEtiqueta,
+  titulo = t.tiempoTitulo,
+  enlace = { href: '/en-el-tiempo', texto: t.tiempoVerCompleta },
   mostrarEje = true,
   variante = 'horizontal',
   color,

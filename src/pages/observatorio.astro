@@ -4,21 +4,24 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import ChipEje from '../components/ChipEje.astro';
 import CuadriculaObservatorio from '../components/CuadriculaObservatorio.astro';
 import Marcador from '../components/Marcador.astro';
-import { NOMBRE_INDICE, PREGUNTA_OBSERVATORIO } from '../consts';
+import { getEjes, getTextos } from '../lib/queries';
 
-const ejeInvestigacion = { slug: 'investigacion-afrocentrada', nombre: 'Investigación afrocentrada' };
+const [ejes, textos] = await Promise.all([getEjes(), getTextos()]);
+const t = textos.observatorio;
+// El nombre del eje sale de Sanity, como en el resto del sitio.
+const ejeInvestigacion = ejes.find((e) => e.slug === 'investigacion-afrocentrada');
 ---
 
-<BaseLayout title="Observatorio" description={PREGUNTA_OBSERVATORIO}>
+<BaseLayout title={t.chipObservatorio} description={t.pregunta}>
   <section class="seccion seccion--clara portada" aria-labelledby="observatorio-titulo">
     <div class="contenedor fila">
       <div class="texto">
         <ul class="chips">
-          <li class="chip chip--negro">Observatorio</li>
-          <li class="chip chip--blanco">Próximamente</li>
+          <li class="chip chip--negro">{t.chipObservatorio}</li>
+          <li class="chip chip--blanco">{t.chipProximamente}</li>
         </ul>
-        <h1 id="observatorio-titulo">{NOMBRE_INDICE}</h1>
-        <p class="pregunta">{PREGUNTA_OBSERVATORIO}</p>
+        <h1 id="observatorio-titulo">{t.nombreIndice}</h1>
+        <p class="pregunta">{t.pregunta}</p>
       </div>
       <CuadriculaObservatorio />
     </div>
@@ -26,12 +29,16 @@ const ejeInvestigacion = { slug: 'investigacion-afrocentrada', nombre: 'Investig
 
   <section class="seccion que-sera" aria-labelledby="que-titulo">
     <div class="contenedor">
-      <h2 id="que-titulo" class="titulo-seccion">¿Qué será el Observatorio?</h2>
+      <h2 id="que-titulo" class="titulo-seccion">{t.queSera}</h2>
       <Marcador texto="Qué es el índice y qué mostrará — lo escribe la colectiva" fondo="var(--color-negro)" class="que-marcador" />
-      <p class="parte">
-        Parte del eje
-        <ChipEje eje={ejeInvestigacion} href={`/ejes/${ejeInvestigacion.slug}`} tamano="grande" />
-      </p>
+      {
+        ejeInvestigacion && (
+          <p class="parte">
+            {t.parteDelEje}
+            <ChipEje eje={ejeInvestigacion} href={`/ejes/${ejeInvestigacion.slug}`} tamano="grande" />
+          </p>
+        )
+      }
     </div>
   </section>
 </BaseLayout>

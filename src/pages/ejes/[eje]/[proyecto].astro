@@ -13,7 +13,7 @@ import TarjetaPublicacion from '../../../components/TarjetaPublicacion.astro';
 import TextoEnriquecido from '../../../components/TextoEnriquecido.astro';
 import { colorEje } from '../../../data/ejes';
 import { fechaLarga, mesYAnio } from '../../../lib/formato';
-import { getAjustes, getProyecto, getProyectos, type ProyectoResumen } from '../../../lib/queries';
+import { getAjustes, getProyecto, getProyectos, getTextos, type ProyectoResumen } from '../../../lib/queries';
 import { urlImagen } from '../../../lib/sanity';
 
 export async function getStaticPaths() {
@@ -28,7 +28,8 @@ interface Props {
   resumen: ProyectoResumen;
 }
 const { resumen } = Astro.props;
-const [proyecto, ajustes] = await Promise.all([getProyecto(resumen.eje.slug, resumen.slug), getAjustes()]);
+const [proyecto, ajustes, textos] = await Promise.all([getProyecto(resumen.eje.slug, resumen.slug), getAjustes(), getTextos()]);
+const t = textos.proyecto;
 if (!proyecto) throw new Error(`No se encontró el proyecto ${resumen.eje.slug}/${resumen.slug} en Sanity.`);
 
 const p = proyecto;
@@ -40,10 +41,10 @@ const parrafosPorQue = p.porQue?.split(/\n\s*\n/).map((t) => t.trim()).filter(Bo
 
 // Ficha: cada dato vacío se oculta.
 const ficha = [
-  { etiqueta: 'Dónde', valor: p.lugar },
-  { etiqueta: 'Desde', valor: p.fechaInicio ? mesYAnio(p.fechaInicio) : undefined },
-  { etiqueta: 'Con quién', valor: p.conQuien },
-  { etiqueta: 'Qué falta', valor: p.queFalta },
+  { etiqueta: t.fichaDonde, valor: p.lugar },
+  { etiqueta: t.fichaDesde, valor: p.fechaInicio ? mesYAnio(p.fechaInicio) : undefined },
+  { etiqueta: t.fichaConQuien, valor: p.conQuien },
+  { etiqueta: t.fichaQueFalta, valor: p.queFalta },
 ].filter((d) => d.valor);
 
 // Cifras en bloques de color, como en la referencia: coral, azul, verde.
@@ -65,7 +66,7 @@ const TONOS_MOSAICO = [
   { color: 'var(--color-coral)', colorTexto: 'var(--color-negro)' },
 ];
 const REDES = { instagram: 'Instagram', facebook: 'Facebook', tiktok: 'TikTok' } as const;
-const TIPOS_NOTA = { noticia: 'Noticia', momento: 'Momento', archivoHistorico: 'Archivo histórico' } as const;
+const TIPOS_NOTA = { noticia: t.tipoNoticia, momento: t.tipoMomento, archivoHistorico: t.tipoArchivo };
 const desdeProyecto = [
   ...p.publicaciones.map((pub) => ({
     clave: pub._id,
@@ -126,7 +127,7 @@ const desdeProyecto = [
     <div class="contenedor columnas">
       <div class="principal">
         <div class="bloque">
-          <h2>Por qué lo hacemos</h2>
+          <h2>{t.porQue}</h2>
           {
             parrafosPorQue.length > 0 ? (
               <div class="texto">
@@ -141,7 +142,7 @@ const desdeProyecto = [
         </div>
 
         <div class="bloque">
-          <h2>Qué hacemos</h2>
+          <h2>{t.queHacemos}</h2>
           {
             p.queHacemos?.length ? (
               <TextoEnriquecido bloques={p.queHacemos} class="texto" />
@@ -154,7 +155,7 @@ const desdeProyecto = [
         {
           p.cifras.length > 0 && (
             <div class="bloque">
-              <h2>Lo que ha pasado hasta ahora</h2>
+              <h2>{t.cifras}</h2>
               <ul class="cifras">
                 {p.cifras.map((c, i) => {
                   const tono = TONOS_CIFRAS[i % TONOS_CIFRAS.length];
@@ -185,7 +186,7 @@ const desdeProyecto = [
       </div>
 
       <aside class="ficha" style={`--ficha-sombra: ${color}`} aria-labelledby="ficha-titulo">
-        <h2 id="ficha-titulo">Ficha del proyecto</h2>
+        <h2 id="ficha-titulo">{t.ficha}</h2>
         {
           ficha.length > 0 && (
             <dl>
@@ -199,13 +200,13 @@ const desdeProyecto = [
           )
         }
         <a class="boton" href="/dona" style="--b-fondo: var(--color-coral); --b-tinta: var(--color-negro)">
-          Quiero apoyar este proyecto
+          {t.botonApoyar}
         </a>
       </aside>
     </div>
   </section>
 
-  <ListaDescargables archivos={p.descargables} titulo="Descargables" />
+  <ListaDescargables archivos={p.descargables} titulo={t.descargables} />
 
   {
     desdeProyecto.length > 0 && (
@@ -213,9 +214,9 @@ const desdeProyecto = [
         <div class="contenedor">
           <div class="encabezado">
             <h2 id="desde-titulo" class="titulo-seccion">
-              Desde este proyecto
+              {t.desdeProyecto}
             </h2>
-            {ajustes?.redes.instagram && <a href={ajustes.redes.instagram}>Ver más en Instagram</a>}
+            {ajustes?.redes.instagram && <a href={ajustes.redes.instagram}>{t.verMasInstagram}</a>}
           </div>
           <ul>
             {desdeProyecto.map((item) => (
@@ -238,7 +239,7 @@ const desdeProyecto = [
 
   <Galeria imagenes={p.galeria} />
 
-  <LlamadoDona titulo="¿Quieres que este proyecto siga creciendo?" texto={null} />
+  <LlamadoDona titulo={t.donaTitulo} texto={null} />
 </BaseLayout>
 
 <style>

@@ -2,12 +2,13 @@
 import Marcador from '../Marcador.astro';
 import TextoEnriquecido from '../TextoEnriquecido.astro';
 import { colorEje } from '../../data/ejes';
-import type { PaginaDona } from '../../lib/queries';
+import { getTextos, type PaginaDona } from '../../lib/queries';
 
 interface Props {
   dona: PaginaDona | null;
 }
 const { dona } = Astro.props;
+const t = (await getTextos()).inicio;
 
 // Sin eje, el borde de la tarjeta alterna coral, azul y verde.
 const ALTERNOS = ['var(--color-coral)', 'var(--color-azul)', 'var(--color-verde)'];
@@ -21,8 +22,8 @@ const usos = (dona?.usos ?? []).map((u, i) => ({
   <div class="contenedor">
     <div class="encabezado">
       <div class="encabezado-texto">
-        <p class="etiqueta">Tu donativo en territorio</p>
-        <h2 id="donativo-titulo" class="titulo-seccion">¿Qué hacemos con tu donativo?</h2>
+        <p class="etiqueta">{t.donativoEtiqueta}</p>
+        <h2 id="donativo-titulo" class="titulo-seccion">{t.donativoTitulo}</h2>
         {
           dona?.porQueDonar?.length ? (
             <TextoEnriquecido bloques={dona.porQueDonar} class="por-que" />
@@ -31,7 +32,7 @@ const usos = (dona?.usos ?? []).map((u, i) => ({
           )
         }
       </div>
-      <a class="boton" href="/dona">Dona</a>
+      <a class="boton" href="/dona">{t.donativoBoton}</a>
     </div>
 
     <div class="usos">

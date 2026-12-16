@@ -2,7 +2,8 @@
 import ImagenSanity from '../ImagenSanity.astro';
 import Marcador from '../Marcador.astro';
 import { colorEje } from '../../data/ejes';
-import type { EjeResumen } from '../../lib/queries';
+import { rellenar } from '../../lib/formato';
+import { getTextos, type EjeResumen } from '../../lib/queries';
 
 interface Props {
   ejes: EjeResumen[];
@@ -10,6 +11,8 @@ interface Props {
   inicial?: string;
 }
 const { ejes, inicial = 'autonomia-politica' } = Astro.props;
+const textos = await getTextos();
+const t = textos.inicio;
 
 const activo = ejes.some((e) => e.slug === inicial) ? inicial : ejes[0]?.slug;
 const conColor = ejes.map((e) => ({ ...e, ...colorEje(e.slug) }));
@@ -20,11 +23,11 @@ const flecha = 'M5 12h14M13 6l6 6-6 6';
   <div class="contenedor">
     <div class="encabezado">
       <div class="encabezado-texto">
-        <p class="etiqueta">Ejes de trabajo</p>
-        <h2 id="ejes-titulo" class="titulo-seccion">Siete caminos, un mismo territorio</h2>
-        <p class="ayuda">Elige un eje para ver de qué trata y qué proyectos lo sostienen.</p>
+        <p class="etiqueta">{t.ejesEtiqueta}</p>
+        <h2 id="ejes-titulo" class="titulo-seccion">{t.ejesTitulo}</h2>
+        <p class="ayuda">{t.ejesAyuda}</p>
       </div>
-      <a class="ver-todos" href="/ejes">Ver todos los ejes</a>
+      <a class="ver-todos" href="/ejes">{t.ejesVerTodos}</a>
     </div>
 
     {ejes.length === 0 && <Marcador texto="Ejes de trabajo: cárgalos en el Studio" />}
@@ -93,9 +96,7 @@ const flecha = 'M5 12h14M13 6l6 6-6 6';
                 <Marcador texto={`Foto del eje: ${e.nombre}`} proporcion="16 / 7" fondo="var(--color-negro)" />
               )}
               <div class="panel-cuerpo">
-                <p class="etiqueta">
-                  Eje {e.orden} de {ejes.length}
-                </p>
+                <p class="etiqueta">{rellenar(textos.ejes.numeroEje, { numero: e.orden, total: ejes.length })}</p>
                 <div>
                   <h3>{e.nombre}</h3>
                   {e.nombreCompleto && <p class="nombre-completo">{e.nombreCompleto}</p>}
@@ -106,7 +107,7 @@ const flecha = 'M5 12h14M13 6l6 6-6 6';
                   <Marcador texto="Descripción corta del eje: cárgala en el Studio" fondo="var(--color-negro)" />
                 )}
                 <div class="proyectos">
-                  <p class="etiqueta">Proyectos</p>
+                  <p class="etiqueta">{t.ejesProyectos}</p>
                   {e.proyectos.length > 0 ? (
                     <ul>
                       {e.proyectos.map((p) => (
@@ -125,7 +126,7 @@ const flecha = 'M5 12h14M13 6l6 6-6 6';
                   )}
                 </div>
                 <a class="ir-al-eje" href={`/ejes/${e.slug}`}>
-                  Ir al eje {e.nombre}
+                  {rellenar(t.ejesIrAlEje, { eje: e.nombre })}
                 </a>
               </div>
             </div>

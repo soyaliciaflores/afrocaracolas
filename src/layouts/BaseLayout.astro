@@ -3,7 +3,8 @@ import type { ImageMetadata } from 'astro';
 import BaseHead from '../components/BaseHead.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { LANG_TAGS, SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import { LANG_TAGS, SITE_TITLE } from '../consts';
+import { getTextos } from '../lib/queries';
 
 interface Props {
   title: string;
@@ -12,7 +13,7 @@ interface Props {
   image?: ImageMetadata | string;
 }
 const { title, image } = Astro.props;
-const description = Astro.props.description || SITE_DESCRIPTION;
+const description = Astro.props.description || (await getTextos()).pie.descripcionSitio;
 const pageTitle = title === SITE_TITLE ? SITE_TITLE : `${title} · ${SITE_TITLE}`;
 const lang = LANG_TAGS[Astro.currentLocale ?? 'es'] ?? 'es-MX';
 ---

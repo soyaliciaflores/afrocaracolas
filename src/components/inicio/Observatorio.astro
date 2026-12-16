@@ -2,20 +2,25 @@
 // Textos fijos de la referencia de diseño aprobada (docs/diseno/inicio-referencia.html).
 // El nombre del índice y la pregunta son los mismos que en /observatorio (src/consts.ts).
 import CuadriculaObservatorio from '../CuadriculaObservatorio.astro';
-import { NOMBRE_INDICE, PREGUNTA_OBSERVATORIO } from '../../consts';
+import { getEjes, getTextos } from '../../lib/queries';
+
+const textos = await getTextos();
+const t = textos.observatorio;
+// El nombre del eje sale de Sanity, como en el resto del sitio.
+const investigacion = (await getEjes()).find((e) => e.slug === 'investigacion-afrocentrada');
 ---
 
 <section class="seccion seccion--clara observatorio" aria-labelledby="observatorio-titulo">
   <div class="contenedor fila">
     <div class="texto">
       <div class="chips">
-        <span class="etiqueta chip chip-negro">Observatorio</span>
-        <span class="etiqueta chip chip-blanco">Próximamente</span>
+        <span class="etiqueta chip chip-negro">{t.chipObservatorio}</span>
+        <span class="etiqueta chip chip-blanco">{t.chipProximamente}</span>
       </div>
-      <h2 id="observatorio-titulo">{NOMBRE_INDICE}</h2>
-      <p class="pregunta">{PREGUNTA_OBSERVATORIO}</p>
-      <p class="parte">Parte del eje <a href="/ejes/investigacion-afrocentrada">Investigación afrocentrada</a></p>
-      <a class="boton" href="/observatorio">Conoce el Observatorio</a>
+      <h2 id="observatorio-titulo">{t.nombreIndice}</h2>
+      <p class="pregunta">{t.pregunta}</p>
+      {investigacion && <p class="parte">{t.parteDelEje} <a href={`/ejes/${investigacion.slug}`}>{investigacion.nombre}</a></p>}
+      <a class="boton" href="/observatorio">{textos.inicio.observatorioBoton}</a>
     </div>
     <CuadriculaObservatorio />
   </div>

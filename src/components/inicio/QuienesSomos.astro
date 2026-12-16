@@ -1,29 +1,30 @@
 ---
 import Marcador from '../Marcador.astro';
 import { partirDestacado } from '../../lib/formato';
-import type { PaginaInicio } from '../../lib/queries';
+import { getTextos, type PaginaInicio } from '../../lib/queries';
 
 interface Props {
   inicio: PaginaInicio | null;
   totalEjes: number;
 }
 const { inicio, totalEjes } = Astro.props;
+const t = (await getTextos()).inicio;
 
 const [antes, destacado, despues] = inicio?.fraseQuienesSomos
   ? partirDestacado(inicio.fraseQuienesSomos, inicio.fraseQuienesSomosDestacada)
   : ['', '', ''];
 
 const datos = [
-  { etiqueta: 'Desde', valor: inicio?.anioInicio?.toString(), color: 'var(--color-mango)', falta: 'Año de inicio' },
-  { etiqueta: 'Territorio', valor: inicio?.territorio, color: 'var(--color-coral)', falta: 'Territorio' },
-  { etiqueta: 'Ejes de trabajo', valor: totalEjes > 0 ? totalEjes.toLocaleString('es-MX') : undefined, color: 'var(--color-verde)', falta: 'Ejes: cárgalos en el Studio' },
+  { etiqueta: t.datoDesde, valor: inicio?.anioInicio?.toString(), color: 'var(--color-mango)', falta: 'Año de inicio' },
+  { etiqueta: t.datoTerritorio, valor: inicio?.territorio, color: 'var(--color-coral)', falta: 'Territorio' },
+  { etiqueta: t.datoEjes, valor: totalEjes > 0 ? totalEjes.toLocaleString('es-MX') : undefined, color: 'var(--color-verde)', falta: 'Ejes: cárgalos en el Studio' },
 ];
 ---
 
 <section class="seccion quienes" aria-labelledby="quienes-titulo">
   <div class="contenedor fila">
     <div class="texto">
-      <h2 id="quienes-titulo" class="etiqueta">¿Quiénes somos las Afrocaracolas?</h2>
+      <h2 id="quienes-titulo" class="etiqueta">{t.quienesEtiqueta}</h2>
       {
         inicio?.fraseQuienesSomos ? (
           <p class="frase">
@@ -36,7 +37,7 @@ const datos = [
         )
       }
       <a class="boton" href="/nosotras" style="--b-fondo: var(--color-blanco); --b-tinta: var(--color-negro)">
-        Conoce nuestra historia
+        {t.botonHistoria}
       </a>
     </div>
 

@@ -5,7 +5,7 @@ import ChipEstado from './ChipEstado.astro';
 import ImagenSanity from './ImagenSanity.astro';
 import Marcador from './Marcador.astro';
 import { colorEje } from '../data/ejes';
-import type { ProyectoResumen } from '../lib/queries';
+import { getTextos, type ProyectoResumen } from '../lib/queries';
 
 interface Props {
   proyecto: ProyectoResumen;
@@ -15,6 +15,7 @@ interface Props {
 const { proyecto: p, nivel = 'h3' } = Astro.props;
 const { color, colorTexto } = colorEje(p.eje.slug);
 const Titulo = nivel;
+const t = (await getTextos()).eje;
 ---
 
 <article class="tarjeta-proyecto" style={`--e-color: ${color}; --e-tinta: ${colorTexto}`}>
@@ -35,7 +36,7 @@ const Titulo = nivel;
   <div class="cuerpo">
     <div class="chips">
       <ChipEstado estado={p.estado} />
-      {p.tieneDescargables && <span class="chip-descargable">Descargable</span>}
+      {p.tieneDescargables && <span class="chip-descargable">{t.chipDescargable}</span>}
     </div>
     <Titulo class="nombre">
       <a href={`/ejes/${p.eje.slug}/${p.slug}`}>{p.nombre}</a>
@@ -48,7 +49,7 @@ const Titulo = nivel;
       )
     }
     <span class="ver" aria-hidden="true">
-      Conoce el proyecto
+      {t.tarjetaConoce}
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
         <path d="M5 12h14M13 6l6 6-6 6" />
       </svg>

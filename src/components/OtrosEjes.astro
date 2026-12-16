@@ -1,7 +1,7 @@
 ---
 // «Otros ejes»: los demás ejes como chips de su color.
 import ChipEje from './ChipEje.astro';
-import type { EjeResumen } from '../lib/queries';
+import { getTextos, type EjeResumen } from '../lib/queries';
 
 interface Props {
   ejes: Pick<EjeResumen, 'slug' | 'nombre'>[];
@@ -10,6 +10,7 @@ interface Props {
 }
 const { ejes, actual } = Astro.props;
 const otros = ejes.filter((e) => e.slug !== actual);
+const t = (await getTextos()).eje;
 ---
 
 {
@@ -17,7 +18,7 @@ const otros = ejes.filter((e) => e.slug !== actual);
     <section class="seccion otros" aria-labelledby="otros-titulo">
       <div class="contenedor">
         <h2 id="otros-titulo" class="etiqueta">
-          Otros ejes
+          {t.otrosEjes}
         </h2>
         <ul>
           {otros.map((e) => (
@@ -27,7 +28,7 @@ const otros = ejes.filter((e) => e.slug !== actual);
           ))}
         </ul>
         <a class="todos" href="/ejes">
-          Ver todos los ejes
+          {t.verTodos}
         </a>
       </div>
     </section>

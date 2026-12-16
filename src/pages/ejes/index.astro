@@ -4,20 +4,19 @@ import ImagenSanity from '../../components/ImagenSanity.astro';
 import LlamadoDona from '../../components/LlamadoDona.astro';
 import Marcador from '../../components/Marcador.astro';
 import { colorEje } from '../../data/ejes';
-import { cuantosProyectos } from '../../lib/formato';
-import { getEjes } from '../../lib/queries';
+import { cuantosProyectos, rellenar } from '../../lib/formato';
+import { getEjes, getTextos } from '../../lib/queries';
 
 const ejes = (await getEjes()).map((e) => ({ ...e, ...colorEje(e.slug) }));
 
-// Texto provisional aprobado por Alicia; Gema lo revisará.
-const ayuda = 'Elige un eje para ver de qué trata y qué proyectos lo sostienen.';
+const t = (await getTextos()).ejes;
 ---
 
-<BaseLayout title="Ejes de trabajo" description={ayuda}>
+<BaseLayout title={t.titulo} description={t.ayuda}>
   <section class="seccion encabezado" aria-labelledby="ejes-titulo">
     <div class="contenedor">
-      <h1 id="ejes-titulo">Ejes de trabajo</h1>
-      <p class="ayuda">{ayuda}</p>
+      <h1 id="ejes-titulo">{t.titulo}</h1>
+      <p class="ayuda">{t.ayuda}</p>
     </div>
   </section>
 
@@ -43,9 +42,7 @@ const ayuda = 'Elige un eje para ver de qué trata y qué proyectos lo sostienen
                   )}
                 </div>
                 <div class="cuerpo">
-                  <p class="etiqueta">
-                    Eje {e.orden} de {ejes.length}
-                  </p>
+                  <p class="etiqueta">{rellenar(t.numeroEje, { numero: e.orden, total: ejes.length })}</p>
                   <div>
                     <h2>
                       <a href={`/ejes/${e.slug}`}>{e.nombre}</a>
@@ -58,7 +55,7 @@ const ayuda = 'Elige un eje para ver de qué trata y qué proyectos lo sostienen
                     <Marcador texto="Descripción corta del eje: cárgala en el Studio" fondo="var(--color-negro)" />
                   )}
                   <p class="pie">
-                    <span>{cuantosProyectos(e.proyectos.length)}</span>
+                    <span>{cuantosProyectos(e.proyectos.length, t)}</span>
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                       <path d="M5 12h14M13 6l6 6-6 6" />
                     </svg>

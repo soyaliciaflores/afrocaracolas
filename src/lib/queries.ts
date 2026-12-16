@@ -1,3 +1,4 @@
+import catalogoTextos from '../../studio/schemas/textosSitio.json';
 import { getSanityClient } from './sanity';
 
 // Consultas a Sanity para las páginas del sitio (bloques 3, 4 y 5).
@@ -506,4 +507,36 @@ export function getPaginaDona(lang: Lang = 'es') {
     }`,
     { lang },
   );
+}
+
+// ── Textos del sitio ──────────────────────────────────────────────────────
+// Títulos, botones y avisos fijos (documento «Textos del sitio»). La lista de campos es
+// studio/schemas/textosSitio.json; si un texto falta en Sanity, se ve un marcador.
+
+type Catalogo = typeof catalogoTextos;
+export type TextosSitio = { [P in keyof Catalogo]: { [C in keyof Catalogo[P]['textos']]: string } };
+
+const textosPorIdioma = new Map<Lang, Promise<TextosSitio>>();
+
+/** Los textos fijos de todas las páginas, en el idioma pedido (o en español si falta). */
+export function getTextos(lang: Lang = 'es') {
+  if (!textosPorIdioma.has(lang)) textosPorIdioma.set(lang, consultarTextos(lang));
+  return textosPorIdioma.get(lang)!;
+}
+
+async function consultarTextos(lang: Lang): Promise<TextosSitio> {
+  type Local = { es?: string; en?: string };
+  const doc = await fetch<Record<string, Record<string, Local | undefined> | undefined> | null>(`*[_id == "textosSitio"][0]`);
+  const paginas = catalogoTextos as Record<string, { titulo: string; textos: Record<string, { titulo: string }> }>;
+  return Object.fromEntries(
+    Object.entries(paginas).map(([pagina, { titulo, textos }]) => [
+      pagina,
+      Object.fromEntries(
+        Object.entries(textos).map(([campo, texto]) => {
+          const valor = doc?.[pagina]?.[campo];
+          return [campo, valor?.[lang] || valor?.es || `[Texto pendiente: Textos del sitio › ${titulo} › ${texto.titulo}]`];
+        }),
+      ),
+    ]),
+  ) as TextosSitio;
 }

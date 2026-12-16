@@ -6,9 +6,10 @@ import Marcador from '../components/Marcador.astro';
 import TextoEnriquecido from '../components/TextoEnriquecido.astro';
 import { colorEje } from '../data/ejes';
 import { primeraFrase } from '../lib/formato';
-import { getPaginaDona } from '../lib/queries';
+import { getPaginaDona, getTextos } from '../lib/queries';
 
-const dona = await getPaginaDona();
+const [dona, textos] = await Promise.all([getPaginaDona(), getTextos()]);
+const t = textos.dona;
 
 // Sin eje, el borde de la tarjeta alterna coral, azul y verde (como en el Inicio).
 const ALTERNOS = ['var(--color-coral)', 'var(--color-azul)', 'var(--color-verde)'];
@@ -24,10 +25,10 @@ const secciones = ['usos', 'como', ...(dona?.otrasFormas?.length ? ['otras'] : [
 const fondo = (s: string) => (secciones.indexOf(s) % 2 === 0 ? 'var(--color-negro)' : 'var(--color-negro-2)');
 ---
 
-<BaseLayout title="Dona" description={primeraFrase(dona?.porQueDonar)}>
+<BaseLayout title={t.titulo} description={primeraFrase(dona?.porQueDonar)}>
   <section class="seccion seccion--clara portada" aria-labelledby="dona-titulo">
     <div class="contenedor">
-      <h1 id="dona-titulo">Dona</h1>
+      <h1 id="dona-titulo">{t.titulo}</h1>
       {
         dona?.porQueDonar?.length ? (
           <TextoEnriquecido bloques={dona.porQueDonar} class="por-que" />
@@ -35,13 +36,13 @@ const fondo = (s: string) => (secciones.indexOf(s) % 2 === 0 ? 'var(--color-negr
           <Marcador texto="Por qué donar: cárgalo en Página Dona" fondo="var(--color-negro)" />
         )
       }
-      <a class="boton grande" href={hrefDona}>Dona</a>
+      <a class="boton grande" href={hrefDona}>{t.botonDona}</a>
     </div>
   </section>
 
   <section class="seccion usos" style={`--s-fondo: ${fondo('usos')}`} aria-labelledby="usos-titulo">
     <div class="contenedor">
-      <h2 id="usos-titulo" class="titulo-seccion">En qué usamos tu donativo</h2>
+      <h2 id="usos-titulo" class="titulo-seccion">{t.usos}</h2>
       <div class="tarjetas">
         {
           usos.length > 0
@@ -63,17 +64,17 @@ const fondo = (s: string) => (secciones.indexOf(s) % 2 === 0 ? 'var(--color-negr
 
   <section id="como-donar" class="seccion como" style={`--s-fondo: ${fondo('como')}`} aria-labelledby="como-titulo">
     <div class="contenedor">
-      <h2 id="como-titulo" class="titulo-seccion">Cómo donar</h2>
+      <h2 id="como-titulo" class="titulo-seccion">{t.como}</h2>
       {
         dona?.comoDonar?.length ? (
           <TextoEnriquecido bloques={dona.comoDonar} class="lectura" />
         ) : (
-          <p class="lectura">Escríbenos y te contamos cómo apoyar.</p>
+          <p class="lectura">{t.comoRespaldo}</p>
         )
       }
       <div class="botones">
-        {dona?.enlaceDonar && <a class="boton" href={dona.enlaceDonar} style="--b-fondo: var(--color-coral); --b-tinta: var(--color-negro)">Dona</a>}
-        <a class="boton" href="/contacto" style="--b-fondo: var(--color-blanco); --b-tinta: var(--color-negro)">Escríbenos</a>
+        {dona?.enlaceDonar && <a class="boton" href={dona.enlaceDonar} style="--b-fondo: var(--color-coral); --b-tinta: var(--color-negro)">{t.botonDona}</a>}
+        <a class="boton" href="/contacto" style="--b-fondo: var(--color-blanco); --b-tinta: var(--color-negro)">{t.botonEscribenos}</a>
       </div>
     </div>
   </section>
@@ -83,7 +84,7 @@ const fondo = (s: string) => (secciones.indexOf(s) % 2 === 0 ? 'var(--color-negr
       <section class="seccion otras" style={`--s-fondo: ${fondo('otras')}`} aria-labelledby="otras-titulo">
         <div class="contenedor">
           <h2 id="otras-titulo" class="titulo-seccion">
-            Otras formas de apoyar
+            {t.otras}
           </h2>
           <TextoEnriquecido bloques={dona.otrasFormas} class="lectura" />
         </div>
@@ -96,7 +97,7 @@ const fondo = (s: string) => (secciones.indexOf(s) % 2 === 0 ? 'var(--color-negr
       <section class="seccion preguntas" style={`--s-fondo: ${fondo('preguntas')}`} aria-labelledby="preguntas-titulo">
         <div class="contenedor">
           <h2 id="preguntas-titulo" class="titulo-seccion">
-            Preguntas frecuentes
+            {t.preguntas}
           </h2>
           <div class="lista-preguntas">
             {preguntas.map((p) => (

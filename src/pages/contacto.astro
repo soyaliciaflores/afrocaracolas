@@ -5,9 +5,10 @@ import IconoRed from '../components/IconoRed.astro';
 import Marcador from '../components/Marcador.astro';
 import TextoEnriquecido from '../components/TextoEnriquecido.astro';
 import { primeraFrase } from '../lib/formato';
-import { getAjustes } from '../lib/queries';
+import { getAjustes, getTextos } from '../lib/queries';
 
-const ajustes = await getAjustes();
+const [ajustes, textos] = await Promise.all([getAjustes(), getTextos()]);
+const t = textos.contacto;
 const correo = ajustes?.correo;
 const NOMBRES = { instagram: 'Instagram', facebook: 'Facebook', tiktok: 'TikTok' } as const;
 const redes = (Object.keys(NOMBRES) as (keyof typeof NOMBRES)[])
@@ -15,32 +16,32 @@ const redes = (Object.keys(NOMBRES) as (keyof typeof NOMBRES)[])
   .map((red) => ({ red, nombre: NOMBRES[red], url: ajustes!.redes[red]! }));
 ---
 
-<BaseLayout title="Contacto" description={primeraFrase(ajustes?.textoContacto)}>
+<BaseLayout title={t.titulo} description={primeraFrase(ajustes?.textoContacto)}>
   <section class="seccion seccion--clara portada" aria-labelledby="contacto-titulo">
     <div class="contenedor">
-      <h1 id="contacto-titulo">Contacto</h1>
+      <h1 id="contacto-titulo">{t.titulo}</h1>
       {ajustes?.textoContacto?.length ? <TextoEnriquecido bloques={ajustes.textoContacto} class="bienvenida" /> : null}
     </div>
   </section>
 
   <section class="seccion correo" aria-labelledby="correo-titulo">
     <div class="contenedor">
-      <h2 id="correo-titulo" class="titulo-seccion">Escríbenos</h2>
+      <h2 id="correo-titulo" class="titulo-seccion">{t.correo}</h2>
       {
         correo ? (
           <div class="tarjeta">
             <p class="direccion" id="correo-direccion">{correo}</p>
             <div class="botones">
-              <button type="button" class="boton copiar" data-copiar={correo} style="--b-fondo: var(--color-mango); --b-tinta: var(--color-negro)">
+              <button type="button" class="boton copiar" data-copiar={correo} data-copiado={t.copiado} data-no-copiado={t.noCopiado} style="--b-fondo: var(--color-mango); --b-tinta: var(--color-negro)">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <rect x="9" y="9" width="12" height="12" rx="1" />
                   <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1" />
                 </svg>
-                Copiar correo
+                {t.copiar}
               </button>
               <a class="boton" href={`mailto:${correo}`} style="--b-fondo: var(--color-blanco); --b-tinta: var(--color-negro)">
                 <IconoRed red="correo" tamano={20} />
-                Abrir en tu correo
+                {t.abrir}
               </a>
             </div>
             <p class="aviso" role="status" data-aviso />
@@ -57,7 +58,7 @@ const redes = (Object.keys(NOMBRES) as (keyof typeof NOMBRES)[])
       <section class="seccion redes" aria-labelledby="redes-titulo">
         <div class="contenedor">
           <h2 id="redes-titulo" class="titulo-seccion">
-            Síguenos
+            {t.redes}
           </h2>
           <ul>
             {redes.map((r) => (
@@ -85,11 +86,11 @@ const redes = (Object.keys(NOMBRES) as (keyof typeof NOMBRES)[])
     if (!aviso) return;
     try {
       await navigator.clipboard.writeText(boton.dataset.copiar ?? '');
-      aviso.textContent = 'Correo copiado';
+      aviso.textContent = boton.dataset.copiado ?? '';
     } catch {
       // Sin permiso para el portapapeles: deja el correo seleccionado para copiarlo a mano.
       if (direccion) window.getSelection()?.selectAllChildren(direccion);
-      aviso.textContent = 'No se pudo copiar. El correo quedó seleccionado: cópialo con tu teclado.';
+      aviso.textContent = boton.dataset.noCopiado ?? '';
     }
     window.clearTimeout(espera);
     espera = window.setTimeout(() => (aviso.textContent = ''), 4000);

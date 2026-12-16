@@ -3,15 +3,16 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Marcador from '../components/Marcador.astro';
 import TextoEnriquecido from '../components/TextoEnriquecido.astro';
-import { getAjustes } from '../lib/queries';
+import { getAjustes, getTextos } from '../lib/queries';
 
-const ajustes = await getAjustes();
+const [ajustes, textos] = await Promise.all([getAjustes(), getTextos()]);
+const titulo = textos.pie.avisoPrivacidad;
 ---
 
-<BaseLayout title="Aviso de privacidad">
+<BaseLayout title={titulo}>
   <section class="seccion aviso" aria-labelledby="aviso-titulo">
     <div class="contenedor">
-      <h1 id="aviso-titulo">Aviso de privacidad</h1>
+      <h1 id="aviso-titulo">{titulo}</h1>
       {
         ajustes?.avisoPrivacidad?.length ? (
           <TextoEnriquecido bloques={ajustes.avisoPrivacidad} class="lectura" />

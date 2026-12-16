@@ -1,14 +1,15 @@
 ---
 // Galería de fotos con marco negro y pie de foto opcional. No se muestra si está vacía.
 import ImagenSanity from './ImagenSanity.astro';
-import type { Imagen } from '../lib/queries';
+import { getTextos, type Imagen } from '../lib/queries';
 
 interface Props {
   imagenes: Imagen[];
   titulo?: string;
   id?: string;
 }
-const { imagenes, titulo = 'Galería', id = 'galeria-titulo' } = Astro.props;
+const t = (await getTextos()).eje;
+const { imagenes, titulo = t.galeria, id = 'galeria-titulo' } = Astro.props;
 ---
 
 {

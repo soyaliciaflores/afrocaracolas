@@ -2,12 +2,13 @@
 import ImagenSanity from '../ImagenSanity.astro';
 import Marcador from '../Marcador.astro';
 import { partirDestacado } from '../../lib/formato';
-import type { PaginaInicio } from '../../lib/queries';
+import { getTextos, type PaginaInicio } from '../../lib/queries';
 
 interface Props {
   inicio: PaginaInicio | null;
 }
 const { inicio } = Astro.props;
+const t = (await getTextos()).inicio;
 
 const [antes, destacado, despues] = inicio?.tituloPortada
   ? partirDestacado(inicio.tituloPortada, inicio.tituloDestacado)
@@ -53,8 +54,8 @@ const fotos = inicio?.fotosPortada ?? [];
         )
       }
       <div class="botones">
-        <a class="boton" href="/dona" style="--b-fondo: var(--color-mango); --b-tinta: var(--color-negro)">Dona</a>
-        <a class="boton" href="/ejes">Conoce nuestro trabajo</a>
+        <a class="boton" href="/dona" style="--b-fondo: var(--color-mango); --b-tinta: var(--color-negro)">{t.botonDona}</a>
+        <a class="boton" href="/ejes">{t.botonConoce}</a>
       </div>
     </div>
 

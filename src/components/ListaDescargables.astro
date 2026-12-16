@@ -1,7 +1,7 @@
 ---
 // Sección de archivos para descargar (ficha de proyecto y nota). Se oculta si no hay archivos.
 import { tamanoArchivo } from '../lib/formato';
-import type { Descargable } from '../lib/queries';
+import { getTextos, type Descargable } from '../lib/queries';
 
 interface Props {
   archivos: Descargable[];
@@ -10,6 +10,7 @@ interface Props {
   fondo?: string;
 }
 const { archivos, titulo, fondo = 'var(--color-negro-2)' } = Astro.props;
+const descargar = (await getTextos()).proyecto.descargar;
 ---
 
 {
@@ -38,13 +39,13 @@ const { archivos, titulo, fondo = 'var(--color-negro-2)' } = Astro.props;
                   class="boton"
                   href={`${d.url}?dl=`}
                   download
-                  aria-label={`Descargar ${d.titulo} (${detalle})`}
+                  aria-label={`${descargar} ${d.titulo} (${detalle})`}
                   style="--b-fondo: var(--color-mango); --b-tinta: var(--color-negro)"
                 >
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M12 4v12M6 10l6 6 6-6M5 20h14" />
                   </svg>
-                  Descargar
+                  {descargar}
                 </a>
               </li>
             );

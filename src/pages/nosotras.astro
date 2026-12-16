@@ -10,9 +10,10 @@ import Marcador from '../components/Marcador.astro';
 import TextoEnriquecido from '../components/TextoEnriquecido.astro';
 import { COLORES_EJE } from '../data/ejes';
 import { primeraFrase } from '../lib/formato';
-import { getIntegrantes, getPaginaNosotras } from '../lib/queries';
+import { getIntegrantes, getPaginaNosotras, getTextos } from '../lib/queries';
 
-const [pagina, integrantes] = await Promise.all([getPaginaNosotras(), getIntegrantes()]);
+const [pagina, integrantes, textos] = await Promise.all([getPaginaNosotras(), getIntegrantes(), getTextos()]);
+const t = textos.nosotras;
 const p = pagina ?? {};
 
 // Recuadros de las integrantes sin foto: rotan los colores de la paleta, con su color de texto.
@@ -23,7 +24,7 @@ const fondoCierre = integrantes.length > 0 ? 'var(--color-negro-2)' : 'var(--col
 <BaseLayout title="Nosotras" description={primeraFrase(p.intro)}>
   <section class="seccion portada" aria-labelledby="nosotras-titulo">
     <div class="contenedor">
-      <h1 id="nosotras-titulo">¿Quiénes somos las Afrocaracolas?</h1>
+      <h1 id="nosotras-titulo">{t.titulo}</h1>
       {
         p.intro?.length ? (
           <TextoEnriquecido bloques={p.intro} class="intro" />
@@ -37,11 +38,11 @@ const fondoCierre = integrantes.length > 0 ? 'var(--color-negro-2)' : 'var(--col
   <section class="seccion mision-vision" aria-label="Misión y visión">
     <div class="contenedor">
       <div class="recuadro" style="--r-fondo: var(--color-mango)">
-        <h2>Misión</h2>
+        <h2>{t.mision}</h2>
         {p.mision?.length ? <TextoEnriquecido bloques={p.mision} /> : <Marcador texto="Misión: cárgala en Página Nosotras" fondo="var(--color-negro)" />}
       </div>
       <div class="recuadro" style="--r-fondo: var(--color-turquesa)">
-        <h2>Visión</h2>
+        <h2>{t.vision}</h2>
         {p.vision?.length ? <TextoEnriquecido bloques={p.vision} /> : <Marcador texto="Visión: cárgala en Página Nosotras" fondo="var(--color-negro)" />}
       </div>
     </div>
@@ -53,7 +54,7 @@ const fondoCierre = integrantes.length > 0 ? 'var(--color-negro-2)' : 'var(--col
         <Image src={logo} alt="" width={240} height={240} densities={[1, 2]} />
       </div>
       <div class="nombre-texto">
-        <h2 id="nombre-titulo" class="etiqueta">¿Por qué Afrocaracolas?</h2>
+        <h2 id="nombre-titulo" class="etiqueta">{t.porQue}</h2>
         {
           p.porQueAfrocaracolas?.length ? (
             <blockquote>
@@ -70,7 +71,7 @@ const fondoCierre = integrantes.length > 0 ? 'var(--color-negro-2)' : 'var(--col
   <section class="seccion lectura-seccion" aria-label="Cómo trabajamos y nuestra incidencia">
     <div class="contenedor">
       <div class="bloque">
-        <h2 class="titulo-seccion">Cómo trabajamos</h2>
+        <h2 class="titulo-seccion">{t.comoTrabajamos}</h2>
         {
           p.comoTrabajamos?.length ? (
             <TextoEnriquecido bloques={p.comoTrabajamos} class="lectura" />
@@ -80,7 +81,7 @@ const fondoCierre = integrantes.length > 0 ? 'var(--color-negro-2)' : 'var(--col
         }
       </div>
       <div class="bloque">
-        <h2 class="titulo-seccion">Nuestra incidencia</h2>
+        <h2 class="titulo-seccion">{t.incidencia}</h2>
         {
           p.incidencia?.length ? (
             <TextoEnriquecido bloques={p.incidencia} class="lectura" />
@@ -95,7 +96,7 @@ const fondoCierre = integrantes.length > 0 ? 'var(--color-negro-2)' : 'var(--col
   <section class="seccion saberes" aria-labelledby="saberes-titulo">
     <div class="contenedor">
       <div class="recuadro-coral">
-        <h2 id="saberes-titulo">Saberes Itinerantes</h2>
+        <h2 id="saberes-titulo">{t.saberes}</h2>
         {
           p.saberesItinerantes?.length ? (
             <TextoEnriquecido bloques={p.saberesItinerantes} class="lectura" />
@@ -109,7 +110,7 @@ const fondoCierre = integrantes.length > 0 ? 'var(--color-negro-2)' : 'var(--col
 
   <section class="seccion empezamos" aria-labelledby="empezamos-titulo">
     <div class="contenedor">
-      <h2 id="empezamos-titulo" class="titulo-seccion">Cómo empezamos</h2>
+      <h2 id="empezamos-titulo" class="titulo-seccion">{t.comoEmpezamos}</h2>
       {
         p.comoEmpezamos?.length ? (
           <TextoEnriquecido bloques={p.comoEmpezamos} class="lectura" />
@@ -118,7 +119,7 @@ const fondoCierre = integrantes.length > 0 ? 'var(--color-negro-2)' : 'var(--col
         )
       }
       <a class="boton" href="/en-el-tiempo" style="--b-fondo: var(--color-mango); --b-tinta: var(--color-negro)">
-        Ver la línea del tiempo
+        {t.verLinea}
       </a>
     </div>
   </section>
@@ -128,7 +129,7 @@ const fondoCierre = integrantes.length > 0 ? 'var(--color-negro-2)' : 'var(--col
       <section class="seccion integrantes" aria-labelledby="integrantes-titulo">
         <div class="contenedor">
           <h2 id="integrantes-titulo" class="titulo-seccion">
-            Integrantes
+            {t.integrantes}
           </h2>
           <ul>
             {integrantes.map((i, n) => {

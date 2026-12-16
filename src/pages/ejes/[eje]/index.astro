@@ -11,8 +11,8 @@ import RutaNavegacion from '../../../components/RutaNavegacion.astro';
 import TarjetaProyecto from '../../../components/TarjetaProyecto.astro';
 import TextoEnriquecido from '../../../components/TextoEnriquecido.astro';
 import { colorEje } from '../../../data/ejes';
-import { cuantosProyectos } from '../../../lib/formato';
-import { getAjustes, getEje, getEjes, type EjeResumen } from '../../../lib/queries';
+import { cuantosProyectos, rellenar } from '../../../lib/formato';
+import { getAjustes, getEje, getEjes, getTextos, type EjeResumen } from '../../../lib/queries';
 import { urlImagen } from '../../../lib/sanity';
 
 export async function getStaticPaths() {
@@ -28,7 +28,8 @@ interface Props {
   ejes: EjeResumen[];
 }
 const { resumen, ejes } = Astro.props;
-const [eje, ajustes] = await Promise.all([getEje(resumen.slug), getAjustes()]);
+const [eje, ajustes, textos] = await Promise.all([getEje(resumen.slug), getAjustes(), getTextos()]);
+const t = textos.eje;
 if (!eje) throw new Error(`No se encontró el eje ${resumen.slug} en Sanity.`);
 
 const { color, colorTexto } = colorEje(eje.slug);
@@ -43,8 +44,8 @@ const frase = eje.fraseDestacada?.texto ? eje.fraseDestacada : undefined;
       <div class="fila">
         <div class="texto">
           <ul class="chips">
-            <li class="chip chip--negro">Eje {eje.orden} de {ejes.length}</li>
-            <li class="chip chip--blanco">{cuantosProyectos(eje.proyectos.length)}</li>
+            <li class="chip chip--negro">{rellenar(textos.ejes.numeroEje, { numero: eje.orden, total: ejes.length })}</li>
+            <li class="chip chip--blanco">{cuantosProyectos(eje.proyectos.length, textos.ejes)}</li>
           </ul>
           <div>
             <h1 id="eje-titulo">{eje.nombre}</h1>
@@ -58,9 +59,9 @@ const frase = eje.fraseDestacada?.texto ? eje.fraseDestacada : undefined;
             )
           }
           <div class="botones">
-            <a class="boton" href="#proyectos">Ver proyectos</a>
+            <a class="boton" href="#proyectos">{t.botonVerProyectos}</a>
             <a class="boton" href="#apoya-eje" style="--b-fondo: var(--color-blanco); --b-tinta: var(--color-negro)">
-              Apoya este eje
+              {t.botonApoya}
             </a>
           </div>
         </div>
@@ -86,8 +87,8 @@ const frase = eje.fraseDestacada?.texto ? eje.fraseDestacada : undefined;
     <div class:list={['contenedor', { 'con-frase': frase }]}>
       <div class="descripcion">
         <div class="encabezado">
-          <p class="etiqueta">Sobre el eje</p>
-          <h2 id="porque-titulo">Por qué este eje</h2>
+          <p class="etiqueta">{t.porqueEtiqueta}</p>
+          <h2 id="porque-titulo">{t.porqueTitulo}</h2>
         </div>
         {
           eje.descripcion?.length ? (
@@ -119,8 +120,8 @@ const frase = eje.fraseDestacada?.texto ? eje.fraseDestacada : undefined;
   <section id="proyectos" class="seccion proyectos" aria-labelledby="proyectos-titulo">
     <div class="contenedor">
       <div class="encabezado">
-        <p class="etiqueta">Proyectos del eje</p>
-        <h2 id="proyectos-titulo" class="titulo-seccion">Lo que sostiene este camino</h2>
+        <p class="etiqueta">{t.proyectosEtiqueta}</p>
+        <h2 id="proyectos-titulo" class="titulo-seccion">{t.proyectosTitulo}</h2>
       </div>
       {
         eje.proyectos.length > 0 ? (
@@ -143,7 +144,7 @@ const frase = eje.fraseDestacada?.texto ? eje.fraseDestacada : undefined;
       <DesdeTerritorio
         publicaciones={eje.publicaciones}
         instagram={ajustes?.redes.instagram}
-        titulo="Desde territorio · Lo más reciente de este eje"
+        titulo={t.territorioTitulo}
       />
     )
   }
@@ -152,8 +153,8 @@ const frase = eje.fraseDestacada?.texto ? eje.fraseDestacada : undefined;
     eje.momentos.length > 0 && (
       <LineaTiempo
         momentos={eje.momentos}
-        etiqueta="En el tiempo"
-        titulo={`${eje.nombre} en el tiempo`}
+        etiqueta={t.tiempoEtiqueta}
+        titulo={rellenar(t.tiempoTitulo, { eje: eje.nombre })}
         mostrarEje={false}
         variante="vertical"
         color={color}
@@ -165,8 +166,8 @@ const frase = eje.fraseDestacada?.texto ? eje.fraseDestacada : undefined;
 
   <LlamadoDona
     id="apoya-eje"
-    titulo={`Apoya el eje ${eje.nombre}`}
-    texto="Tu donativo sostiene el trabajo de este eje en Afropulco y la Costa Chica."
+    titulo={rellenar(t.donaTitulo, { eje: eje.nombre })}
+    texto={t.donaTexto}
   />
 
   <OtrosEjes ejes={ejes} actual={eje.slug} />

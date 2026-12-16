@@ -47,9 +47,21 @@ export function partirDestacado(texto: string, destacado?: string): [string, str
   return [texto.slice(0, i), destacado, texto.slice(i + destacado.length)];
 }
 
+/**
+ * Cambia las marcas entre llaves de un texto del sitio por su valor:
+ * rellenar('Apoya el eje {eje}', { eje: 'Autonomía política' }). Los números van en formato es-MX.
+ */
+export function rellenar(texto: string, valores: Record<string, string | number>): string {
+  return texto.replace(/{(w+)}/g, (marca, clave: string) => {
+    const valor = valores[clave];
+    if (valor === undefined) return marca;
+    return typeof valor === 'number' ? valor.toLocaleString('es-MX') : valor;
+  });
+}
+
 /** «Sin proyectos cargados», «1 proyecto», «12 proyectos» (tarjetas de /ejes y portada de un eje). */
-export const cuantosProyectos = (n: number) =>
-  n === 0 ? 'Sin proyectos cargados' : n === 1 ? '1 proyecto' : `${n.toLocaleString('es-MX')} proyectos`;
+export const cuantosProyectos = (n: number, t: { sinProyectos: string; unProyecto: string; variosProyectos: string }) =>
+  n === 0 ? t.sinProyectos : n === 1 ? t.unProyecto : rellenar(t.variosProyectos, { numero: n });
 
 /** Primera oración de un texto con formato de Sanity (para la descripción en buscadores). */
 export function primeraFrase(bloques?: { _type: string; [campo: string]: unknown }[]): string | undefined {

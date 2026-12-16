@@ -2,11 +2,12 @@
 import { Image } from 'astro:assets';
 import logo from '../assets/logo.jpeg';
 import { DONA_LINK, NAV_LINKS, SITE_TITLE } from '../consts';
-import { getAjustes } from '../lib/queries';
+import { getAjustes, getTextos } from '../lib/queries';
 import Franja from './Franja.astro';
 
 // Correo y redes de «Ajustes del sitio» (los mismos que en /contacto). Lo que esté vacío no aparece.
 const ajustes = await getAjustes();
+const t = (await getTextos()).pie;
 const redes = [
   { nombre: 'Instagram', url: ajustes?.redes.instagram },
   { nombre: 'Facebook', url: ajustes?.redes.facebook },
@@ -24,23 +25,23 @@ const enlaces = [...NAV_LINKS.filter((l) => l.href !== '/' && l.href !== '/conta
         <Image src={logo} alt="" width={56} height={56} densities={[1, 2]} />
         <div>
           <p class="titulo">{SITE_TITLE}</p>
-          <p>Saberes Itinerantes</p>
+          <p>{t.lema}</p>
         </div>
       </div>
       <p class="descripcion">
-        Colectiva antirracista y afrofeminista de mujeres afromexicanas. Afropulco y Costa Chica, Guerrero.
+        {t.descripcion}
       </p>
     </div>
 
     <div class="columnas">
       <nav aria-label="Sitio">
-        <p class="columna-titulo">Sitio</p>
+        <p class="columna-titulo">{t.columnaSitio}</p>
         <ul>
           {enlaces.map(({ href, label }) => <li><a href={href}>{label}</a></li>)}
         </ul>
       </nav>
       <div>
-        <p class="columna-titulo">Contacto</p>
+        <p class="columna-titulo">{t.columnaContacto}</p>
         <ul>
           {ajustes?.correo && <li><a class="correo" href={`mailto:${ajustes.correo}`}>{ajustes.correo}</a></li>}
           <li><a href="/contacto">Contacto</a></li>
@@ -51,7 +52,7 @@ const enlaces = [...NAV_LINKS.filter((l) => l.href !== '/' && l.href !== '/conta
   </div>
   <div class="contenedor derechos">
     <p>© {year} {SITE_TITLE}</p>
-    <a href="/aviso-de-privacidad">Aviso de privacidad</a>
+    <a href="/aviso-de-privacidad">{t.avisoPrivacidad}</a>
   </div>
   <Franja />
 </footer>

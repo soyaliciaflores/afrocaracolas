@@ -4,8 +4,8 @@ import logo from '../assets/logo.jpeg';
 import ImagenSanity from './ImagenSanity.astro';
 import Marcador from './Marcador.astro';
 import { colorEje } from '../data/ejes';
-import { fechaLarga } from '../lib/formato';
-import type { PublicacionRedes } from '../lib/queries';
+import { fechaLarga, rellenar } from '../lib/formato';
+import { getTextos, type PublicacionRedes } from '../lib/queries';
 import { urlImagen } from '../lib/sanity';
 
 interface Props {
@@ -13,7 +13,8 @@ interface Props {
   instagram?: string;
   titulo?: string;
 }
-const { publicaciones, instagram, titulo = 'Desde territorio · lo más reciente' } = Astro.props;
+const t = (await getTextos()).inicio;
+const { publicaciones, instagram, titulo = t.territorioTitulo } = Astro.props;
 
 const REDES = { instagram: 'Instagram', facebook: 'Facebook', tiktok: 'TikTok' } as const;
 const NEUTRO = { color: 'var(--color-negro-2)', colorTexto: 'var(--color-blanco)' };
@@ -92,7 +93,7 @@ const pubs = publicaciones.slice(0, 4).map((p) => ({
                 <circle cx="12" cy="12" r="4" />
                 <circle cx="17.5" cy="6.5" r="1" fill="currentColor" />
               </svg>
-              Síguenos @afrocaracolas
+              {t.territorioSiguenos}
             </a>
           )
         }
@@ -117,7 +118,7 @@ const pubs = publicaciones.slice(0, 4).map((p) => ({
               <div class="acciones">
                 {p.proyecto && (
                   <a class="boton" href={`/ejes/${p.proyecto.eje}/${p.proyecto.slug}`}>
-                    Conoce el proyecto
+                    {t.territorioConoceProyecto}
                   </a>
                 )}
                 <a
@@ -125,7 +126,7 @@ const pubs = publicaciones.slice(0, 4).map((p) => ({
                   href={p.url}
                   style="--b-fondo: var(--color-blanco); --b-tinta: var(--color-negro); --b-borde: var(--color-negro)"
                 >
-                  Ver en {REDES[p.red]}
+                  {rellenar(t.territorioVerEn, { red: REDES[p.red] })}
                 </a>
               </div>
             </article>
@@ -137,7 +138,7 @@ const pubs = publicaciones.slice(0, 4).map((p) => ({
         pubs.length > 1 && (
           <div class="mas">
             <div class="mas-cabecera">
-              <p class="mas-titulo">Más publicaciones</p>
+              <p class="mas-titulo">{t.territorioMas}</p>
               <div class="flechas">
                 <button type="button" class="flecha" data-mover="-1" aria-label="Publicación anterior">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

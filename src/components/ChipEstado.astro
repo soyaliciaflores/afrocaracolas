@@ -1,12 +1,15 @@
 ---
 // Estado de un proyecto: Activo (verde) o Concluido (blanco).
+import { getTextos } from '../lib/queries';
+
 interface Props {
   estado: 'activo' | 'concluido';
 }
 const { estado } = Astro.props;
+const t = (await getTextos()).eje;
 ---
 
-<span class:list={['chip-estado', `chip-estado--${estado}`]}>{estado === 'concluido' ? 'Concluido' : 'Activo'}</span>
+<span class:list={['chip-estado', `chip-estado--${estado}`]}>{estado === 'concluido' ? t.chipConcluido : t.chipActivo}</span>
 
 <style>
   .chip-estado {
