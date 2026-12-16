@@ -163,7 +163,11 @@ const frase = eje.fraseDestacada?.texto ? eje.fraseDestacada : undefined;
 
   <Galeria imagenes={eje.galeria} />
 
-  <LlamadoDona id="apoya-eje" titulo={`Apoya el eje ${eje.nombre}`} />
+  <LlamadoDona
+    id="apoya-eje"
+    titulo={`Apoya el eje ${eje.nombre}`}
+    texto="Tu donativo sostiene el trabajo de este eje en Afropulco y la Costa Chica."
+  />
 
   <OtrosEjes ejes={ejes} actual={eje.slug} />
 </BaseLayout>

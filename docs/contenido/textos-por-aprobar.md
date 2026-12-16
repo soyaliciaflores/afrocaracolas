@@ -21,7 +21,7 @@ No incluye:
 | Colectiva antirracista y afrofeminista de mujeres afromexicanas. Afropulco y Costa Chica, Guerrero. | Pie de página | Ref. Inicio |
 | Sitio · Contacto (títulos de columna) | Pie de página | Ref. Inicio |
 | Sostén el trabajo de las Afrocaracolas | Llamado a donar en coral: Inicio y /ejes | Ref. Inicio |
-| Tu donativo llega a las comunidades de Afropulco y la Costa Chica. También puedes apoyar con una alianza, en especie o con tu tiempo. | Llamado a donar: Inicio, /ejes y página de cada eje | Ref. Inicio |
+| Tu donativo llega a las comunidades de Afropulco y la Costa Chica. También puedes apoyar con una alianza, en especie o con tu tiempo. | Llamado a donar: Inicio y /ejes | Ref. Inicio |
 | Dona · Otras formas de apoyar (botones) | Llamado a donar | Ref. Inicio |
 | Desde territorio · lo más reciente | Inicio, sección de publicaciones de redes | Ref. Inicio |
 | Síguenos @afrocaracolas | Publicaciones de redes (Inicio y página de eje) | Ref. Inicio |
@@ -83,6 +83,7 @@ No incluye:
 | En el tiempo | Momentos del eje, etiqueta | Ref. eje |
 | [Nombre del eje] en el tiempo | Momentos del eje, título (la referencia dice «Momentos de este eje») | Laura |
 | Apoya el eje [Nombre] | Llamado a donar, título | Ref. eje |
+| Tu donativo sostiene el trabajo de este eje en Afropulco y la Costa Chica. | Llamado a donar, párrafo | Ref. eje (aprobado por Alicia) |
 
 ## Ficha de proyecto, /ejes/[eje]/[proyecto] (Bloque 4)
 
