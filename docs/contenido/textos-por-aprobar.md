@@ -1,6 +1,6 @@
 # Textos fijos por aprobar
 
-Estos textos están escritos en el código del sitio y no se editan en Sanity. Gema los revisa; en el Bloque 6 pasan a Sanity.
+Estos textos están escritos en el código del sitio y no se editan en Sanity. Gema los revisa; en el Bloque 6 pasan a Sanity. Incluye los bloques 3, 4 y 5.
 
 No incluye:
 - los marcadores entre corchetes (`[…]`), porque solo avisan qué falta cargar;
@@ -34,6 +34,9 @@ No incluye:
 | Galería | Título de la galería de fotos (eje y proyecto) | Ref. eje |
 | Otros ejes · Ver todos los ejes | Final de la página de eje («Otros ejes» lo pidió Alicia; la referencia dice «Otros ejes de trabajo») | Alicia / Laura |
 | Ejes de trabajo › … | Ruta de navegación | Alicia |
+| Aviso de privacidad | Pie de página, enlace | Alicia |
+| Archivo histórico | Chip de tipo de nota (portada de la nota) | Laura (con el nombre del Studio) |
+| [Nombre del momento] (con enlace) | Títulos de los momentos del Inicio, de cada eje y de En el tiempo: llevan a su nota | Alicia |
 
 ## Inicio (Bloque 3)
 
@@ -55,9 +58,9 @@ No incluye:
 | El camino que hemos andado | Línea del tiempo, título | Ref. Inicio |
 | Ver la línea del tiempo completa | Línea del tiempo (Inicio y página de eje) | Ref. Inicio |
 | Observatorio · Próximamente | Sección Observatorio, chips | Ref. Inicio |
-| Índice Afromexicano de Armonización Legislativa | Sección Observatorio, título | Ref. Inicio |
+| IACA (Índice de Armonización Constitucional Afromexicano) | Sección Observatorio, título (antes «Índice Afromexicano de Armonización Legislativa») | Alicia |
 | ¿Qué tanto han avanzado los congresos de los 32 estados en reconocer a los pueblos afromexicanos como sujetos de derechos? Publicaremos el índice con resultados por entidad. | Sección Observatorio | Ref. Inicio |
-| Parte del eje Investigación afrocentrada | Sección Observatorio | Ref. Inicio |
+| Parte del eje Investigación afrocentrada | Sección Observatorio (ahora enlaza al eje) | Ref. Inicio |
 | Conoce el Observatorio | Sección Observatorio, botón | Laura |
 
 ## Ejes de trabajo, /ejes (Bloque 4)
@@ -101,3 +104,78 @@ No incluye:
 | Noticia · Momento · Archivo histórico · Instagram · Facebook · TikTok | Chips de tipo en los mosaicos | Laura (con los nombres del Studio) |
 | Ver más en Instagram | Bajo los mosaicos | Ref. proyecto |
 | ¿Quieres que este proyecto siga creciendo? | Llamado a donar, título | Ref. proyecto |
+
+## Nota o momento, /en-el-tiempo/[nota] (Bloque 5)
+
+| Texto | Dónde aparece | Origen |
+|---|---|---|
+| En el tiempo › [Título] | Ruta de navegación | Alicia |
+| Archivos | Título de la lista de archivos para descargar | Alicia |
+| PDF / JPG / MP3… · [tamaño] · Descargar | Cada archivo (el formato sale de la extensión del archivo) | Laura |
+| El proyecto | Título sobre la tarjeta del proyecto de la nota | Laura |
+| Más de este eje | Título sobre los chips de sus ejes | Alicia |
+| Momento anterior · Momento siguiente | Navegación entre momentos de la línea del tiempo | Laura |
+
+## Afrocaracolas en el tiempo, /en-el-tiempo (Bloque 5)
+
+| Texto | Dónde aparece | Origen |
+|---|---|---|
+| Afrocaracolas en el tiempo | Título de la página | Alicia |
+| El camino que hemos andado, desde 2021. | Bajo el título; también es la descripción para buscadores | Alicia |
+| Todos | Primer chip del filtro por eje | Alicia |
+| Ir a lo más reciente | Botón que baja al último año | Alicia |
+| Todavía no hay momentos de este eje | Aviso cuando el filtro no deja ningún momento | Alicia |
+
+## Nosotras, /nosotras (Bloque 5)
+
+| Texto | Dónde aparece | Origen |
+|---|---|---|
+| ¿Quiénes somos las Afrocaracolas? | Título de la página | Alicia (igual que en el Inicio) |
+| Misión · Visión | Títulos de los dos recuadros | Alicia |
+| ¿Por qué Afrocaracolas? | Etiqueta de la sección del nombre | Alicia |
+| Cómo trabajamos · Nuestra incidencia | Títulos de sección | Alicia |
+| Saberes Itinerantes | Título del recuadro coral | Alicia |
+| Cómo empezamos | Título de sección | Alicia |
+| Ver la línea del tiempo | Botón bajo «Cómo empezamos» | Alicia |
+| Integrantes | Título de sección (solo aparece si hay integrantes publicadas) | Laura |
+
+## Dona, /dona (Bloque 5)
+
+| Texto | Dónde aparece | Origen |
+|---|---|---|
+| Dona | Título de la página y botón principal | Alicia |
+| En qué usamos tu donativo | Título de sección | Alicia |
+| Cómo donar | Título de sección | Alicia |
+| Escríbenos y te contamos cómo apoyar. | Cómo donar, mientras «Cómo donar» esté vacío en el Studio | Alicia |
+| Escríbenos | Botón a Contacto | Alicia |
+| Otras formas de apoyar | Título de sección (solo si tiene texto) | Alicia |
+| Preguntas frecuentes | Título de sección (solo si hay preguntas) | Alicia |
+
+## Contacto, /contacto (Bloque 5)
+
+| Texto | Dónde aparece | Origen |
+|---|---|---|
+| Contacto | Título de la página | Alicia |
+| Escríbenos | Título de la sección del correo | Laura |
+| Copiar correo | Botón | Alicia |
+| Correo copiado | Aviso al copiar | Alicia |
+| No se pudo copiar. El correo quedó seleccionado: cópialo con tu teclado. | Aviso si el navegador no deja copiar | Laura |
+| Abrir en tu correo | Enlace mailto | Laura |
+| Síguenos | Título de la sección de redes | Laura |
+| Instagram · Facebook · TikTok | Botones de redes (solo las que tengan enlace) | Laura |
+
+## Observatorio, /observatorio (Bloque 5)
+
+| Texto | Dónde aparece | Origen |
+|---|---|---|
+| Observatorio · Próximamente | Chips de la portada | Ref. Inicio |
+| IACA (Índice de Armonización Constitucional Afromexicano) | Título de la página | Alicia |
+| ¿Qué tanto han avanzado los congresos de los 32 estados…? Publicaremos el índice con resultados por entidad. | Portada; también es la descripción para buscadores | Ref. Inicio |
+| ¿Qué será el Observatorio? | Título sobre el párrafo pendiente | Laura |
+| Parte del eje [Investigación afrocentrada] | Bajo el párrafo, con enlace al eje | Ref. Inicio |
+
+## Aviso de privacidad, /aviso-de-privacidad (Bloque 5)
+
+| Texto | Dónde aparece | Origen |
+|---|---|---|
+| Aviso de privacidad | Título de la página | Alicia |
