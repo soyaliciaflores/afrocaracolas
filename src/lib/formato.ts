@@ -52,7 +52,7 @@ export function partirDestacado(texto: string, destacado?: string): [string, str
  * rellenar('Apoya el eje {eje}', { eje: 'Autonomía política' }). Los números van en formato es-MX.
  */
 export function rellenar(texto: string, valores: Record<string, string | number>): string {
-  return texto.replace(/{(w+)}/g, (marca, clave: string) => {
+  return texto.replace(/\{(\w+)\}/g, (marca, clave: string) => {
     const valor = valores[clave];
     if (valor === undefined) return marca;
     return typeof valor === 'number' ? valor.toLocaleString('es-MX') : valor;
