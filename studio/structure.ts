@@ -15,6 +15,7 @@ export const structure: StructureResolver = (S) =>
       unico(S, 'ajustesSitio', 'Ajustes del sitio'),
       unico(S, 'paginaNosotras', 'Página Nosotras'),
       unico(S, 'paginaDona', 'Página Dona'),
+      unico(S, 'paginaObservatorio', 'Página Observatorio'),
       unico(S, 'textosSitio', 'Textos del sitio'),
       S.divider(),
       S.listItem()

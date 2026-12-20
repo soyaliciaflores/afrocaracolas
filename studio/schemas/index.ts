@@ -6,7 +6,7 @@ import { proyecto } from './documentos/proyecto';
 import { publicacionRedes } from './documentos/publicacionRedes';
 import { imagen } from './objetos/imagen';
 import { bloqueLocal, contenidoLocal, textoLargoLocal, textoLocal } from './objetos/localizados';
-import { ajustesSitio, paginaDona, paginaInicio, paginaNosotras } from './singletons';
+import { ajustesSitio, paginaDona, paginaInicio, paginaNosotras, paginaObservatorio } from './singletons';
 import { textosSitio } from './textosSitio';
 
 export const schemaTypes = [
@@ -21,6 +21,7 @@ export const schemaTypes = [
   ajustesSitio,
   paginaNosotras,
   paginaDona,
+  paginaObservatorio,
   textosSitio,
   // Documentos
   eje,
@@ -31,4 +32,4 @@ export const schemaTypes = [
   integrante,
 ];
 
-export const SINGLETONS = new Set(['paginaInicio', 'ajustesSitio', 'paginaNosotras', 'paginaDona', 'textosSitio']);
+export const SINGLETONS = new Set(['paginaInicio', 'ajustesSitio', 'paginaNosotras', 'paginaDona', 'paginaObservatorio', 'textosSitio']);

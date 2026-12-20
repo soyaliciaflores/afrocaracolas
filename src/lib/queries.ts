@@ -210,6 +210,8 @@ export interface PaginaInicio {
   fraseQuienesSomosDestacada?: string;
   anioInicio?: number;
   territorio?: string;
+  /** Texto de «Tu donativo en territorio». Si falta, el Inicio usa «¿Por qué donar?» de la Página Dona. */
+  textoDonativo?: Bloques;
 }
 
 export interface PaginaNosotras {
@@ -225,6 +227,7 @@ export interface PaginaNosotras {
 }
 
 export interface PaginaDona {
+  subtituloPortada?: string;
   porQueDonar?: Bloques;
   usos: { titulo: string; texto?: string; eje?: EjeRef }[];
   otrasFormas?: Bloques;
@@ -232,6 +235,17 @@ export interface PaginaDona {
   comoDonar?: Bloques;
   /** Si existe, el botón «Dona» de /dona lleva aquí. */
   enlaceDonar?: string;
+}
+
+export type ColorSemaforo = 'verde' | 'amarillo' | 'rojo' | 'gris';
+
+export interface PaginaObservatorio {
+  queSera?: Bloques;
+  variables: { titulo: string; texto?: string }[];
+  comoSeCalcula?: Bloques;
+  semaforo: { nivel: string; rango: string; texto?: string; color?: ColorSemaforo }[];
+  queViene?: Bloques;
+  contacto?: string;
 }
 
 // ── Fragmentos GROQ ───────────────────────────────────────────────────────
@@ -545,7 +559,23 @@ export function getPaginaInicio(lang: Lang = 'es') {
       "fraseQuienesSomos": ${l('fraseQuienesSomos')},
       "fraseQuienesSomosDestacada": ${l('fraseQuienesSomosDestacada')},
       anioInicio,
-      "territorio": ${l('territorio')}
+      "territorio": ${l('territorio')},
+      "textoDonativo": ${l('textoDonativo')}
+    }`,
+    { lang },
+  );
+}
+
+/** Contenido de la página Observatorio. */
+export function getPaginaObservatorio(lang: Lang = 'es') {
+  return fetch<PaginaObservatorio | null>(
+    `*[_id == "paginaObservatorio"][0]{
+      "queSera": ${l('queSera')},
+      "variables": coalesce(variables[defined(titulo)]{ "titulo": ${l('titulo')}, "texto": ${l('texto')} }, []),
+      "comoSeCalcula": ${l('comoSeCalcula')},
+      "semaforo": coalesce(semaforo[defined(nivel)]{ "nivel": ${l('nivel')}, "rango": ${l('rango')}, "texto": ${l('texto')}, color }, []),
+      "queViene": ${l('queViene')},
+      "contacto": ${l('contacto')}
     }`,
     { lang },
   );
@@ -573,6 +603,7 @@ export function getPaginaNosotras(lang: Lang = 'es') {
 export function getPaginaDona(lang: Lang = 'es') {
   return fetch<PaginaDona | null>(
     `*[_id == "paginaDona"][0]{
+      "subtituloPortada": ${l('subtituloPortada')},
       "porQueDonar": ${l('porQueDonar')},
       "usos": coalesce(usos[]{ "titulo": ${l('titulo')}, "texto": ${l('texto')}, ${ejeRef} }, []),
       "otrasFormas": ${l('otrasFormas')},

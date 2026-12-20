@@ -228,6 +228,10 @@
       "nombreIndice": { "titulo":"Nombre completo del índice", "donde":"Título de la portada del Observatorio y de su sección en el Inicio (primera vez que se nombra en cada página).", "es":"Índice de Armonización Constitucional Afromexicana (IACA)", "origen":"textos-propuesta.md (propuesta, por aprobar)" },
       "pregunta": { "titulo":"Pregunta", "donde":"Bajo el nombre del índice (Observatorio e Inicio). También es la descripción para buscadores.", "es":"¿Qué tanto han avanzado las constituciones de los 32 estados en reconocer a los pueblos y comunidades afromexicanas y sus derechos? Publicaremos el índice con los resultados por entidad.", "origen":"textos-propuesta.md (propuesta, por aprobar)" },
       "queSera": { "titulo":"Título sobre el párrafo", "donde":"Título de la segunda sección del Observatorio.", "es":"¿Qué será el Observatorio?", "origen":"Laura" },
+      "loQueMedimos": { "titulo":"Título de las variables", "donde":"Observatorio, sobre las tarjetas numeradas de «Lo que medimos».", "es":"Lo que medimos", "origen":"textos-propuesta.md (propuesta, por aprobar)" },
+      "comoSeCalcula": { "titulo":"Título del cálculo", "donde":"Observatorio, sobre «Cómo se calcula».", "es":"Cómo se calcula", "origen":"textos-propuesta.md (propuesta, por aprobar)" },
+      "semaforo": { "titulo":"Título del semáforo", "donde":"Observatorio, sobre los cuatro niveles del índice.", "es":"Semáforo", "origen":"textos-propuesta.md (propuesta, por aprobar)" },
+      "queViene": { "titulo":"Título de lo que viene", "donde":"Observatorio, sobre «Qué viene».", "es":"Qué viene en 2027", "origen":"textos-propuesta.md (propuesta, por aprobar)" },
       "parteDelEje": { "titulo":"«Parte del eje»", "donde":"Antes del enlace al eje Investigación afrocentrada (Observatorio e Inicio).", "es":"Parte del eje", "origen":"Ref. Inicio" }
     }
   },
@@ -246,6 +250,7 @@
     "titulo": "Página no encontrada",
     "textos": {
       "titulo": { "titulo":"Título", "donde":"Página que aparece cuando una dirección no existe (404).", "es":"No encontramos esta página", "origen":"Alicia" },
+      "frase": { "titulo":"Frase bajo el título", "donde":"Página 404, debajo del título.", "es":"La dirección que buscas no existe o cambió de lugar.", "origen":"textos-propuesta.md (propuesta, por aprobar)" },
       "botonInicio": { "titulo":"Botón al Inicio", "donde":"Página 404.", "es":"Ir al Inicio", "origen":"Laura" },
       "botonEjes": { "titulo":"Botón a los ejes", "donde":"Página 404.", "es":"Ver los ejes de trabajo", "origen":"Laura" }
     }

@@ -1,15 +1,30 @@
 ---
-// Observatorio · Próximamente. El índice llega en 2027.
+// Observatorio · Próximamente. El índice llega en 2027. Sin cifras, mapa ni gráficas.
+// Textos de «Página Observatorio» en Sanity; los títulos de sección, de «Textos del sitio → Observatorio».
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ChipEje from '../components/ChipEje.astro';
 import CuadriculaObservatorio from '../components/CuadriculaObservatorio.astro';
 import Marcador from '../components/Marcador.astro';
-import { getEjes, getTextos } from '../lib/queries';
+import TextoEnriquecido from '../components/TextoEnriquecido.astro';
+import { getEjes, getPaginaObservatorio, getTextos, type ColorSemaforo } from '../lib/queries';
 
-const [ejes, textos] = await Promise.all([getEjes(), getTextos()]);
+const [ejes, textos, obs] = await Promise.all([getEjes(), getTextos(), getPaginaObservatorio()]);
 const t = textos.observatorio;
 // El nombre del eje sale de Sanity, como en el resto del sitio.
 const ejeInvestigacion = ejes.find((e) => e.slug === 'investigacion-afrocentrada');
+
+const variables = obs?.variables ?? [];
+const semaforo = obs?.semaforo ?? [];
+const hayCalculo = Boolean(obs?.comoSeCalcula?.length || semaforo.length);
+const hayQueViene = Boolean(obs?.queViene?.length || obs?.contacto);
+
+// El color de cada nivel está fijo aquí; en el Studio solo se elige cuál le toca. Todos llevan texto negro (AA).
+const COLOR: Record<ColorSemaforo, string> = {
+  verde: 'var(--color-verde)',
+  amarillo: 'var(--color-mango)',
+  rojo: 'var(--color-coral)',
+  gris: 'var(--color-gris-texto)',
+};
 ---
 
 <BaseLayout title={t.chipObservatorio} description={t.pregunta}>
@@ -30,7 +45,13 @@ const ejeInvestigacion = ejes.find((e) => e.slug === 'investigacion-afrocentrada
   <section class="seccion que-sera" aria-labelledby="que-titulo">
     <div class="contenedor">
       <h2 id="que-titulo" class="titulo-seccion">{t.queSera}</h2>
-      <Marcador texto="Qué es el índice y qué mostrará — lo escribe la colectiva" fondo="var(--color-negro)" class="que-marcador" />
+      {
+        obs?.queSera?.length ? (
+          <TextoEnriquecido bloques={obs.queSera} class="lectura" />
+        ) : (
+          <Marcador texto="Qué es el índice y qué mostrará: cárgalo en Página Observatorio" fondo="var(--color-negro)" class="que-marcador" />
+        )
+      }
       {
         ejeInvestigacion && (
           <p class="parte">
@@ -41,10 +62,70 @@ const ejeInvestigacion = ejes.find((e) => e.slug === 'investigacion-afrocentrada
       }
     </div>
   </section>
+
+  {
+    variables.length > 0 && (
+      <section class="seccion seccion--clara medimos" aria-labelledby="medimos-titulo">
+        <div class="contenedor">
+          <h2 id="medimos-titulo" class="titulo-seccion">{t.loQueMedimos}</h2>
+          <ol class="variables">
+            {variables.map((v, i) => (
+              <li>
+                <span class="numero" aria-hidden="true">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <h3>{v.titulo}</h3>
+                {v.texto && <p>{v.texto}</p>}
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    hayCalculo && (
+      <section class="seccion calculo" aria-labelledby="calculo-titulo">
+        <div class="contenedor">
+          <h2 id="calculo-titulo" class="titulo-seccion">{t.comoSeCalcula}</h2>
+          {obs?.comoSeCalcula?.length ? <TextoEnriquecido bloques={obs.comoSeCalcula} class="lectura" /> : null}
+          {semaforo.length > 0 && (
+            <div class="semaforo">
+              <h3 id="semaforo-titulo">{t.semaforo}</h3>
+              <ul aria-labelledby="semaforo-titulo">
+                {semaforo.map((n) => (
+                  <li style={`--n-color: ${COLOR[n.color ?? 'gris']}`}>
+                    <span class="nivel">{n.nivel}</span>
+                    <span class="rango">{n.rango}</span>
+                    {n.texto && <p>{n.texto}</p>}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+      </section>
+    )
+  }
+
+  {
+    hayQueViene && (
+      <section class="seccion seccion--clara viene" aria-labelledby="viene-titulo">
+        <div class="contenedor">
+          <h2 id="viene-titulo" class="titulo-seccion">{t.queViene}</h2>
+          {obs?.queViene?.length ? <TextoEnriquecido bloques={obs.queViene} class="lectura" /> : null}
+          {obs?.contacto && <p class="contacto">{obs.contacto}</p>}
+        </div>
+      </section>
+    )
+  }
 </BaseLayout>
 
 <style>
-  .portada {
+  .portada,
+  .medimos,
+  .viene {
     --s-fondo: var(--color-turquesa);
     --s-tinta: var(--color-negro);
   }
@@ -99,14 +180,23 @@ const ejeInvestigacion = ejes.find((e) => e.slug === 'investigacion-afrocentrada
     font-size: 20px;
   }
 
-  .que-sera {
-    --s-fondo: var(--color-negro-2);
-  }
-  .que-sera > .contenedor {
+  /* Secciones: columna con el mismo ritmo. */
+  .que-sera > .contenedor,
+  .medimos > .contenedor,
+  .calculo > .contenedor,
+  .viene > .contenedor {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     gap: var(--space-6);
+  }
+  .contenedor :global(.lectura) {
+    max-width: 68ch;
+    font-size: 19px;
+  }
+
+  .que-sera {
+    --s-fondo: var(--color-negro);
   }
   .que-sera :global(.que-marcador) {
     max-width: 72ch;
@@ -116,6 +206,98 @@ const ejeInvestigacion = ejes.find((e) => e.slug === 'investigacion-afrocentrada
     flex-wrap: wrap;
     align-items: center;
     gap: var(--space-3);
+    font-weight: 700;
+  }
+
+  /* Lo que medimos: tarjetas negras numeradas sobre turquesa. */
+  .variables {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .variables li {
+    flex: 1 1 300px;
+    min-width: 0;
+    background: var(--color-negro);
+    color: var(--color-blanco);
+    padding: 28px;
+    border-radius: var(--radius-sm);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+  .numero {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 48px;
+    line-height: 1;
+    letter-spacing: var(--tracking-titulo);
+    color: var(--color-turquesa);
+  }
+  .variables h3 {
+    font-size: min(26px, var(--titulo-cabe-tarjeta));
+    line-height: 1.1;
+  }
+  .variables p {
+    font-size: var(--font-size-sm);
+    color: var(--color-gris-texto);
+  }
+
+  /* Cómo se calcula y semáforo. */
+  .calculo {
+    --s-fondo: var(--color-negro-2);
+  }
+  .semaforo {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+  .semaforo h3 {
+    font-size: 28px;
+    line-height: 1.1;
+  }
+  .semaforo ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+    gap: 12px;
+  }
+  .semaforo li {
+    background: var(--n-color);
+    color: var(--color-negro);
+    padding: var(--space-5);
+    border-radius: var(--radius-sm);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+  .nivel {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 30px;
+    line-height: 1.05;
+    letter-spacing: var(--tracking-titulo);
+  }
+  .rango {
+    font-weight: 700;
+    font-size: 19px;
+  }
+  .semaforo li p {
+    margin-top: var(--space-2);
+    font-size: var(--font-size-sm);
+  }
+
+  .contacto {
+    max-width: 68ch;
+    overflow-wrap: break-word; /* por si trae un correo largo */
+    font-size: 19px;
     font-weight: 700;
   }
 </style>

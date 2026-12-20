@@ -21,6 +21,7 @@ export const paginaInicio = defineType({
   groups: [
     { name: 'portada', title: 'Portada', default: true },
     { name: 'quienes', title: 'Quiénes somos' },
+    { name: 'donativo', title: 'Tu donativo en territorio' },
   ],
   fields: [
     defineField({
@@ -92,6 +93,14 @@ export const paginaInicio = defineType({
       group: 'quienes',
       description: 'Dónde trabajan, en pocas palabras.',
     }),
+    defineField({
+      name: 'textoDonativo',
+      title: 'Tu donativo en territorio: texto',
+      type: 'bloqueLocal',
+      group: 'donativo',
+      description:
+        'El texto de la sección amarilla del Inicio. Si lo dejas vacío, ahí se usa «¿Por qué donar?» de la Página Dona. Las tarjetas salen de «¿En qué usamos tu donativo?» de la Página Dona.',
+    }),
   ],
   preview: { prepare: () => ({ title: 'Página de Inicio' }) },
 });
@@ -153,6 +162,12 @@ export const paginaDona = defineType({
   title: 'Página Dona',
   type: 'document',
   fields: [
+    defineField({
+      name: 'subtituloPortada',
+      title: 'Subtítulo de la portada',
+      type: 'textoLargoLocal',
+      description: 'Opcional. Una frase debajo del título «Dona». Si lo dejas vacío, no aparece.',
+    }),
     defineField({
       name: 'porQueDonar',
       title: '¿Por qué donar?',
@@ -246,4 +261,93 @@ export const paginaNosotras = defineType({
     }),
   ],
   preview: { prepare: () => ({ title: 'Página Nosotras' }) },
+});
+
+/** Los cuatro colores del semáforo. El color de cada uno está fijo en el sitio. */
+export const COLORES_SEMAFORO = [
+  { title: 'Verde', value: 'verde' },
+  { title: 'Amarillo', value: 'amarillo' },
+  { title: 'Rojo', value: 'rojo' },
+  { title: 'Gris', value: 'gris' },
+];
+
+export const paginaObservatorio = defineType({
+  name: 'paginaObservatorio',
+  title: 'Página Observatorio',
+  type: 'document',
+  fields: [
+    defineField({
+      name: 'queSera',
+      title: '¿Qué será el Observatorio?',
+      type: 'bloqueLocal',
+      description: 'Qué es el índice y qué mostrará. Uno o dos párrafos.',
+    }),
+    defineField({
+      name: 'variables',
+      title: 'Lo que medimos',
+      type: 'array',
+      description: 'Las variables del índice, una tarjeta por variable. El sitio las numera solo. Arrástralas para cambiar el orden.',
+      of: [
+        defineArrayMember({
+          type: 'object',
+          name: 'variable',
+          title: 'Variable',
+          fields: [
+            defineField({ name: 'titulo', title: 'Título', type: 'textoLocal', validation: (r) => r.required() }),
+            defineField({ name: 'texto', title: 'Texto', type: 'textoLargoLocal', description: 'Una línea: la pregunta que responde la variable.' }),
+          ],
+          preview: { select: { title: 'titulo.es', subtitle: 'texto.es' } },
+        }),
+      ],
+    }),
+    defineField({
+      name: 'comoSeCalcula',
+      title: 'Cómo se calcula',
+      type: 'bloqueLocal',
+      description: 'Cómo se califica cada variable y cómo se suma el índice.',
+    }),
+    defineField({
+      name: 'semaforo',
+      title: 'Semáforo',
+      type: 'array',
+      description: 'Los niveles del índice. El color de cada nivel está fijo en el sitio: aquí solo eliges cuál le toca.',
+      of: [
+        defineArrayMember({
+          type: 'object',
+          name: 'nivel',
+          title: 'Nivel',
+          fields: [
+            defineField({ name: 'nivel', title: 'Nivel', type: 'textoLocal', description: 'Por ejemplo «Avanzado».', validation: (r) => r.required() }),
+            defineField({ name: 'rango', title: 'Rango', type: 'textoLocal', description: 'Por ejemplo «de 7 a 10».', validation: (r) => r.required() }),
+            defineField({ name: 'texto', title: 'Texto', type: 'textoLargoLocal', description: 'Opcional. Qué significa este nivel.' }),
+            defineField({
+              name: 'color',
+              title: 'Color',
+              type: 'string',
+              options: { list: COLORES_SEMAFORO, layout: 'radio', direction: 'horizontal' },
+              validation: (r) => r.required(),
+            }),
+          ],
+          preview: {
+            select: { nivel: 'nivel.es', rango: 'rango.es', color: 'color' },
+            prepare: ({ nivel, rango, color }) => ({ title: nivel, subtitle: [rango, color].filter(Boolean).join(' · ') }),
+          },
+        }),
+      ],
+      validation: (r) => r.max(4),
+    }),
+    defineField({
+      name: 'queViene',
+      title: 'Qué viene',
+      type: 'bloqueLocal',
+      description: 'Lo que llega con el índice.',
+    }),
+    defineField({
+      name: 'contacto',
+      title: 'Contacto',
+      type: 'textoLargoLocal',
+      description: 'Opcional. Una frase para quien quiera saber más (por ejemplo, a quién escribir). Si lo dejas vacío, no aparece.',
+    }),
+  ],
+  preview: { prepare: () => ({ title: 'Página Observatorio' }) },
 });
