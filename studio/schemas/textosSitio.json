@@ -33,7 +33,7 @@
       "llamadoBotonOtras": { "titulo":"Llamado a donar: botón blanco", "donde":"Botón blanco de todos los llamados a donar; lleva a Contacto.", "es":"Otras formas de apoyar", "origen":"Ref. Inicio" },
       "campanasEtiqueta": { "titulo":"Campañas: etiqueta", "donde":"Sobre el título de la sección Campañas del Inicio.", "es":"Campañas", "origen":"Ref. Inicio" },
       "campanasTitulo": { "titulo":"Campañas: título", "donde":"Título de la sección Campañas del Inicio.", "es":"Alzamos la voz donde hace falta", "origen":"Ref. Inicio" },
-      "campanasIntro": { "titulo":"Campañas: texto", "donde":"Bajo el título de la sección Campañas del Inicio.", "es":"", "marcador":"Una línea sobre las campañas de la colectiva — la escribe Gema", "origen":"Ref. Inicio" },
+      "campanasIntro": { "titulo":"Campañas: texto", "donde":"Bajo el título de la sección Campañas del Inicio.", "es":"Con nuestras campañas alzamos la voz para nombrarnos, visibilizarnos y exigir nuestros derechos.", "origen":"textos-propuesta.md (propuesta, por aprobar)" },
       "campanasVerTodas": { "titulo":"Campañas: enlace", "donde":"Enlace a la página Campañas, junto a las flechas.", "es":"Ver todas", "origen":"Ref. Inicio" }
     }
   },
@@ -101,13 +101,13 @@
       "titulo": { "titulo":"Título de la página", "donde":"Portada mango de Campañas.", "es":"Campañas", "origen":"Ref. campañas" },
       "contador": { "titulo":"Contador (varias)", "donde":"Chip de la portada. {numero} es cuántas campañas hay y {anio} el año de la primera.", "es":"{numero} campañas desde {anio}", "origen":"Ref. campañas" },
       "contadorUna": { "titulo":"Contador (una)", "donde":"Chip de la portada cuando solo hay una campaña. {anio} es su año.", "es":"1 campaña desde {anio}", "origen":"Laura (singular de Ref. campañas)" },
-      "intro": { "titulo":"Texto de la portada", "donde":"Bajo el título de Campañas. También es la descripción para buscadores.", "es":"", "marcador":"Qué son las campañas de Afrocaracolas y por qué las hacemos — lo escribe Gema", "origen":"Ref. campañas" },
+      "intro": { "titulo":"Texto de la portada", "donde":"Bajo el título de Campañas. También es la descripción para buscadores.", "es":"Con nuestras campañas nos nombramos, visibilizamos lo que vivimos las mujeres negras y afromexicanas y exigimos nuestros derechos.", "origen":"textos-propuesta.md (propuesta, por aprobar)" },
       "todas": { "titulo":"Filtro: «Todas»", "donde":"Primer botón del filtro por eje.", "es":"Todas", "origen":"Laura" },
       "activa": { "titulo":"Estado «Activa»", "donde":"Chip de una campaña activa (tarjetas y portada).", "es":"Activa", "origen":"Ref. campañas" },
       "concluida": { "titulo":"Estado «Concluida»", "donde":"Chip de una campaña concluida (tarjetas y portada).", "es":"Concluida", "origen":"Ref. campañas" },
       "verCampana": { "titulo":"Tarjeta: enlace", "donde":"Al pie de cada tarjeta de campaña (Campañas, Inicio y página de eje).", "es":"Ver campaña", "origen":"Ref. campañas" },
       "sumateTitulo": { "titulo":"Llamado: título", "donde":"Llamado coral al final de Campañas.", "es":"Súmate a nuestras campañas", "origen":"Ref. campañas" },
-      "sumateTexto": { "titulo":"Llamado: texto", "donde":"Bajo el título del llamado de Campañas.", "es":"", "marcador":"Cómo apoyar: donar, compartir, sumarse como aliada — por aprobar", "origen":"Ref. campañas" },
+      "sumateTexto": { "titulo":"Llamado: texto", "donde":"Bajo el título del llamado de Campañas.", "es":"Dona para que nuestras campañas lleguen más lejos, compártelas en tus redes o súmate como aliada. Escríbenos y caminemos juntas.", "origen":"textos-propuesta.md (propuesta, por aprobar)" },
       "botonDona": { "titulo":"Botón Dona", "donde":"Llamados de Campañas e Incidencia internacional.", "es":"Dona", "origen":"Ref. campañas" },
       "botonEscribenos": { "titulo":"Botón Escríbenos", "donde":"Llamados de Campañas e Incidencia internacional; lleva a Contacto.", "es":"Escríbenos", "origen":"Ref. campañas" },
       "desde": { "titulo":"Fecha sin cierre", "donde":"Portada y ficha de una campaña sin fecha de cierre. {fecha} es el mes y año de inicio.", "es":"Desde {fecha}", "origen":"Laura" },
@@ -154,9 +154,9 @@
       "descargarDocumento": { "titulo":"Enlace al documento", "donde":"En cada participación con documento. {documento} se cambia por su título.", "es":"Descargar {documento}", "origen":"Laura (la referencia dice «Descargar posicionamiento»)" },
       "documentosEtiqueta": { "titulo":"Documentos: etiqueta", "donde":"Sobre el título de los documentos (solo si hay).", "es":"Documentos", "origen":"Ref. incidencia" },
       "documentosTitulo": { "titulo":"Documentos: título", "donde":"Título de la lista de documentos.", "es":"Posicionamientos e informes", "origen":"Ref. incidencia" },
-      "documentosTexto": { "titulo":"Documentos: texto", "donde":"Bajo el título de los documentos.", "es":"", "marcador":"Una línea sobre los documentos que hemos presentado — por aprobar", "origen":"Ref. incidencia" },
+      "documentosTexto": { "titulo":"Documentos: texto", "donde":"Bajo el título de los documentos.", "es":"Aquí están los posicionamientos e informes que hemos llevado a espacios internacionales, para que nuestras demandas queden por escrito y cualquiera pueda consultarlas.", "origen":"textos-propuesta.md (propuesta, por aprobar)" },
       "llamadoTitulo": { "titulo":"Llamado: título", "donde":"Llamado coral al final de la página.", "es":"Llevemos juntas la voz afromexicana", "origen":"Ref. incidencia" },
-      "llamadoTexto": { "titulo":"Llamado: texto", "donde":"Bajo el título del llamado.", "es":"", "marcador":"Invitación a apoyar o hacer alianza para la incidencia — por aprobar", "origen":"Ref. incidencia" }
+      "llamadoTexto": { "titulo":"Llamado: texto", "donde":"Bajo el título del llamado.", "es":"La incidencia internacional se sostiene en colectivo. Si eres organización, red o colectiva, tejamos alianza; si quieres apoyar, tu donativo sostiene este trabajo.", "origen":"textos-propuesta.md (propuesta, por aprobar)" }
     }
   },
   "nota": {
@@ -225,8 +225,8 @@
     "textos": {
       "chipObservatorio": { "titulo":"Chip negro", "donde":"Portada del Observatorio y sección del Inicio.", "es":"Observatorio", "origen":"Ref. Inicio" },
       "chipProximamente": { "titulo":"Chip blanco", "donde":"Portada del Observatorio y sección del Inicio.", "es":"Próximamente", "origen":"Ref. Inicio" },
-      "nombreIndice": { "titulo":"Nombre completo del índice", "donde":"Título de la portada del Observatorio y de su sección en el Inicio (primera vez que se nombra en cada página).", "es":"Índice de Armonización Constitucional Afromexicano (IACA)", "origen":"Alicia" },
-      "pregunta": { "titulo":"Pregunta", "donde":"Bajo el nombre del índice (Observatorio e Inicio). También es la descripción para buscadores.", "es":"¿Qué tanto han avanzado los congresos de los 32 estados en reconocer a los pueblos afromexicanos como sujetos de derechos? Publicaremos el índice con resultados por entidad.", "origen":"Ref. Inicio" },
+      "nombreIndice": { "titulo":"Nombre completo del índice", "donde":"Título de la portada del Observatorio y de su sección en el Inicio (primera vez que se nombra en cada página).", "es":"Índice de Armonización Constitucional Afromexicana (IACA)", "origen":"textos-propuesta.md (propuesta, por aprobar)" },
+      "pregunta": { "titulo":"Pregunta", "donde":"Bajo el nombre del índice (Observatorio e Inicio). También es la descripción para buscadores.", "es":"¿Qué tanto han avanzado las constituciones de los 32 estados en reconocer a los pueblos y comunidades afromexicanas y sus derechos? Publicaremos el índice con los resultados por entidad.", "origen":"textos-propuesta.md (propuesta, por aprobar)" },
       "queSera": { "titulo":"Título sobre el párrafo", "donde":"Título de la segunda sección del Observatorio.", "es":"¿Qué será el Observatorio?", "origen":"Laura" },
       "parteDelEje": { "titulo":"«Parte del eje»", "donde":"Antes del enlace al eje Investigación afrocentrada (Observatorio e Inicio).", "es":"Parte del eje", "origen":"Ref. Inicio" }
     }

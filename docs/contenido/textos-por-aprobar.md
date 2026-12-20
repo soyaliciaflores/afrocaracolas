@@ -56,7 +56,7 @@ Para agregar un texto: súmalo a `studio/schemas/textosSitio.json`, corre `npm r
 | Otras formas de apoyar | Botón blanco de todos los llamados a donar; lleva a Contacto. | Inicio → Llamado a donar: botón blanco | Ref. Inicio |
 | Campañas | Sobre el título de la sección Campañas del Inicio. | Inicio → Campañas: etiqueta | Ref. Inicio |
 | Alzamos la voz donde hace falta | Título de la sección Campañas del Inicio. | Inicio → Campañas: título | Ref. Inicio |
-| [Una línea sobre las campañas de la colectiva — la escribe Gema] | Bajo el título de la sección Campañas del Inicio. | Inicio → Campañas: texto | Ref. Inicio |
+| Con nuestras campañas alzamos la voz para nombrarnos, visibilizarnos y exigir nuestros derechos. | Bajo el título de la sección Campañas del Inicio. | Inicio → Campañas: texto | textos-propuesta.md (propuesta, por aprobar) |
 | Ver todas | Enlace a la página Campañas, junto a las flechas. | Inicio → Campañas: enlace | Ref. Inicio |
 
 ## Ejes de trabajo
@@ -124,13 +124,13 @@ Para agregar un texto: súmalo a `studio/schemas/textosSitio.json`, corre `npm r
 | Campañas | Portada mango de Campañas. | Campañas → Título de la página | Ref. campañas |
 | {numero} campañas desde {anio} | Chip de la portada. {numero} es cuántas campañas hay y {anio} el año de la primera. | Campañas → Contador (varias) | Ref. campañas |
 | 1 campaña desde {anio} | Chip de la portada cuando solo hay una campaña. {anio} es su año. | Campañas → Contador (una) | Laura (singular de Ref. campañas) |
-| [Qué son las campañas de Afrocaracolas y por qué las hacemos — lo escribe Gema] | Bajo el título de Campañas. También es la descripción para buscadores. | Campañas → Texto de la portada | Ref. campañas |
+| Con nuestras campañas nos nombramos, visibilizamos lo que vivimos las mujeres negras y afromexicanas y exigimos nuestros derechos. | Bajo el título de Campañas. También es la descripción para buscadores. | Campañas → Texto de la portada | textos-propuesta.md (propuesta, por aprobar) |
 | Todas | Primer botón del filtro por eje. | Campañas → Filtro: «Todas» | Laura |
 | Activa | Chip de una campaña activa (tarjetas y portada). | Campañas → Estado «Activa» | Ref. campañas |
 | Concluida | Chip de una campaña concluida (tarjetas y portada). | Campañas → Estado «Concluida» | Ref. campañas |
 | Ver campaña | Al pie de cada tarjeta de campaña (Campañas, Inicio y página de eje). | Campañas → Tarjeta: enlace | Ref. campañas |
 | Súmate a nuestras campañas | Llamado coral al final de Campañas. | Campañas → Llamado: título | Ref. campañas |
-| [Cómo apoyar: donar, compartir, sumarse como aliada — por aprobar] | Bajo el título del llamado de Campañas. | Campañas → Llamado: texto | Ref. campañas |
+| Dona para que nuestras campañas lleguen más lejos, compártelas en tus redes o súmate como aliada. Escríbenos y caminemos juntas. | Bajo el título del llamado de Campañas. | Campañas → Llamado: texto | textos-propuesta.md (propuesta, por aprobar) |
 | Dona | Llamados de Campañas e Incidencia internacional. | Campañas → Botón Dona | Ref. campañas |
 | Escríbenos | Llamados de Campañas e Incidencia internacional; lleva a Contacto. | Campañas → Botón Escríbenos | Ref. campañas |
 | Desde {fecha} | Portada y ficha de una campaña sin fecha de cierre. {fecha} es el mes y año de inicio. | Campañas → Fecha sin cierre | Laura |
@@ -177,9 +177,9 @@ Para agregar un texto: súmalo a `studio/schemas/textosSitio.json`, corre `npm r
 | Descargar {documento} | En cada participación con documento. {documento} se cambia por su título. | Incidencia internacional → Enlace al documento | Laura (la referencia dice «Descargar posicionamiento») |
 | Documentos | Sobre el título de los documentos (solo si hay). | Incidencia internacional → Documentos: etiqueta | Ref. incidencia |
 | Posicionamientos e informes | Título de la lista de documentos. | Incidencia internacional → Documentos: título | Ref. incidencia |
-| [Una línea sobre los documentos que hemos presentado — por aprobar] | Bajo el título de los documentos. | Incidencia internacional → Documentos: texto | Ref. incidencia |
+| Aquí están los posicionamientos e informes que hemos llevado a espacios internacionales, para que nuestras demandas queden por escrito y cualquiera pueda consultarlas. | Bajo el título de los documentos. | Incidencia internacional → Documentos: texto | textos-propuesta.md (propuesta, por aprobar) |
 | Llevemos juntas la voz afromexicana | Llamado coral al final de la página. | Incidencia internacional → Llamado: título | Ref. incidencia |
-| [Invitación a apoyar o hacer alianza para la incidencia — por aprobar] | Bajo el título del llamado. | Incidencia internacional → Llamado: texto | Ref. incidencia |
+| La incidencia internacional se sostiene en colectivo. Si eres organización, red o colectiva, tejamos alianza; si quieres apoyar, tu donativo sostiene este trabajo. | Bajo el título del llamado. | Incidencia internacional → Llamado: texto | textos-propuesta.md (propuesta, por aprobar) |
 
 ## Nota
 
@@ -248,8 +248,8 @@ Para agregar un texto: súmalo a `studio/schemas/textosSitio.json`, corre `npm r
 |---|---|---|---|
 | Observatorio | Portada del Observatorio y sección del Inicio. | Observatorio → Chip negro | Ref. Inicio |
 | Próximamente | Portada del Observatorio y sección del Inicio. | Observatorio → Chip blanco | Ref. Inicio |
-| Índice de Armonización Constitucional Afromexicano (IACA) | Título de la portada del Observatorio y de su sección en el Inicio (primera vez que se nombra en cada página). | Observatorio → Nombre completo del índice | Alicia |
-| ¿Qué tanto han avanzado los congresos de los 32 estados en reconocer a los pueblos afromexicanos como sujetos de derechos? Publicaremos el índice con resultados por entidad. | Bajo el nombre del índice (Observatorio e Inicio). También es la descripción para buscadores. | Observatorio → Pregunta | Ref. Inicio |
+| Índice de Armonización Constitucional Afromexicana (IACA) | Título de la portada del Observatorio y de su sección en el Inicio (primera vez que se nombra en cada página). | Observatorio → Nombre completo del índice | textos-propuesta.md (propuesta, por aprobar) |
+| ¿Qué tanto han avanzado las constituciones de los 32 estados en reconocer a los pueblos y comunidades afromexicanas y sus derechos? Publicaremos el índice con los resultados por entidad. | Bajo el nombre del índice (Observatorio e Inicio). También es la descripción para buscadores. | Observatorio → Pregunta | textos-propuesta.md (propuesta, por aprobar) |
 | ¿Qué será el Observatorio? | Título de la segunda sección del Observatorio. | Observatorio → Título sobre el párrafo | Laura |
 | Parte del eje | Antes del enlace al eje Investigación afrocentrada (Observatorio e Inicio). | Observatorio → «Parte del eje» | Ref. Inicio |
 
