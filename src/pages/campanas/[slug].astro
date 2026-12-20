@@ -1,0 +1,565 @@
+---
+// Página de una campaña (docs/diseno/campana-referencia.html). La portada usa el color del primer eje.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ChipEje from '../../components/ChipEje.astro';
+import IconoRed from '../../components/IconoRed.astro';
+import ImagenSanity from '../../components/ImagenSanity.astro';
+import ListaDescargables from '../../components/ListaDescargables.astro';
+import LlamadoDona from '../../components/LlamadoDona.astro';
+import Marcador from '../../components/Marcador.astro';
+import RutaNavegacion from '../../components/RutaNavegacion.astro';
+import TextoEnriquecido from '../../components/TextoEnriquecido.astro';
+import { NAV_LINKS } from '../../consts';
+import { anioCampana, colorCampana, cuandoCampana, NOMBRES_REDES, otrasCampanas } from '../../lib/campanas';
+import { rellenar } from '../../lib/formato';
+import { getCampana, getCampanas, getTextos, type CampanaResumen } from '../../lib/queries';
+import { urlImagenRedes } from '../../lib/sanity';
+
+export async function getStaticPaths() {
+  const campanas = await getCampanas();
+  return campanas.map((c) => ({ params: { slug: c.slug }, props: { slug: c.slug, todas: campanas } }));
+}
+
+interface Props {
+  slug: string;
+  todas: CampanaResumen[];
+}
+const { slug, todas } = Astro.props;
+const [campana, textos] = await Promise.all([getCampana(slug), getTextos()]);
+if (!campana) throw new Error(`No se encontró la campaña ${slug} en Sanity.`);
+
+const c = campana;
+const t = textos.campanas;
+const { color, colorTexto } = colorCampana(c);
+const cuando = cuandoCampana(c, t.desde);
+const hashtag = c.hashtag ? `#${c.hashtag.replace(/^#/, '')}` : undefined;
+const imagenRedes = c.imagen ? urlImagenRedes(c.imagen) : undefined;
+const otras = otrasCampanas(c, todas);
+// Texto de «Comparte» con el hashtag en negritas. El texto viene de Sanity: se escapa antes de insertarlo.
+const escapar = (x: string) => x.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+const comparteHtml = hashtag ? rellenar(escapar(t.comparteTexto), { hashtag: `<strong>${escapar(hashtag)}</strong>` }) : undefined;
+// Fondos: piezas y descargables en negro secundario; «Comparte» alterna con lo que tenga arriba.
+const conMateriales = c.piezas.length > 0 || c.descargables.length > 0;
+const tituloRuta = NAV_LINKS.find((l) => l.href === '/campanas')?.label ?? t.titulo;
+
+// Ficha: cada dato vacío se oculta.
+const ficha = [
+  { etiqueta: t.fichaCuando, valor: cuando },
+  { etiqueta: t.fichaDonde, valor: c.lugar },
+  { etiqueta: t.fichaConQuien, valor: c.conQuien },
+  { etiqueta: t.fichaHashtag, valor: hashtag, fuerte: true },
+].filter((d) => d.valor);
+
+// Cifras en bloques: el color del eje, mango y blanco, como en la referencia.
+const TONOS_CIFRAS = [
+  { fondo: color, tinta: colorTexto },
+  { fondo: 'var(--color-mango)', tinta: 'var(--color-negro)' },
+  { fondo: 'var(--color-blanco)', tinta: 'var(--color-negro)' },
+];
+---
+
+<BaseLayout title={c.nombre} description={c.resumen} image={imagenRedes}>
+  <section class="seccion portada" style={`--s-fondo: ${color}; --s-tinta: ${colorTexto}; --color-foco: ${colorTexto}`} aria-labelledby="campana-titulo">
+    <div class="contenedor">
+      <RutaNavegacion pasos={[{ texto: tituloRuta, href: '/campanas' }, { texto: c.nombre }]} />
+      <div class="fila">
+        <div class="texto">
+          <ul class="chips" aria-label="Ejes y estado">
+            {
+              c.ejes.map((e) => (
+                <li>
+                  <ChipEje eje={e} negro />
+                </li>
+              ))
+            }
+            <li class="chip-estado">{c.estado === 'activa' ? t.activa : t.concluida}</li>
+          </ul>
+          <h1 id="campana-titulo">{c.nombre}</h1>
+          {c.resumen ? <p class="resumen">{c.resumen}</p> : <Marcador texto="Resumen de la campaña: cárgalo en el Studio" fondo="var(--color-negro)" />}
+          {
+            (cuando || hashtag) && (
+              <p class="fechas">
+                {cuando}
+                {cuando && hashtag && ' · '}
+                {hashtag && <strong>{hashtag}</strong>}
+              </p>
+            )
+          }
+        </div>
+        <div class="foto">
+          {
+            c.imagen ? (
+              <ImagenSanity imagen={c.imagen} proporcion={4 / 3} sizes="(min-width: 1240px) 520px, (min-width: 960px) 42vw, 100vw" prioridad />
+            ) : (
+              <Marcador texto="Imagen principal de la campaña: súbela en el Studio" proporcion="4 / 3" fondo="var(--color-negro-2)" marco />
+            )
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion cuerpo" aria-label={t.deQueTrata}>
+    <div class="contenedor columnas">
+      <div class="principal">
+        <div class="bloque">
+          <h2>{t.deQueTrata}</h2>
+          {
+            c.descripcion?.length ? (
+              <TextoEnriquecido bloques={c.descripcion} class="texto-largo" />
+            ) : (
+              <Marcador texto="De qué trata: por qué la lanzamos, qué denuncia y qué pedimos. Cárgalo en el Studio" />
+            )
+          }
+        </div>
+        {
+          c.cifras.length > 0 && (
+            <div class="bloque">
+              <h2>{t.logramos}</h2>
+              <ul class="cifras">
+                {c.cifras.map((cifra, i) => {
+                  const tono = TONOS_CIFRAS[i % TONOS_CIFRAS.length];
+                  return (
+                    <li style={`--c-fondo: ${tono.fondo}; --c-tinta: ${tono.tinta}`}>
+                      <span class="valor">{cifra.valor}</span>
+                      <span class="etiqueta-cifra">{cifra.etiqueta}</span>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          )
+        }
+      </div>
+
+      <aside class="ficha" style={`--ficha-sombra: ${color}`} aria-labelledby="ficha-titulo">
+        <h2 id="ficha-titulo">{t.ficha}</h2>
+        {
+          ficha.length > 0 && (
+            <dl>
+              {ficha.map((d) => (
+                <div>
+                  <dt>{d.etiqueta}</dt>
+                  <dd class:list={{ fuerte: d.fuerte }}>{d.valor}</dd>
+                </div>
+              ))}
+            </dl>
+          )
+        }
+        <a class="boton" href="/dona" style="--b-fondo: var(--color-coral); --b-tinta: var(--color-negro)">{t.botonApoya}</a>
+      </aside>
+    </div>
+  </section>
+
+  {
+    c.piezas.length > 0 && (
+      <section class="seccion piezas" style={`--p-borde: ${color}`} aria-labelledby="piezas-titulo">
+        <div class="contenedor">
+          <div class="encabezado">
+            <p class="etiqueta">{t.piezasEtiqueta}</p>
+            <h2 id="piezas-titulo" class="titulo-seccion">
+              {t.piezasTitulo}
+            </h2>
+          </div>
+          <ul>
+            {c.piezas.map((img) => (
+              <li>
+                <figure>
+                  <ImagenSanity imagen={img} proporcion={4 / 5} sizes="(min-width: 1240px) 290px, (min-width: 720px) 45vw, 100vw" anchos={[300, 480, 640, 900]} />
+                  {img.pie && <figcaption>{img.pie}</figcaption>}
+                </figure>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+
+  <ListaDescargables archivos={c.descargables} titulo={t.descargables} fondo="var(--color-negro-2)" />
+
+  <section class="seccion comparte" style={`--s-fondo: ${conMateriales ? 'var(--color-negro)' : 'var(--color-negro-2)'}`} aria-labelledby="comparte-titulo">
+    <div class="contenedor">
+      <div class="comparte-texto">
+        <h2 id="comparte-titulo">{t.comparteTitulo}</h2>
+        {comparteHtml && <p set:html={comparteHtml} />}
+      </div>
+      <div class="botones">
+        <button type="button" class="boton copiar" data-copiar data-copiado={t.copiado} data-no-copiado={t.noCopiado}>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1" />
+          </svg>
+          {t.copiar}
+        </button>
+        {
+          c.enlaces.map((e) => (
+            <a class="boton" href={e.url} style="--b-fondo: var(--color-blanco); --b-tinta: var(--color-negro)">
+              {['instagram', 'facebook', 'tiktok'].includes(e.red) && <IconoRed red={e.red as 'instagram' | 'facebook' | 'tiktok'} tamano={20} />}
+              {rellenar(t.verEn, { red: NOMBRES_REDES[e.red] ?? NOMBRES_REDES.otro })}
+            </a>
+          ))
+        }
+      </div>
+      <p class="aviso" role="status" data-aviso></p>
+    </div>
+  </section>
+
+  {
+    otras.length > 0 && (
+      <section class="seccion otras" aria-labelledby="otras-titulo">
+        <div class="contenedor">
+          <h2 id="otras-titulo">{t.otras}</h2>
+          <ul>
+            {otras.map((o) => (
+              <li style={`--o-color: ${colorCampana(o).color}`}>
+                <a href={`/campanas/${o.slug}`}>
+                  <span class="otra-detalle">{[o.ejes[0]?.nombre, anioCampana(o)].filter(Boolean).join(' · ')}</span>
+                  <span class="otra-nombre">{o.nombre}</span>
+                  <span class="otra-ver" aria-hidden="true">
+                    {t.verCampana} →
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+
+  <LlamadoDona texto={null} />
+</BaseLayout>
+
+<script>
+  const boton = document.querySelector<HTMLButtonElement>('[data-copiar]');
+  const aviso = document.querySelector<HTMLElement>('[data-aviso]');
+  let espera: number | undefined;
+
+  boton?.addEventListener('click', async () => {
+    if (!aviso) return;
+    // La dirección de la página, sin anclas.
+    const url = location.origin + location.pathname;
+    try {
+      await navigator.clipboard.writeText(url);
+      aviso.textContent = boton.dataset.copiado ?? '';
+    } catch {
+      aviso.textContent = boton.dataset.noCopiado ?? '';
+    }
+    window.clearTimeout(espera);
+    espera = window.setTimeout(() => (aviso.textContent = ''), 4000);
+  });
+</script>
+
+<style>
+  .portada > .contenedor {
+    padding-block: var(--space-6) var(--space-9);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-7);
+  }
+  .portada :global(.ruta a) {
+    color: inherit;
+  }
+  .fila {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-7) var(--space-8);
+  }
+  .texto {
+    flex: 1 1 520px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+  .chips {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+  .chip-estado {
+    background: var(--color-blanco);
+    color: var(--color-negro);
+    border: 2px solid var(--color-negro);
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 700;
+    line-height: 1.3;
+    padding: 3px 10px;
+    border-radius: var(--radius-sm);
+  }
+  h1 {
+    font-size: clamp(36px, 6vw, 68px);
+    line-height: 1;
+    letter-spacing: -0.025em;
+    hyphens: auto;
+  }
+  .resumen {
+    max-width: 560px;
+    font-size: 20px;
+    font-weight: 700;
+  }
+  .foto {
+    flex: 1 1 420px;
+    min-width: 0;
+    margin-right: 14px;
+  }
+  .foto :global(img) {
+    width: 100%;
+    height: auto;
+    border: var(--borde-foto);
+    background: var(--color-negro);
+  }
+  .foto :global(img),
+  .foto :global(.marcador) {
+    box-shadow: 14px 14px 0 var(--color-negro);
+  }
+
+  .cuerpo > .contenedor {
+    padding-block: var(--space-9);
+  }
+  .columnas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-8);
+    align-items: flex-start;
+  }
+  .principal {
+    flex: 1 1 600px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+  }
+  .bloque {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+  .bloque h2 {
+    font-size: clamp(30px, 4vw, 38px);
+    color: var(--color-mango);
+  }
+  .bloque :global(.texto-largo) {
+    max-width: 68ch;
+    color: #e6e0e7;
+  }
+  .cifras {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+    gap: var(--space-4);
+  }
+  .cifras li {
+    background: var(--c-fondo);
+    color: var(--c-tinta);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .valor {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 48px;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .etiqueta-cifra {
+    font-weight: 700;
+  }
+  .ficha {
+    flex: 1 1 300px;
+    min-width: 0;
+    margin: 0 10px 10px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    background: var(--color-blanco);
+    color: var(--color-negro);
+    padding: 28px;
+    box-shadow: var(--sombra-solida) var(--ficha-sombra);
+    --color-foco: var(--color-negro);
+  }
+  .ficha h2 {
+    font-size: 24px;
+  }
+  dl {
+    margin: 0;
+    display: grid;
+    gap: 14px;
+  }
+  dl > div {
+    display: flex;
+    flex-direction: column;
+    border-top: 3px solid var(--color-negro);
+    padding-top: var(--space-2);
+  }
+  dt {
+    font-weight: 700;
+    color: #4a4255;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+  dd.fuerte {
+    font-weight: 700;
+  }
+  .ficha .boton {
+    padding: 14px var(--space-5);
+  }
+
+  .piezas {
+    --s-fondo: var(--color-negro-2);
+  }
+  .piezas > .contenedor {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+  .encabezado {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .encabezado .etiqueta {
+    color: var(--color-mango);
+  }
+  .piezas ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
+    gap: 18px;
+  }
+  .piezas figure {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+  .piezas :global(img) {
+    width: 100%;
+    height: auto;
+    border: 4px solid var(--p-borde);
+  }
+  .piezas figcaption {
+    font-size: var(--font-size-sm);
+    color: var(--color-gris-texto);
+  }
+
+  .comparte > .contenedor {
+    padding-block: 72px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-5);
+    border-bottom: 1px solid var(--color-linea);
+  }
+  .comparte-texto {
+    flex: 1 1 480px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+  .comparte h2 {
+    font-size: clamp(28px, 4vw, 36px);
+    line-height: 1.1;
+  }
+  .comparte-texto p {
+    color: var(--color-gris-texto);
+  }
+  .comparte-texto :global(strong) {
+    color: var(--color-blanco);
+  }
+  .botones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  button.boton {
+    font-family: inherit;
+    cursor: pointer;
+  }
+  .copiar {
+    --b-borde: var(--color-blanco);
+  }
+  :global(html:not(.js)) .copiar {
+    display: none;
+  }
+  .aviso {
+    flex-basis: 100%;
+    font-weight: 700;
+  }
+  .aviso:empty {
+    display: none;
+  }
+
+  .otras > .contenedor {
+    padding-block: 64px 80px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .otras h2 {
+    font-size: 32px;
+    line-height: 1.1;
+  }
+  .otras ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
+    gap: var(--space-4);
+  }
+  .otras a {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: 20px;
+    background: var(--color-negro-2);
+    border-top: 8px solid var(--o-color);
+    color: var(--color-blanco);
+    text-decoration: none;
+  }
+  .otras a:hover .otra-nombre {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .otra-detalle {
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: #bdb3bf;
+  }
+  .otra-nombre {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 22px;
+    line-height: 1.15;
+  }
+  .otra-ver {
+    margin-top: auto;
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--color-mango);
+  }
+</style>
