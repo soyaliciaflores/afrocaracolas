@@ -15,7 +15,8 @@ const [todas, ejes, textos] = await Promise.all([getCampanas(), getEjes(), getTe
 const t = textos.campanas;
 const campanas = campanasParaLista(todas);
 
-// El filtro solo muestra los ejes que tienen al menos una campaña, en el orden de los ejes.
+// El filtro solo muestra los ejes que tienen al menos una campaña, en el orden de los ejes,
+// y solo aparece si hay dos o más (con uno solo no filtra nada).
 const ejesConCampanas = ejes.filter((e) => campanas.some((c) => c.ejes.some((x) => x.slug === e.slug)));
 
 // «N campañas desde AAAA»: el año de la campaña más antigua.
@@ -44,7 +45,7 @@ const descripcion = t.intro.startsWith('[') ? undefined : t.intro;
           <Marcador texto="Campañas: cárgalas en el Studio" />
         ) : (
           <>
-            {ejesConCampanas.length > 0 && (
+            {ejesConCampanas.length >= 2 && (
               <div class="filtro" role="group" aria-label="Filtrar campañas por eje">
                 <button type="button" class="chip-filtro" data-filtro="" aria-pressed="true" style="--f-color: var(--color-blanco); --f-tinta: var(--color-negro)">
                   <svg class="palomita" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

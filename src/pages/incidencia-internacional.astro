@@ -77,7 +77,7 @@ const clave = (o?: string) => (o ?? '').trim().toLocaleLowerCase('es-MX');
           <h2 id="participaciones-titulo" class="titulo-seccion">{t.tituloLista}</h2>
         </div>
         {
-          organismos.length > 0 && (
+          organismos.length >= 2 && (
             <div class="filtro" role="group" aria-label="Filtrar por organismo">
               <button type="button" class="chip-filtro" data-filtro="" aria-pressed="true">
                 {t.todos}

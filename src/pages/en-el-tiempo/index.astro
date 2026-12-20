@@ -11,7 +11,7 @@ import { getEjes, getLineaDelTiempo, getTextos, type NotaResumen } from '../../l
 
 const [momentos, todosLosEjes, textos] = await Promise.all([getLineaDelTiempo(), getEjes(), getTextos()]);
 const t = textos.enElTiempo;
-// El filtro solo muestra los ejes que tienen al menos un momento.
+// El filtro solo muestra los ejes que tienen al menos un momento, y solo aparece si hay dos o más.
 const ejes = todosLosEjes.filter((e) => momentos.some((m) => m.ejes.some((x) => x.slug === e.slug)));
 
 // Agrupa por año, en orden cronológico (la consulta ya viene ordenada).
@@ -43,6 +43,7 @@ const ultimo = anios[anios.length - 1]?.anio;
         ) : (
           <>
             <div class="controles">
+              {ejes.length >= 2 && (
               <div class="filtro" role="group" aria-label="Filtrar por eje">
                 <button type="button" class="chip-filtro" data-filtro="" aria-pressed="true" style="--f-color: var(--color-blanco); --f-tinta: var(--color-negro)">
                   <svg class="palomita" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -62,6 +63,7 @@ const ultimo = anios[anios.length - 1]?.anio;
                   );
                 })}
               </div>
+              )}
               <a class="boton reciente" href={`#anio-${ultimo}`} data-ir-reciente style="--b-fondo: var(--color-mango); --b-tinta: var(--color-negro)">
                 {t.irReciente}
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
