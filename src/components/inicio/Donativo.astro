@@ -2,12 +2,15 @@
 import Marcador from '../Marcador.astro';
 import TextoEnriquecido from '../TextoEnriquecido.astro';
 import { colorEje } from '../../data/ejes';
-import { getTextos, type PaginaDona } from '../../lib/queries';
+import { getTextos, type Bloques, type PaginaDona } from '../../lib/queries';
 
 interface Props {
   dona: PaginaDona | null;
+  /** «Tu donativo en territorio: texto» de la Página de Inicio. Si falta, se usa «¿Por qué donar?» de Dona. */
+  texto?: Bloques;
 }
-const { dona } = Astro.props;
+const { dona, texto } = Astro.props;
+const bloques = texto?.length ? texto : dona?.porQueDonar;
 const t = (await getTextos()).inicio;
 
 // Sin eje, el borde de la tarjeta alterna coral, azul y verde.
@@ -25,8 +28,8 @@ const usos = (dona?.usos ?? []).map((u, i) => ({
         <p class="etiqueta">{t.donativoEtiqueta}</p>
         <h2 id="donativo-titulo" class="titulo-seccion">{t.donativoTitulo}</h2>
         {
-          dona?.porQueDonar?.length ? (
-            <TextoEnriquecido bloques={dona.porQueDonar} class="por-que" />
+          bloques?.length ? (
+            <TextoEnriquecido bloques={bloques} class="por-que" />
           ) : (
             <Marcador texto="Texto: por qué donar — lo escribe la colectiva" />
           )
