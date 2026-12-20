@@ -135,7 +135,7 @@ const fondo = (s: string) => (secciones.indexOf(s) % 2 === 0 ? 'var(--color-negr
     gap: var(--space-5);
   }
   h1 {
-    font-size: clamp(56px, 10vw, 112px);
+    font-size: min(clamp(56px, 10vw, 112px), var(--titulo-cabe));
     line-height: 0.92;
   }
   .portada :global(.por-que) {

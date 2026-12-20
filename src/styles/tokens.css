@@ -54,6 +54,13 @@
   --ancho-max: 1240px;
   --margen-lateral: 24px;
 
+  /* Tope para títulos grandes: la palabra larga más común del sitio («afrodescendientes») mide unas 9 veces
+     el tamaño de letra. Con este tope cabe completa en un renglón aunque la pantalla mida 360 px.
+     Se usa así: font-size: min(clamp(…), var(--titulo-cabe)). En pantallas grandes no actúa. */
+  --titulo-cabe: calc((100vw - 2 * var(--margen-lateral)) / 9.4);
+  /* Igual, para títulos dentro de tarjetas con relleno interior. */
+  --titulo-cabe-tarjeta: calc((100vw - 2 * var(--margen-lateral) - 64px) / 9.4);
+
   /* Radios: esquinas rectas o casi rectas */
   --radius-sm: 4px;
   --radius: 6px;

@@ -31,7 +31,7 @@ const titulo = textos.pie.avisoPrivacidad;
     gap: var(--space-6);
   }
   h1 {
-    font-size: clamp(40px, 7vw, 72px);
+    font-size: min(clamp(40px, 7vw, 72px), var(--titulo-cabe));
     line-height: 1;
   }
   .contenedor :global(.lectura) {

@@ -257,9 +257,8 @@ const desdeProyecto = [
   }
   h1 {
     max-width: 980px;
-    font-size: clamp(34px, 7vw, 68px);
+    font-size: min(clamp(34px, 7vw, 68px), var(--titulo-cabe));
     line-height: 1;
-    hyphens: auto;
   }
 
   /* La foto se monta sobre el borde inferior de la portada. */
@@ -296,7 +295,7 @@ const desdeProyecto = [
     gap: var(--space-3);
   }
   .bloque h2 {
-    font-size: clamp(30px, 4vw, 36px);
+    font-size: min(clamp(30px, 4vw, 36px), var(--titulo-cabe));
     color: var(--color-mango);
   }
   .texto,

@@ -300,10 +300,9 @@ const TONOS_CIFRAS = [
     border-radius: var(--radius-sm);
   }
   h1 {
-    font-size: clamp(36px, 6vw, 68px);
+    font-size: min(clamp(36px, 6vw, 68px), var(--titulo-cabe));
     line-height: 1;
     letter-spacing: -0.025em;
-    hyphens: auto;
   }
   .resumen {
     max-width: 560px;
@@ -348,7 +347,7 @@ const TONOS_CIFRAS = [
     gap: var(--space-3);
   }
   .bloque h2 {
-    font-size: clamp(30px, 4vw, 38px);
+    font-size: min(clamp(30px, 4vw, 38px), var(--titulo-cabe));
     color: var(--color-mango);
   }
   .bloque :global(.texto-largo) {

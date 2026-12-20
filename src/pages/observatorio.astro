@@ -91,9 +91,8 @@ const ejeInvestigacion = ejes.find((e) => e.slug === 'investigacion-afrocentrada
     color: var(--color-negro);
   }
   h1 {
-    font-size: clamp(36px, 5.6vw, 64px);
+    font-size: min(clamp(36px, 5.6vw, 64px), var(--titulo-cabe));
     line-height: 1;
-    hyphens: auto;
   }
   .pregunta {
     max-width: 60ch;

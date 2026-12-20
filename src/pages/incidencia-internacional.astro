@@ -236,10 +236,9 @@ const clave = (o?: string) => (o ?? '').trim().toLocaleLowerCase('es-MX');
     border-radius: var(--radius-sm);
   }
   h1 {
-    font-size: clamp(44px, 8vw, 76px);
+    font-size: min(clamp(44px, 8vw, 76px), var(--titulo-cabe));
     line-height: 0.98;
     letter-spacing: -0.025em;
-    hyphens: auto;
   }
   .intro {
     max-width: 620px;
@@ -326,7 +325,7 @@ const clave = (o?: string) => (o ?? '').trim().toLocaleLowerCase('es-MX');
   }
   .anio h3 {
     padding: 20px 0 8px;
-    font-size: clamp(44px, 7vw, 56px);
+    font-size: min(clamp(44px, 7vw, 56px), var(--titulo-cabe));
     line-height: 1;
     color: var(--color-azul);
   }

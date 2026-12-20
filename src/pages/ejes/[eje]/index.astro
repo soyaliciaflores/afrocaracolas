@@ -247,10 +247,9 @@ const frase = eje.fraseDestacada?.texto ? eje.fraseDestacada : undefined;
     color: var(--color-negro);
   }
   h1 {
-    font-size: clamp(44px, 8vw, 80px);
+    font-size: min(clamp(44px, 8vw, 80px), var(--titulo-cabe));
     line-height: 0.96;
     letter-spacing: -0.025em;
-    hyphens: auto;
   }
   .completo {
     margin-top: var(--space-3);
@@ -298,7 +297,7 @@ const frase = eje.fraseDestacada?.texto ? eje.fraseDestacada : undefined;
     gap: var(--space-5);
   }
   .descripcion h2 {
-    font-size: clamp(32px, 5vw, 44px);
+    font-size: min(clamp(32px, 5vw, 44px), var(--titulo-cabe));
     line-height: 1.04;
   }
   /* Sin frase, la descripción ocupa todo el ancho; el texto se queda en un largo cómodo de leer. */

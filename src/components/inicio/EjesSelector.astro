@@ -312,7 +312,7 @@ const flecha = 'M5 12h14M13 6l6 6-6 6';
     gap: var(--space-4);
   }
   h3 {
-    font-size: clamp(32px, 4.5vw, 44px);
+    font-size: min(clamp(32px, 4.5vw, 44px), var(--titulo-cabe-tarjeta));
     line-height: 1.02;
   }
   .nombre-completo {

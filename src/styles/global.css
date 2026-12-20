@@ -17,7 +17,9 @@ body {
   font-family: var(--font-body);
   font-size: var(--font-size-base);
   line-height: var(--line-height-base);
-  overflow-wrap: break-word;
+  /* Ninguna palabra se parte con guion (ni en celular). Los títulos ajustan su tamaño con clamp() para que quepan. */
+  hyphens: manual;
+  -webkit-hyphens: manual;
 }
 
 h1,
@@ -34,6 +36,22 @@ h4 {
 
 p {
   margin: 0;
+}
+
+p,
+li,
+dd,
+figcaption,
+blockquote {
+  text-wrap: pretty;
+}
+
+/* Último recurso, solo para correos y enlaces largos dentro del texto: pueden cortarse para no desbordar. */
+a[href^="mailto:"],
+p a,
+li a,
+dd a {
+  overflow-wrap: anywhere;
 }
 
 a {
@@ -111,7 +129,7 @@ img {
 }
 
 .titulo-seccion {
-  font-size: clamp(36px, 6vw, 56px);
+  font-size: min(clamp(36px, 6vw, 56px), var(--titulo-cabe));
   line-height: 1;
 }
 

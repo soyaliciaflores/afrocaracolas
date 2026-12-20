@@ -348,7 +348,7 @@ const pubs = publicaciones.slice(0, 4).map((p) => ({
     letter-spacing: 0;
   }
   h3 {
-    font-size: clamp(30px, 4vw, 40px);
+    font-size: min(clamp(30px, 4vw, 40px), var(--titulo-cabe));
     line-height: 1.04;
   }
   .texto {

@@ -184,7 +184,7 @@ const ultimo = anios[anios.length - 1]?.anio;
     gap: var(--space-4);
   }
   h1 {
-    font-size: clamp(40px, 7vw, 80px);
+    font-size: min(clamp(40px, 7vw, 80px), var(--titulo-cabe));
     line-height: 0.98;
     max-width: 14ch;
   }
