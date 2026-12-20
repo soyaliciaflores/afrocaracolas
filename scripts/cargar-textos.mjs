@@ -1,4 +1,4 @@
-// Carga en Sanity los textos de docs/contenido/textos-propuesta.md (Bloque 8).
+// Carga en Sanity los textos de docs/contenido/textos-propuesta.md (Bloques 8 y 9).
 //
 //   node scripts/cargar-textos.mjs --simular   → muestra qué cambia, campo por campo, sin escribir nada
 //   node scripts/cargar-textos.mjs             → respalda en respaldos/ y escribe
@@ -140,6 +140,8 @@ const nuevos = [];
   poner('paginaInicio', 'fraseQuienesSomos', textoLargo(fila(quienes, 'Frase grande')));
   poner('paginaInicio', 'anioInicio', Number(fila(quienes, 'Dato «Desde»')));
   poner('paginaInicio', 'territorio', texto(fila(quienes, 'Dato «Territorio»')));
+  // Bloque 9: texto propio de «Tu donativo en territorio» (con su marca por confirmar).
+  poner('paginaInicio', 'textoDonativo', bloqueLocal('inicio.donativo', [fila(seccion('Tu donativo en territorio'), 'Texto')]));
 }
 
 // Página Nosotras.
@@ -305,6 +307,7 @@ proyecto({
 {
   const dona = seccion('12. Dona');
   const sub = (t) => seccion(t, dona.inicio);
+  poner('paginaDona', 'subtituloPortada', textoLargo(fila(sub('Portada'), 'Subtítulo de portada')));
   poner('paginaDona', 'porQueDonar', bloqueLocal('dona.porQue', parrafos(sub('Por qué donar'))));
   const usos = sub('En qué usamos tu donativo')
     .filter((l) => l.startsWith('|') && !/^\| (Título|---)/.test(l))
@@ -332,6 +335,43 @@ proyecto({
   // La marca para Laura ya se resolvió: la analítica de Vercel no usa cookies ni guarda datos personales.
   const avisoFinal = aviso.map((p) => p.replace(/\s*\[Por confirmar con Laura:[^\]]*\]/, ''));
   poner('ajustesSitio', 'avisoPrivacidad', bloqueLocal('aviso', avisoFinal));
+}
+
+// Página 404: frase bajo el título (Bloque 9).
+poner('textosSitio', 'noEncontrada.frase.es', fila(seccion('Página no encontrada (404)'), 'Frase (si el campo existe)'));
+
+// Página Observatorio (Bloque 9). El contacto de Daniela no se carga todavía.
+{
+  const obs = seccion('11. Observatorio');
+  const sub = (t) => seccion(t, obs.inicio);
+  const titulo = (sec) => lineas[sec.inicio].replace(/^#+ /, '').replace(/\s*\(.*\)$/, '');
+  const queSera = sub('¿Qué será el Observatorio?');
+  const medimos = sub('Lo que medimos');
+  const calculo = sub('Cómo se calcula');
+  const viene = sub('Qué viene');
+  nuevos.push({ _id: 'paginaObservatorio', _type: 'paginaObservatorio' });
+  poner('paginaObservatorio', 'queSera', bloqueLocal('observatorio.queSera', parrafos(queSera)));
+  const variables = listaNumerada(medimos).map((l) => {
+    const [, tit, txt] = l.match(/^\*\*(.+?)\.?\*\* (.+)$/);
+    return { _type: 'variable', _key: clave('variable', tit), titulo: texto(tit), texto: textoLargo(txt) };
+  });
+  poner('paginaObservatorio', 'variables', variables);
+  poner('paginaObservatorio', 'comoSeCalcula', bloqueLocal('observatorio.calculo', parrafos(calculo)));
+  // «Avanzado, de 7 a 10 (verde) · …»: nivel, rango y color. El texto de cada nivel no viene en el documento.
+  const semaforo = etiqueta(calculo, 'Semáforo')
+    .replace(/\.$/, '')
+    .split(' · ')
+    .map((n) => {
+      const [, nivel, rango, color] = n.match(/^(.+?), (.+) \((verde|amarillo|rojo|gris)\)$/);
+      return { _type: 'nivel', _key: clave('nivel', nivel), nivel: texto(nivel), rango: texto(rango), color };
+    });
+  poner('paginaObservatorio', 'semaforo', semaforo);
+  poner('paginaObservatorio', 'queViene', bloqueLocal('observatorio.queViene', parrafos(viene)));
+  const T = (k, v) => poner('textosSitio', `observatorio.${k}.es`, v);
+  T('loQueMedimos', titulo(medimos));
+  T('comoSeCalcula', titulo(calculo));
+  T('semaforo', 'Semáforo');
+  T('queViene', titulo(viene));
 }
 
 // ── Comparar y escribir ──────────────────────────────────────────────────
@@ -413,7 +453,7 @@ if (simular || (porDoc.size === 0 && crear.length === 0)) {
 }
 
 mkdirSync('respaldos', { recursive: true });
-const respaldo = `respaldos/bloque-8-${new Date().toISOString().replace(/[:.]/g, '-')}.json`;
+const respaldo = `respaldos/carga-textos-${new Date().toISOString().replace(/[:.]/g, '-')}.json`;
 writeFileSync(respaldo, JSON.stringify(Object.values(docs), null, 1));
 console.log(`\nRespaldo: ${respaldo}`);
 
