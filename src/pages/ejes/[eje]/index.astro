@@ -191,7 +191,7 @@ const frase = eje.fraseDestacada?.texto ? eje.fraseDestacada : undefined;
   <LlamadoDona
     id="apoya-eje"
     titulo={rellenar(t.donaTitulo, { eje: eje.nombre })}
-    texto={t.donaTexto}
+    texto={eje.textoApoya ?? t.donaTexto}
   />
 
   <OtrosEjes ejes={ejes} actual={eje.slug} />

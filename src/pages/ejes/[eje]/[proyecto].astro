@@ -105,6 +105,7 @@ const desdeProyecto = [
       />
       <div class="chips">
         <ChipEje eje={p.eje} prefijo="Eje · " negro />
+        {p.otrosEjes.map((e) => <ChipEje eje={e} prefijo="Eje · " negro />)}
         <ChipEstado estado={p.estado} />
       </div>
       <h1 id="proyecto-titulo">{p.nombre}</h1>

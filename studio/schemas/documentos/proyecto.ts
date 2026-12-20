@@ -36,8 +36,21 @@ export const proyecto = defineType({
       type: 'reference',
       group: 'general',
       to: [{ type: 'eje' }],
-      description: 'El eje de trabajo al que pertenece. De él toma su color.',
+      description: 'El eje principal: de él toma su color y su dirección (afrocaracolas.org/ejes/…/proyecto).',
       validation: (r) => r.required().error('Elige el eje del proyecto.'),
+    }),
+    defineField({
+      name: 'otrosEjes',
+      title: 'Otros ejes',
+      type: 'array',
+      group: 'general',
+      of: [defineArrayMember({ type: 'reference', to: [{ type: 'eje' }] })],
+      description: 'Opcional. Si el proyecto también pertenece a otros ejes: aparece en sus páginas y en su ficha.',
+      validation: (r) =>
+        r.unique().custom((lista: { _ref: string }[] | undefined, ctx) => {
+          const principal = (ctx.document?.eje as { _ref?: string } | undefined)?._ref;
+          return lista?.some((e) => e._ref === principal) ? 'El eje principal no va aquí.' : true;
+        }),
     }),
     defineField({
       name: 'estado',

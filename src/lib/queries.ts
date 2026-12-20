@@ -43,6 +43,8 @@ export interface Eje extends EjeResumen {
   descripcion?: Bloques;
   /** Frase de la colectiva para «Por qué este eje». */
   fraseDestacada?: { texto?: string; fuente?: string };
+  /** Texto propio del llamado «Apoya este eje»; si falta, se usa el de Textos del sitio. */
+  textoApoya?: string;
   galeria: Imagen[];
   /** Momentos de la línea del tiempo de este eje, del más antiguo al más reciente. */
   momentos: NotaResumen[];
@@ -70,6 +72,8 @@ export interface ProyectoResumen {
   resumen?: string;
   fotoPrincipal?: Imagen;
   eje: EjeRef;
+  /** Ejes además del principal (el principal da la URL y el color). */
+  otrosEjes: EjeRef[];
   /** Si tiene al menos un PDF para descargar. */
   tieneDescargables: boolean;
 }
@@ -265,6 +269,7 @@ const proyectoResumen = `{
   "resumen": ${l('resumen')},
   "fotoPrincipal": ${imagen('fotoPrincipal')},
   ${ejeRef},
+  "otrosEjes": coalesce(otrosEjes[defined(@->slug.current)]->{ "slug": slug.current, "nombre": ${l('nombre')} }, []),
   "tieneDescargables": count(descargables[defined(archivo.asset)]) > 0
 }`;
 
@@ -319,7 +324,7 @@ const ejeResumen = `
   "nombreCompleto": ${l('nombreCompleto')},
   "descripcionCorta": ${l('descripcionCorta')},
   "fotoPrincipal": ${imagen('fotoPrincipal')},
-  "proyectos": *[_type == "proyecto" && eje._ref == ^._id] | order(nombre.es asc) ${proyectoResumen}
+  "proyectos": *[_type == "proyecto" && (eje._ref == ^._id || ^._id in otrosEjes[]._ref)] | order(nombre.es asc) ${proyectoResumen}
 `;
 
 // Archivo para descargar: título, URL, tamaño y extensión.
@@ -404,6 +409,7 @@ export function getEje(slug: string, lang: Lang = 'es') {
     `*[_type == "eje" && slug.current == $slug][0]{
       ${ejeResumen},
       "descripcion": ${l('descripcion')},
+      "textoApoya": ${l('textoApoya')},
       "fraseDestacada": select(defined(fraseDestacada.texto.es) => fraseDestacada{ "texto": ${l('texto')}, "fuente": ${l('fuente')} }),
       ${galeria},
       "momentos": *[_type == "nota" && enLineaDelTiempo == true && ^._id in ejes[]._ref && defined(${fechaNota})] | ${ordenAsc} ${notaResumen},
@@ -453,6 +459,7 @@ export function getProyecto(ejeSlug: string, slug: string, lang: Lang = 'es') {
       "descargables": coalesce(descargables[defined(archivo.asset)]${descargable}, []),
       "destacado": coalesce(destacado, false),
       ${ejeRef},
+      "otrosEjes": coalesce(otrosEjes[defined(@->slug.current)]->{ "slug": slug.current, "nombre": ${l('nombre')} }, []),
       "notas": *[_type == "nota" && proyecto._ref == ^._id] | ${ordenDesc} ${notaResumen},
       "publicaciones": *[${publicacionVisible} && proyecto._ref == ^._id] | order(fecha desc) ${publicacion}
     }`,

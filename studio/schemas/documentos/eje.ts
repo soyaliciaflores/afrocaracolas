@@ -90,6 +90,12 @@ export const eje = defineType({
       ],
     }),
     defineField({
+      name: 'textoApoya',
+      title: 'Texto de «Apoya este eje»',
+      type: 'textoLargoLocal',
+      description: 'Opcional. Una frase para el llamado a donar de la página del eje. Si está vacío, el sitio usa el texto general de Textos del sitio.',
+    }),
+    defineField({
       name: 'fotoPrincipal',
       title: 'Foto principal',
       type: 'imagen',
