@@ -94,6 +94,7 @@ md += `## Por confirmar que no se ve en el sitio\n\nEstos datos también están 
 md += [
   'Proyectos: fecha de inicio («Desde») y «Con quién» de Jurismemoria; lugar, fechas y aliadas de Agenda Política, Cartilla, Afroemprendimiento e investigación de salud (Otis).',
   'IACA: «Con quién» (lo llena Alicia cuando el equipo confirme).',
+  'Granja acuícola de tilapia: comunidad y municipio (solo si la integrante lo autoriza), desde cuándo, cuántas mujeres participan y cifras de producción. Fotos: las sube Alicia en el Studio.',
   'Observatorio: si se publica el contacto de Daniela (campo «Contacto», opcional) y, si el equipo quiere, un texto corto para cada nivel del semáforo.',
   'Incidencia: lugar, país, fecha y documento de la participación ante el Grupo de Trabajo de Expertos de la ONU, y las participaciones en el Foro Permanente.',
   'Campaña «Las mujeres afromexicanas somos»: lugar, con quién, hashtag, y nombre o descripción de cada retrato.',

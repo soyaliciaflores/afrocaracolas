@@ -2,7 +2,7 @@
 
 Generado el 20 de diciembre de 2026 con `node scripts/pendientes-gema.mjs` a partir del contenido publicado en Sanity.
 
-Son las **18 marcas** «[Por confirmar…]» que hoy se ven en el sitio. Cada una dice qué falta y dónde se edita en el Studio (https://afrocaracolas.sanity.studio). Cuando Gema responda, se reemplaza la marca por el texto y se publica.
+Son las **19 marcas** «[Por confirmar…]» que hoy se ven en el sitio. Cada una dice qué falta y dónde se edita en el Studio (https://afrocaracolas.sanity.studio). Cuando Gema responda, se reemplaza la marca por el texto y se publica.
 
 ## Contacto y aviso de privacidad
 
@@ -75,6 +75,12 @@ Son las **18 marcas** «[Por confirmar…]» que hoy se ven en el sitio. Cada un
 | [Por confirmar con Gema: qué contiene, si ya está publicada y si se puede descargar] | Proyectos → Cartilla de derechos de las mujeres afromexicanas → Por qué lo hacemos |
 | [Por confirmar con Gema: qué contiene, si ya está publicada y si se puede descargar] | Proyectos → Cartilla de derechos de las mujeres afromexicanas → Qué hacemos |
 
+## Proyecto Granja acuícola de tilapia [Por confirmar con Gema: nombre oficial del proyecto] (/ejes/granja-acuicola/granja-acuicola-de-tilapia)
+
+| Qué falta | Dónde se edita |
+| --- | --- |
+| [Por confirmar con Gema: nombre oficial del proyecto] | Proyectos → Granja acuícola de tilapia [Por confirmar con Gema: nombre oficial del proyecto] → Nombre |
+
 ## Proyecto Jurismemoria y saberes cimarrones: Diálogo y fortalecimiento político con perspectiva interseccional para pueblos y comunidades afromexicanas de Guerrero (/ejes/autonomia-politica/jurismemoria-y-saberes-cimarrones)
 
 | Qué falta | Dónde se edita |
@@ -93,6 +99,7 @@ Estos datos también están pendientes, pero sus campos son opcionales y quedaro
 
 - Proyectos: fecha de inicio («Desde») y «Con quién» de Jurismemoria; lugar, fechas y aliadas de Agenda Política, Cartilla, Afroemprendimiento e investigación de salud (Otis).
 - IACA: «Con quién» (lo llena Alicia cuando el equipo confirme).
+- Granja acuícola de tilapia: comunidad y municipio (solo si la integrante lo autoriza), desde cuándo, cuántas mujeres participan y cifras de producción. Fotos: las sube Alicia en el Studio.
 - Observatorio: si se publica el contacto de Daniela (campo «Contacto», opcional) y, si el equipo quiere, un texto corto para cada nivel del semáforo.
 - Incidencia: lugar, país, fecha y documento de la participación ante el Grupo de Trabajo de Expertos de la ONU, y las participaciones en el Foro Permanente.
 - Campaña «Las mujeres afromexicanas somos»: lugar, con quién, hashtag, y nombre o descripción de cada retrato.
