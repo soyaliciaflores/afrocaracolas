@@ -1,3 +1,4 @@
+import { campana } from './documentos/campana';
 import { eje } from './documentos/eje';
 import { integrante } from './documentos/integrante';
 import { nota } from './documentos/nota';
@@ -24,6 +25,7 @@ export const schemaTypes = [
   // Documentos
   eje,
   proyecto,
+  campana,
   nota,
   publicacionRedes,
   integrante,

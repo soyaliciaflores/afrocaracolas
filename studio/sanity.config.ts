@@ -24,6 +24,17 @@ export default defineConfig({
         parameters: [{ name: 'ejeId', type: 'string' }],
         value: ({ ejeId }: { ejeId: string }) => ({ eje: { _type: 'reference', _ref: ejeId }, estado: 'activo' }),
       },
+      {
+        id: 'campana-en-eje',
+        title: 'Campaña en este eje',
+        schemaType: 'campana',
+        parameters: [{ name: 'ejeId', type: 'string' }],
+        value: ({ ejeId }: { ejeId: string }) => ({
+          ejes: [{ _type: 'reference', _ref: ejeId, _key: ejeId.slice(-12) }],
+          estado: 'activa',
+          destacada: false,
+        }),
+      },
     ],
   },
   document: {
@@ -33,7 +44,7 @@ export default defineConfig({
         : anteriores,
     newDocumentOptions: (anteriores, { creationContext }) =>
       creationContext.type === 'global'
-        ? anteriores.filter((t) => !SINGLETONS.has(t.templateId) && t.templateId !== 'proyecto-en-eje')
+        ? anteriores.filter((t) => !SINGLETONS.has(t.templateId) && t.templateId !== 'proyecto-en-eje' && t.templateId !== 'campana-en-eje')
         : anteriores,
   },
 });

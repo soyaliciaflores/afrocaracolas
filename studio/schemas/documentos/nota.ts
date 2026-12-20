@@ -2,6 +2,10 @@ import { defineArrayMember, defineField, defineType } from 'sanity';
 
 // Los campos originales (title, slug, publishedAt, excerpt, heroImage, body) conservan su nombre.
 // title, excerpt y body pasaron a dos idiomas con scripts/migracion-cierre-bloque-2.mjs.
+// Los datos de incidencia solo se piden si la nota es una participación.
+const sinIncidencia = ({ document }: { document?: { incidencia?: string } }) =>
+  !document?.incidencia || document.incidencia === 'ninguna';
+
 export const nota = defineType({
   name: 'nota',
   title: 'Nota o momento',
@@ -123,6 +127,74 @@ export const nota = defineType({
           type: 'object',
           name: 'archivoAdjunto',
           title: 'Archivo',
+          fields: [
+            defineField({ name: 'titulo', title: 'Título', type: 'textoLocal', validation: (r) => r.required() }),
+            defineField({
+              name: 'archivo',
+              title: 'Archivo',
+              type: 'file',
+              validation: (r) => r.required().error('Sube el archivo.'),
+            }),
+          ],
+          preview: { select: { title: 'titulo.es' } },
+        }),
+      ],
+    }),
+    defineField({
+      name: 'incidencia',
+      title: 'Incidencia',
+      type: 'string',
+      description: 'Si la nota es una participación en un espacio de incidencia. «Internacional» la muestra en la página Incidencia internacional.',
+      options: {
+        list: [
+          { title: 'Ninguna', value: 'ninguna' },
+          { title: 'Internacional', value: 'internacional' },
+          { title: 'Nacional', value: 'nacional' },
+        ],
+        layout: 'radio',
+        direction: 'horizontal',
+      },
+      initialValue: 'ninguna',
+    }),
+    defineField({
+      name: 'organismo',
+      title: 'Organismo',
+      type: 'textoLocal',
+      description: 'Por ejemplo «ONU». Escríbelo siempre igual: con él se filtran las participaciones.',
+      hidden: sinIncidencia,
+    }),
+    defineField({
+      name: 'foro',
+      title: 'Foro o evento',
+      type: 'textoLocal',
+      description: 'Por ejemplo «Grupo de Trabajo de Expertos sobre los Afrodescendientes».',
+      hidden: sinIncidencia,
+    }),
+    defineField({
+      name: 'lugar',
+      title: 'Lugar',
+      type: 'textoLocal',
+      description: 'Ciudad y país, o «En línea». Por ejemplo «Ginebra, Suiza».',
+      hidden: sinIncidencia,
+    }),
+    defineField({
+      name: 'pais',
+      title: 'País',
+      type: 'textoLocal',
+      description: 'Solo el país, por ejemplo «Suiza». Con él se cuentan los países. Déjalo vacío si fue en línea.',
+      hidden: sinIncidencia,
+    }),
+    defineField({
+      name: 'documentos',
+      title: 'Documentos presentados',
+      type: 'array',
+      description: 'Posicionamientos e informes que presentamos. Salen en la nota y en «Posicionamientos e informes».',
+      hidden: sinIncidencia,
+      of: [
+        defineArrayMember({
+          type: 'object',
+          name: 'documento',
+          title: 'Documento',
           fields: [
             defineField({ name: 'titulo', title: 'Título', type: 'textoLocal', validation: (r) => r.required() }),
             defineField({

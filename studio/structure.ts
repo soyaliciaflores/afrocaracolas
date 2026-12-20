@@ -53,6 +53,34 @@ export const structure: StructureResolver = (S) =>
                 ),
             ]),
         ),
+      S.listItem()
+        .title('Campañas')
+        .schemaType('campana')
+        .child(
+          S.list()
+            .title('Campañas')
+            .items([
+              S.listItem()
+                .title('Todas las campañas')
+                .schemaType('campana')
+                .child(S.documentTypeList('campana').title('Todas las campañas')),
+              S.listItem()
+                .title('Por eje')
+                .child(
+                  S.documentTypeList('eje')
+                    .title('Campañas por eje')
+                    .defaultOrdering([{ field: 'orden', direction: 'asc' }])
+                    .child((ejeId) =>
+                      S.documentList()
+                        .title('Campañas del eje')
+                        .schemaType('campana')
+                        .filter('_type == "campana" && $ejeId in ejes[]._ref')
+                        .params({ ejeId })
+                        .initialValueTemplates([S.initialValueTemplateItem('campana-en-eje', { ejeId })]),
+                    ),
+                ),
+            ]),
+        ),
       S.documentTypeListItem('nota').title('Notas y momentos'),
       S.documentTypeListItem('publicacionRedes').title('Publicaciones de redes'),
       S.documentTypeListItem('integrante').title('Integrantes'),
