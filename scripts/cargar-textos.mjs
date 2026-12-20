@@ -358,13 +358,21 @@ poner('textosSitio', 'noEncontrada.frase.es', fila(seccion('Página no encontrad
   });
   poner('paginaObservatorio', 'variables', variables);
   poner('paginaObservatorio', 'comoSeCalcula', bloqueLocal('observatorio.calculo', parrafos(calculo)));
-  // «Avanzado, de 7 a 10 (verde) · …»: nivel, rango y color. El texto de cada nivel no viene en el documento.
+  // «Avanzado, de 7 a 10 (verde) · …»: nivel y color salen del documento. Los rangos con «puntos» y el texto
+  // de cada nivel los aprobó Alicia (documento del Proyecto IACA, 20-dic-2026).
+  const APROBADO = {
+    Avanzado: ['7 a 10 puntos', 'La constitución reconoce explícitamente a los pueblos y comunidades afromexicanas y garantiza la mayoría de los derechos evaluados.'],
+    Intermedio: ['4 a 6 puntos', 'Hay reconocimiento, pero varios derechos se garantizan de forma parcial, indirecta o no se garantizan.'],
+    Bajo: ['1 a 3 puntos', 'Menciones aisladas o ambiguas, o derechos que llegan solo por extensión.'],
+    Nulo: ['0 puntos', 'La constitución no nombra a los pueblos y comunidades afromexicanas ni les reconoce derechos por ninguna vía.'],
+  };
   const semaforo = etiqueta(calculo, 'Semáforo')
     .replace(/\.$/, '')
     .split(' · ')
     .map((n) => {
-      const [, nivel, rango, color] = n.match(/^(.+?), (.+) \((verde|amarillo|rojo|gris)\)$/);
-      return { _type: 'nivel', _key: clave('nivel', nivel), nivel: texto(nivel), rango: texto(rango), color };
+      const [, nivel, , color] = n.match(/^(.+?), (.+) \((verde|amarillo|rojo|gris)\)$/);
+      const [rango, txt] = APROBADO[nivel];
+      return { _type: 'nivel', _key: clave('nivel', nivel), nivel: texto(nivel), rango: texto(rango), texto: textoLargo(txt), color };
     });
   poner('paginaObservatorio', 'semaforo', semaforo);
   poner('paginaObservatorio', 'queViene', bloqueLocal('observatorio.queViene', parrafos(viene)));

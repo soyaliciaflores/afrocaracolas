@@ -20,6 +20,13 @@
   --color-magenta: #c2185b; /* EICAfro */
   --color-turquesa: #13a3a0; /* Investigación afrocentrada */
 
+  /* Semáforo del IACA (Observatorio): los mismos colores de sus gráficas, mapa y fichas técnicas.
+     Solo para el semáforo; no son colores de eje. Texto negro en los cuatro (AA: 6.07 a 11.39:1). */
+  --color-iaca-avanzado: #00bf63;
+  --color-iaca-intermedio: #ffbd59;
+  --color-iaca-bajo: #ff5757;
+  --color-iaca-nulo: #9e9e9e;
+
   /* Roles */
   --color-fondo: var(--color-negro);
   --color-texto: var(--color-blanco);

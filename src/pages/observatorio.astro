@@ -18,12 +18,12 @@ const semaforo = obs?.semaforo ?? [];
 const hayCalculo = Boolean(obs?.comoSeCalcula?.length || semaforo.length);
 const hayQueViene = Boolean(obs?.queViene?.length || obs?.contacto);
 
-// El color de cada nivel está fijo aquí; en el Studio solo se elige cuál le toca. Todos llevan texto negro (AA).
+// Colores del IACA (tokens.css); en el Studio solo se elige cuál le toca a cada nivel. Todos llevan texto negro (AA).
 const COLOR: Record<ColorSemaforo, string> = {
-  verde: 'var(--color-verde)',
-  amarillo: 'var(--color-mango)',
-  rojo: 'var(--color-coral)',
-  gris: 'var(--color-gris-texto)',
+  verde: 'var(--color-iaca-avanzado)',
+  amarillo: 'var(--color-iaca-intermedio)',
+  rojo: 'var(--color-iaca-bajo)',
+  gris: 'var(--color-iaca-nulo)',
 };
 ---
 
