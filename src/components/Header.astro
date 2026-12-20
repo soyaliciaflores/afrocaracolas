@@ -97,7 +97,7 @@ function estado(href: string) {
     }
   });
   // Si la pantalla crece y el menú deja de ser colapsable, se cierra para no atrapar el foco.
-  window.matchMedia('(min-width: 1081px)').addEventListener('change', (e) => {
+  window.matchMedia('(min-width: 1201px)').addEventListener('change', (e) => {
     if (e.matches) poner(false);
   });
 </script>
@@ -192,7 +192,7 @@ function estado(href: string) {
   }
 
   /* Menú colapsable: solo con JavaScript; sin JS el menú se acomoda en varias líneas. */
-  @media (max-width: 1080px) {
+  @media (max-width: 1200px) {
     :global(.js) .menu-boton {
       display: inline-flex;
     }
