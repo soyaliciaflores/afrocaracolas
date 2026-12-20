@@ -356,7 +356,7 @@ const contenidoVisible = (v) => {
   if (v._type === 'slug' || 'current' in v) return v.current;
   if (Array.isArray(v.es)) return v.es.map((b) => [b.style, b.listItem ?? '', (b.children ?? []).map((c) => c.text + (c.marks?.length ? '*' : '')).join('')].join('|')).join('\n');
   if ('es' in v) return v.es ?? '';
-  return Object.entries(v).filter(([k]) => !k.startsWith('_')).map(([k, x]) => k + '=' + contenidoVisible(x)).join(';');
+  return Object.entries(v).filter(([k]) => !k.startsWith('_')).sort(([a], [b]) => a.localeCompare(b)).map(([k, x]) => k + '=' + contenidoVisible(x)).join(';');
 };
 const igual = (actual, nuevo) => actual != null && contenidoVisible(actual) === contenidoVisible(nuevo);
 
