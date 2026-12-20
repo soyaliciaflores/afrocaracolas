@@ -13,6 +13,8 @@ export const imagen = defineType({
       type: 'textoLocal',
       description:
         'Describe lo que se ve en la foto, para personas que usan lector de pantalla: quiénes o qué aparece y qué pasa.',
+      // Aparece cuando ya hay una imagen subida, para que el formulario vacío sea corto.
+      hidden: ({ parent }) => !parent?.asset,
       validation: (r) => r.required().error('Agrega el texto alternativo de la imagen.'),
     }),
     defineField({
@@ -20,6 +22,7 @@ export const imagen = defineType({
       title: 'Pie de foto',
       type: 'textoLocal',
       description: 'Opcional. Texto que aparece debajo de la foto.',
+      hidden: ({ parent }) => !parent?.asset,
     }),
   ],
 });

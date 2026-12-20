@@ -1,5 +1,6 @@
 import { defineArrayMember, defineField, defineType } from 'sanity';
 import { maxCaracteres } from '../objetos/localizados';
+import { SubirVariasFotos } from '../../components/SubirVariasFotos';
 
 // Redes que se pueden enlazar desde una campaña («Comparte la campaña»).
 export const REDES_CAMPANA = [
@@ -19,7 +20,7 @@ export const campana = defineType({
   groups: [
     { name: 'general', title: 'General', default: true },
     { name: 'contenido', title: 'Contenido' },
-    { name: 'fotos', title: 'Imagen y piezas' },
+    { name: 'fotos', title: 'Fotos' },
     { name: 'extras', title: 'Cifras, descargas y enlaces' },
   ],
   fields: [
@@ -94,6 +95,25 @@ export const campana = defineType({
       initialValue: false,
     }),
     defineField({
+      name: 'imagenPrincipal',
+      title: 'Imagen principal',
+      type: 'imagen',
+      group: ['general', 'fotos'],
+      description: 'La foto de portada. Sale en la portada de la campaña, en las tarjetas y al compartir en redes.',
+    }),
+    defineField({
+      // El nombre interno sigue siendo «piezas» para no mover datos; en el Studio se ve como fotos.
+      name: 'piezas',
+      title: 'Fotos y piezas de la campaña',
+      type: 'array',
+      group: ['general', 'fotos'],
+      description:
+        "Sube aquí todas las fotos de la campaña (actividades, carteles, infografías). Puedes seleccionar varias a la vez. La foto de portada va en 'Imagen principal'.",
+      of: [defineArrayMember({ type: 'imagen' })],
+      options: { layout: 'grid' },
+      components: { input: SubirVariasFotos },
+    }),
+    defineField({
       name: 'resumen',
       title: 'Resumen',
       type: 'textoLargoLocal',
@@ -135,22 +155,6 @@ export const campana = defineType({
           if (/\s/.test(valor)) return 'Un hashtag no lleva espacios.';
           return true;
         }),
-    }),
-    defineField({
-      name: 'imagenPrincipal',
-      title: 'Imagen principal',
-      type: 'imagen',
-      group: 'fotos',
-      description: 'Sale en la portada de la campaña, en las tarjetas y al compartir en redes.',
-    }),
-    defineField({
-      name: 'piezas',
-      title: 'Piezas',
-      type: 'array',
-      group: 'fotos',
-      description: 'Carteles, fotos y materiales de la campaña. Arrástralos para cambiar el orden.',
-      of: [defineArrayMember({ type: 'imagen' })],
-      options: { layout: 'grid' },
     }),
     defineField({
       name: 'cifras',
