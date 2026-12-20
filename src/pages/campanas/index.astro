@@ -66,9 +66,9 @@ const descripcion = t.intro.startsWith('[') ? undefined : t.intro;
               </div>
             )}
             <ul class="cuadricula">
-              {campanas.map((c) => (
+              {campanas.map((c, i) => (
                 <li data-ejes={c.ejes.map((e) => e.slug).join(' ')}>
-                  <TarjetaCampana campana={c} nivel="h2" />
+                  <TarjetaCampana campana={c} nivel="h2" prioridad={i === 0} />
                 </li>
               ))}
             </ul>

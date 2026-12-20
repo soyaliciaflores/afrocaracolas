@@ -13,8 +13,10 @@ interface Props {
   variante?: 'clara' | 'oscura';
   /** Nivel del título según la página. */
   nivel?: 'h2' | 'h3';
+  /** Para la primera tarjeta en el primer pantallazo: la imagen carga de inmediato. */
+  prioridad?: boolean;
 }
-const { campana: c, variante = 'clara', nivel = 'h3' } = Astro.props;
+const { campana: c, variante = 'clara', nivel = 'h3', prioridad = false } = Astro.props;
 const t = (await getTextos()).campanas;
 const { color } = colorCampana(c);
 const Titulo = nivel;
@@ -27,7 +29,7 @@ const detalle = variante === 'clara' ? [c.estado === 'activa' ? t.activa : t.con
   <div class="foto">
     {
       c.imagen ? (
-        <ImagenSanity imagen={c.imagen} proporcion={4 / 3} sizes="(min-width: 1240px) 380px, (min-width: 720px) 45vw, 86vw" anchos={[360, 560, 760, 960]} />
+        <ImagenSanity imagen={c.imagen} proporcion={4 / 3} sizes="(min-width: 1240px) 380px, (min-width: 720px) 45vw, 86vw" anchos={[360, 560, 760, 960]} prioridad={prioridad} />
       ) : (
         <Marcador
           texto="Imagen de la campaña: súbela en el Studio"
