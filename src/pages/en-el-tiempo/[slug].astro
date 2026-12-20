@@ -50,11 +50,17 @@ const vecinos = [
   siguiente && { nota: siguiente, etiqueta: t.siguiente, clase: 'siguiente' },
 ].filter((v): v is { nota: NotaResumen; etiqueta: string; clase: string } => Boolean(v));
 
+// Participación de incidencia: organismo, foro y lugar van bajo la fecha.
+const incidencia =
+  n.incidencia !== 'ninguna' ? [n.organismo, n.foro, n.lugar || n.pais].filter(Boolean).join(' · ') : '';
+// Archivos para descargar: primero los documentos presentados (incidencia), luego los demás.
+const archivos = [...(n.incidencia !== 'ninguna' ? n.documentos : []), ...n.archivos];
+
 // La foto y el contenido son opcionales: si faltan, no se muestran.
 const cuerpo = n.cuerpo?.length ? n.cuerpo : undefined;
 
 // Después de la portada (negro), las secciones visibles alternan negro secundario y negro.
-const visibles = [...(cuerpo ? ['contenido'] : []), ...(n.archivos.length ? ['archivos'] : []), ...(n.proyectoTarjeta || n.ejes.length ? ['relacionado'] : []), ...(vecinos.length ? ['vecinos'] : [])];
+const visibles = [...(cuerpo ? ['contenido'] : []), ...(archivos.length ? ['archivos'] : []), ...(n.proyectoTarjeta || n.ejes.length ? ['relacionado'] : []), ...(vecinos.length ? ['vecinos'] : [])];
 const fondo = (s: string) => (visibles.indexOf(s) % 2 === 0 ? 'var(--color-negro-2)' : 'var(--color-negro)');
 ---
 
@@ -87,6 +93,7 @@ const fondo = (s: string) => (visibles.indexOf(s) % 2 === 0 ? 'var(--color-negro
               </p>
             )
           }
+          {incidencia && <p class="incidencia">{incidencia}</p>}
           <h1 id="nota-titulo">{n.titulo}</h1>
           {n.resumen ? <p class="resumen">{n.resumen}</p> : <Marcador texto="Resumen de la nota: cárgalo en el Studio" />}
         </div>
@@ -111,7 +118,7 @@ const fondo = (s: string) => (visibles.indexOf(s) % 2 === 0 ? 'var(--color-negro
     )
   }
 
-  <ListaDescargables archivos={n.archivos} titulo={t.archivos} fondo={fondo('archivos')} />
+  <ListaDescargables archivos={archivos} titulo={t.archivos} fondo={fondo('archivos')} />
 
   {
     (n.proyectoTarjeta || n.ejes.length > 0) && (
@@ -221,6 +228,11 @@ const fondo = (s: string) => (visibles.indexOf(s) % 2 === 0 ? 'var(--color-negro
   }
   .fecha {
     color: var(--color-mango);
+  }
+  .incidencia {
+    margin-top: calc(-1 * var(--space-2));
+    font-weight: 700;
+    color: var(--color-gris-texto);
   }
   h1 {
     font-size: clamp(34px, 5.5vw, 58px);
