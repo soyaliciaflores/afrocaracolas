@@ -15,7 +15,7 @@ const redes = [
 ].filter((r): r is { nombre: string; url: string } => Boolean(r.url));
 
 const year = new Date().getFullYear();
-const enlaces = [...NAV_LINKS.filter((l) => l.href !== '/' && l.href !== '/contacto'), DONA_LINK];
+const enlaces = [...NAV_LINKS, DONA_LINK];
 ---
 
 <footer class="site-footer">

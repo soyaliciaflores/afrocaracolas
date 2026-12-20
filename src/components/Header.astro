@@ -15,7 +15,7 @@ function estado(href: string) {
 
 <header class="site-header">
   <div class="barra contenedor">
-    <a class="marca" href="/">
+    <a class="marca" href="/" aria-current={path === '/' ? 'page' : undefined}>
       <Image src={logo} alt="" width={56} height={56} densities={[1, 2]} loading="eager" />
       <span>{SITE_TITLE}</span>
     </a>
