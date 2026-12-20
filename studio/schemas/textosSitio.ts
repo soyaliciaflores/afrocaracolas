@@ -5,11 +5,11 @@ import catalogo from './textosSitio.json';
 // La lista sale de textosSitio.json, el mismo archivo que usan el sitio y el script de carga.
 // Cada página es una pestaña y un objeto con un campo textoLocal por texto.
 
-type Catalogo = Record<string, { titulo: string; textos: Record<string, { titulo: string; donde: string; es: string }> }>;
+type Catalogo = Record<string, { titulo: string; textos: Record<string, { titulo: string; donde: string; es: string; marcador?: string }> }>;
 const paginas = catalogo as Catalogo;
 
 const MARCAS =
-  'Las palabras entre llaves, como {eje}, {numero}, {total} o {red}, el sitio las cambia por el dato que corresponde: déjalas tal cual.';
+  'Las palabras entre llaves, como {eje}, {numero} o {red}, el sitio las cambia por el dato que corresponde: déjalas tal cual.';
 
 export const textosSitio = defineType({
   name: 'textosSitio',
@@ -29,7 +29,13 @@ export const textosSitio = defineType({
           name: campo,
           title: texto.titulo,
           type: 'textoLocal',
-          description: /\{\w+\}/.test(texto.es) ? `${texto.donde} No borres lo que va entre llaves.` : texto.donde,
+          description: [
+            texto.donde,
+            /\{\w+\}/.test(texto.es) ? 'No borres lo que va entre llaves.' : '',
+            texto.marcador ? `Todavía vacío: mientras tanto el sitio muestra «[${texto.marcador}]».` : '',
+          ]
+            .filter(Boolean)
+            .join(' '),
         }),
       ),
     }),

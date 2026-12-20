@@ -268,7 +268,10 @@ const textosSitio = {
   base: Object.fromEntries(Object.keys(catalogoTextos).map((pagina) => [pagina, {}])),
   campos: Object.fromEntries(
     Object.entries(catalogoTextos).flatMap(([pagina, { textos }]) =>
-      Object.entries(textos).map(([campo, { es }]) => [`${pagina}.${campo}`, local(es)]),
+      // Los textos vacíos (con marcador) los escribe la colectiva en el Studio: no se cargan.
+      Object.entries(textos)
+        .filter(([, { es }]) => es)
+        .map(([campo, { es }]) => [`${pagina}.${campo}`, local(es)]),
     ),
   ),
 };

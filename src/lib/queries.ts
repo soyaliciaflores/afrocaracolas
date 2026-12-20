@@ -47,6 +47,7 @@ export interface Eje extends EjeResumen {
   /** Momentos de la línea del tiempo de este eje, del más antiguo al más reciente. */
   momentos: NotaResumen[];
   publicaciones: PublicacionRedes[];
+  campanas: CampanaResumen[];
 }
 
 export interface EjeRef {
@@ -114,12 +115,52 @@ export interface Descargable {
   formato?: string;
 }
 
-export interface Nota extends NotaResumen {
+/** Datos de una participación en un espacio de incidencia (notas con incidencia ≠ ninguna). */
+export interface DatosIncidencia {
+  incidencia: 'ninguna' | 'internacional' | 'nacional';
+  organismo?: string;
+  foro?: string;
+  lugar?: string;
+  pais?: string;
+  documentos: Descargable[];
+}
+
+/** Una participación de incidencia internacional (/incidencia-internacional). */
+export type Participacion = NotaResumen & DatosIncidencia;
+
+export interface Nota extends NotaResumen, DatosIncidencia {
   /** Contenido con párrafos, subtítulos y fotos (bloques `imagen` ya resueltos). */
   cuerpo?: Bloques;
   archivos: Descargable[];
   /** El proyecto completo, para mostrar su tarjeta. */
   proyectoTarjeta?: ProyectoResumen;
+}
+
+export interface CampanaResumen {
+  _id: string;
+  slug: string;
+  nombre: string;
+  estado: 'activa' | 'concluida';
+  /** AAAA-MM-DD */
+  fechaInicio?: string;
+  fechaFin?: string;
+  resumen?: string;
+  imagen?: Imagen;
+  /** Ejes de la campaña; el primero da el color. */
+  ejes: EjeRef[];
+  destacada: boolean;
+}
+
+export interface Campana extends CampanaResumen {
+  descripcion?: Bloques;
+  lugar?: string;
+  conQuien?: string;
+  /** Sin el signo #. */
+  hashtag?: string;
+  piezas: Imagen[];
+  cifras: { valor: string; etiqueta: string }[];
+  descargables: Descargable[];
+  enlaces: { red: string; url: string }[];
 }
 
 export interface PublicacionRedes {
@@ -297,6 +338,31 @@ const contenido = (campo: string) => `coalesce(${campo}[$lang], ${campo}.es)[]{
   }
 }`;
 
+// Campaña en tarjetas: nombre, estado, fechas, resumen, imagen y ejes.
+const campanaCampos = `
+  _id,
+  "slug": slug.current,
+  "nombre": ${l('nombre')},
+  "estado": coalesce(estado, "activa"),
+  fechaInicio,
+  fechaFin,
+  "resumen": ${l('resumen')},
+  "imagen": select(defined(imagenPrincipal.asset) => ${imagen('imagenPrincipal')}),
+  ${ejesRef},
+  "destacada": coalesce(destacada, false)
+`;
+const campanaResumen = `{${campanaCampos}}`;
+
+// Datos de incidencia de una nota.
+const incidenciaCampos = `
+  "incidencia": coalesce(incidencia, "ninguna"),
+  "organismo": ${l('organismo')},
+  "foro": ${l('foro')},
+  "lugar": ${l('lugar')},
+  "pais": ${l('pais')},
+  "documentos": coalesce(documentos[defined(archivo.asset)]${descargable}, [])
+`;
+
 // ── Consultas ─────────────────────────────────────────────────────────────
 
 function fetch<T>(query: string, params: Record<string, unknown> = {}): Promise<T> {
@@ -341,7 +407,8 @@ export function getEje(slug: string, lang: Lang = 'es') {
       "fraseDestacada": select(defined(fraseDestacada.texto.es) => fraseDestacada{ "texto": ${l('texto')}, "fuente": ${l('fuente')} }),
       ${galeria},
       "momentos": *[_type == "nota" && enLineaDelTiempo == true && ^._id in ejes[]._ref && defined(${fechaNota})] | ${ordenAsc} ${notaResumen},
-      "publicaciones": *[${publicacionVisible} && ^._id in ejes[]._ref] | order(fecha desc)[0...8] ${publicacion}
+      "publicaciones": *[${publicacionVisible} && ^._id in ejes[]._ref] | order(fecha desc)[0...8] ${publicacion},
+      "campanas": *[_type == "campana" && defined(slug.current) && ^._id in ejes[]._ref] | order(fechaInicio desc) ${campanaResumen}
     }`,
     { slug, lang },
   );
@@ -412,6 +479,7 @@ export function getNota(slug: string, lang: Lang = 'es') {
     `*[_type == "nota" && slug.current == $slug][0]{
       ${notaCampos},
       "cuerpo": ${contenido('body')},
+      ${incidenciaCampos},
       "archivos": coalesce(archivos[defined(archivo.asset)]${descargable}, []),
       "proyectoTarjeta": select(defined(proyecto->eje->slug.current) => proyecto->${proyectoResumen})
     }`,
@@ -509,6 +577,40 @@ export function getPaginaDona(lang: Lang = 'es') {
   );
 }
 
+/** Todas las campañas, de la más reciente a la más antigua (el orden de cada página se arma en lib/campanas). */
+export function getCampanas(lang: Lang = 'es') {
+  return fetch<CampanaResumen[]>(`*[_type == "campana" && defined(slug.current)] | order(fechaInicio desc) ${campanaResumen}`, { lang });
+}
+
+/** Una campaña completa (/campanas/[slug]). */
+export function getCampana(slug: string, lang: Lang = 'es') {
+  return fetch<Campana | null>(
+    `*[_type == "campana" && slug.current == $slug][0]{
+      ${campanaCampos},
+      "descripcion": ${l('descripcion')},
+      "lugar": ${l('lugar')},
+      "conQuien": ${l('conQuien')},
+      hashtag,
+      "piezas": coalesce(piezas[defined(asset)]${imagen('')}, []),
+      "cifras": coalesce(cifras[]{ valor, "etiqueta": ${l('etiqueta')} }, []),
+      "descargables": coalesce(descargables[defined(archivo.asset)]${descargable}, []),
+      "enlaces": coalesce(enlaces[defined(url)]{ red, url }, [])
+    }`,
+    { slug, lang },
+  );
+}
+
+/** Participaciones de incidencia internacional, de la más reciente a la más antigua. */
+export function getParticipaciones(lang: Lang = 'es') {
+  return fetch<Participacion[]>(
+    `*[_type == "nota" && incidencia == "internacional" && defined(slug.current) && defined(${fechaNota})] | ${ordenDesc}{
+      ${notaCampos},
+      ${incidenciaCampos}
+    }`,
+    { lang },
+  );
+}
+
 // ── Textos del sitio ──────────────────────────────────────────────────────
 // Títulos, botones y avisos fijos (documento «Textos del sitio»). La lista de campos es
 // studio/schemas/textosSitio.json; si un texto falta en Sanity, se ve un marcador.
@@ -527,14 +629,16 @@ export function getTextos(lang: Lang = 'es') {
 async function consultarTextos(lang: Lang): Promise<TextosSitio> {
   type Local = { es?: string; en?: string };
   const doc = await fetch<Record<string, Record<string, Local | undefined> | undefined> | null>(`*[_id == "textosSitio"][0]`);
-  const paginas = catalogoTextos as Record<string, { titulo: string; textos: Record<string, { titulo: string }> }>;
+  const paginas = catalogoTextos as Record<string, { titulo: string; textos: Record<string, { titulo: string; marcador?: string }> }>;
   return Object.fromEntries(
     Object.entries(paginas).map(([pagina, { titulo, textos }]) => [
       pagina,
       Object.fromEntries(
         Object.entries(textos).map(([campo, texto]) => {
           const valor = doc?.[pagina]?.[campo];
-          return [campo, valor?.[lang] || valor?.es || `[Texto pendiente: Textos del sitio › ${titulo} › ${texto.titulo}]`];
+          // Sin texto: el marcador del catálogo (lo escribe la colectiva) o un aviso de que falta.
+          const pendiente = texto.marcador ?? `Texto pendiente: Textos del sitio › ${titulo} › ${texto.titulo}`;
+          return [campo, valor?.[lang] || valor?.es || `[${pendiente}]`];
         }),
       ),
     ]),

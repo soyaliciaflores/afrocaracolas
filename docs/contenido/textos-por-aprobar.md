@@ -1,21 +1,25 @@
 # Textos fijos por aprobar
 
-Títulos, botones y avisos fijos del sitio (bloques 3, 4, 5 y 6a). Gema los revisa y los cambia ella misma en el Studio:
+Títulos, botones y avisos fijos del sitio. Gema los revisa y los cambia ella misma en el Studio:
 **Textos del sitio** → la pestaña de la página → el campo que dice la columna «Dónde se edita».
 
-No incluye:
-- los marcadores entre corchetes (`[…]`), porque solo avisan qué falta cargar;
-- el menú, el nombre del sitio y los nombres de los ejes, que no se editan aquí;
-- los textos largos de cada página (Nosotras, Dona, ejes, proyectos, notas), que ya están en sus propios documentos del Studio.
+Este archivo se genera con `node scripts/textos-por-aprobar.mjs` a partir de `studio/schemas/textosSitio.json`: no lo edites a mano.
 
-**Marcas entre llaves.** `{eje}` es el nombre del eje, `{numero}` y `{total}` son números y `{red}` es Instagram, Facebook o TikTok. El sitio las cambia por el dato que corresponde: hay que dejarlas tal cual.
+No incluye:
+- los marcadores de contenido que falta cargar en otros documentos (fotos, descripciones…);
+- el menú, el nombre del sitio y los nombres de los ejes, que no se editan aquí;
+- los textos largos de cada página (Nosotras, Dona, ejes, proyectos, campañas, notas), que están en sus propios documentos del Studio.
+
+**Textos entre corchetes.** Los que aparecen como `[…]` todavía no existen: los escribe la colectiva. Mientras el campo esté vacío en el Studio, el sitio muestra ese marcador.
+
+**Marcas entre llaves.** `{eje}` es el nombre del eje, `{numero}` y `{total}` son números, `{anio}` un año, `{fecha}` un mes y año, `{hashtag}` el hashtag de la campaña, `{documento}` el título de un documento y `{red}` el nombre de una red. El sitio las cambia por el dato que corresponde: hay que dejarlas tal cual. Si una queda sin cambiar, el sitio no se publica (el build falla) para que no se vea.
 
 **Origen** dice de dónde salió cada texto:
-- **Ref. Inicio / Ref. eje / Ref. proyecto**: de la referencia de diseño aprobada (`docs/diseno/…-referencia.html`).
+- **Ref. Inicio / Ref. eje / Ref. proyecto / Ref. campañas / Ref. campaña / Ref. incidencia**: de la referencia de diseño aprobada (`docs/diseno/…-referencia.html`).
 - **Alicia**: lo pidió Alicia en la instrucción del bloque.
 - **Laura**: lo escribió Laura porque ninguna referencia lo traía.
 
-La lista de campos vive en `studio/schemas/textosSitio.json`: si se agrega un texto, se agrega ahí y se corre `npm run carga-inicial -- --solo=textosSitio`.
+Para agregar un texto: súmalo a `studio/schemas/textosSitio.json`, corre `npm run carga-inicial -- --solo=textosSitio` y este script, y vuelve a desplegar el Studio.
 
 ## Inicio
 
@@ -50,6 +54,10 @@ La lista de campos vive en `studio/schemas/textosSitio.json`: si se agrega un te
 | Tu donativo llega a las comunidades de Afropulco y la Costa Chica. También puedes apoyar con una alianza, en especie o con tu tiempo. | Bajo el título del llamado a donar (Inicio, Ejes de trabajo y notas). | Inicio → Llamado a donar: texto | Ref. Inicio |
 | Dona | Botón negro de todos los llamados a donar. | Inicio → Llamado a donar: botón Dona | Ref. Inicio |
 | Otras formas de apoyar | Botón blanco de todos los llamados a donar; lleva a Contacto. | Inicio → Llamado a donar: botón blanco | Ref. Inicio |
+| Campañas | Sobre el título de la sección Campañas del Inicio. | Inicio → Campañas: etiqueta | Ref. Inicio |
+| Alzamos la voz donde hace falta | Título de la sección Campañas del Inicio. | Inicio → Campañas: título | Ref. Inicio |
+| [Una línea sobre las campañas de la colectiva — la escribe Gema] | Bajo el título de la sección Campañas del Inicio. | Inicio → Campañas: texto | Ref. Inicio |
+| Ver todas | Enlace a la página Campañas, junto a las flechas. | Inicio → Campañas: enlace | Ref. Inicio |
 
 ## Ejes de trabajo
 
@@ -84,6 +92,8 @@ La lista de campos vive en `studio/schemas/textosSitio.json`: si se agrega un te
 | Concluido | Estado de un proyecto concluido (tarjetas y ficha). | Página de eje → Chip «Concluido» | Laura |
 | Descargable | Tarjeta de un proyecto que tiene PDF. | Página de eje → Chip «Descargable» | Ref. eje |
 | Conoce el proyecto | Al pie de cada tarjeta de proyecto. | Página de eje → Tarjeta de proyecto: enlace | Ref. Inicio |
+| Campañas | Sobre el título de las campañas del eje. | Página de eje → Campañas: etiqueta | Laura |
+| Campañas de este eje | Título de las campañas del eje (solo aparece si el eje tiene campañas). | Página de eje → Campañas: título | Alicia |
 
 ## Proyecto
 
@@ -106,6 +116,65 @@ La lista de campos vive en `studio/schemas/textosSitio.json`: si se agrega un te
 | Momento | Chip de un mosaico que es un momento. | Proyecto → Mosaico: «Momento» | Laura (con los nombres del Studio) |
 | Archivo histórico | Chip de un mosaico que es archivo histórico. | Proyecto → Mosaico: «Archivo histórico» | Laura (con los nombres del Studio) |
 | ¿Quieres que este proyecto siga creciendo? | Llamado a donar al final del proyecto. | Proyecto → Llamado a donar: título | Ref. proyecto |
+
+## Campañas
+
+| Texto | Dónde aparece | Dónde se edita | Origen |
+|---|---|---|---|
+| Campañas | Portada mango de Campañas. | Campañas → Título de la página | Ref. campañas |
+| {numero} campañas desde {anio} | Chip de la portada. {numero} es cuántas campañas hay y {anio} el año de la primera. | Campañas → Contador (varias) | Ref. campañas |
+| 1 campaña desde {anio} | Chip de la portada cuando solo hay una campaña. {anio} es su año. | Campañas → Contador (una) | Laura (singular de Ref. campañas) |
+| [Qué son las campañas de Afrocaracolas y por qué las hacemos — lo escribe Gema] | Bajo el título de Campañas. También es la descripción para buscadores. | Campañas → Texto de la portada | Ref. campañas |
+| Todas | Primer botón del filtro por eje. | Campañas → Filtro: «Todas» | Laura |
+| Activa | Chip de una campaña activa (tarjetas y portada). | Campañas → Estado «Activa» | Ref. campañas |
+| Concluida | Chip de una campaña concluida (tarjetas y portada). | Campañas → Estado «Concluida» | Ref. campañas |
+| Ver campaña | Al pie de cada tarjeta de campaña (Campañas, Inicio y página de eje). | Campañas → Tarjeta: enlace | Ref. campañas |
+| Súmate a nuestras campañas | Llamado coral al final de Campañas. | Campañas → Llamado: título | Ref. campañas |
+| [Cómo apoyar: donar, compartir, sumarse como aliada — por aprobar] | Bajo el título del llamado de Campañas. | Campañas → Llamado: texto | Ref. campañas |
+| Dona | Llamados de Campañas e Incidencia internacional. | Campañas → Botón Dona | Ref. campañas |
+| Escríbenos | Llamados de Campañas e Incidencia internacional; lleva a Contacto. | Campañas → Botón Escríbenos | Ref. campañas |
+| Desde {fecha} | Portada y ficha de una campaña sin fecha de cierre. {fecha} es el mes y año de inicio. | Campañas → Fecha sin cierre | Laura |
+| De qué trata | Página de una campaña. | Campañas → Título «De qué trata» | Ref. campaña |
+| Lo que logramos | Sobre las cifras (solo si la campaña tiene cifras). | Campañas → Título «Lo que logramos» | Ref. campaña |
+| Ficha de la campaña | Columna blanca de una campaña. | Campañas → Ficha: título | Ref. campaña |
+| Cuándo | Dato de la ficha. | Campañas → Ficha: «Cuándo» | Ref. campaña |
+| Dónde | Dato de la ficha. | Campañas → Ficha: «Dónde» | Ref. campaña |
+| Con quién | Dato de la ficha. | Campañas → Ficha: «Con quién» | Ref. campaña |
+| Hashtag | Dato de la ficha. | Campañas → Ficha: «Hashtag» | Ref. campaña |
+| Apoya esta campaña | Botón coral de la ficha. | Campañas → Ficha: botón | Ref. campaña |
+| Piezas de la campaña | Sobre el título de las piezas (solo si hay piezas). | Campañas → Piezas: etiqueta | Ref. campaña |
+| Carteles, videos y materiales | Título de las piezas. | Campañas → Piezas: título | Ref. campaña |
+| Descargables | Sobre los archivos de la campaña (solo si hay). | Campañas → Descargables: título | Ref. campaña |
+| Comparte la campaña | Sección para compartir la campaña. | Campañas → Comparte: título | Ref. campaña |
+| Usa {hashtag} y etiqueta a @afrocaracolas. | Bajo el título, solo si la campaña tiene hashtag. {hashtag} se cambia por el hashtag. | Campañas → Comparte: texto | Ref. campaña |
+| Copiar enlace | Botón que copia la dirección de la campaña. | Campañas → Botón copiar | Ref. campaña |
+| Enlace copiado | Aparece unos segundos después de copiar. | Campañas → Aviso al copiar | Alicia |
+| No se pudo copiar. Copia la dirección desde la barra del navegador. | Aparece si el navegador no deja copiar. | Campañas → Aviso si no se pudo copiar | Laura |
+| Ver en {red} | Botones de los enlaces de la campaña. {red} se cambia por el nombre de la red. | Campañas → Botón a la red | Ref. campaña |
+| Otras campañas | Título al final de una campaña. | Campañas → Otras campañas | Ref. campaña |
+
+## Incidencia internacional
+
+| Texto | Dónde aparece | Dónde se edita | Origen |
+|---|---|---|---|
+| Incidencia | Sobre el título. | Incidencia internacional → Chip de la portada | Ref. incidencia |
+| Incidencia internacional | Portada azul. | Incidencia internacional → Título de la página | Ref. incidencia |
+| Participamos en espacios internacionales para visibilizar y denunciar las violaciones de derechos humanos y el racismo que hay en México hacia poblaciones negras. | Bajo el título. También es la descripción para buscadores. | Incidencia internacional → Texto de la portada | Alicia (texto de Gema) |
+| participaciones internacionales | Bajo el número de participaciones internacionales. | Incidencia internacional → Cifra: participaciones (varias) | Alicia (la referencia dice «foros internacionales») |
+| participación internacional | Bajo el número cuando solo hay una. | Incidencia internacional → Cifra: participación (una) | Laura (singular) |
+| países | Bajo el número de países distintos. | Incidencia internacional → Cifra: países (varios) | Ref. incidencia |
+| país | Bajo el número cuando solo hay un país. | Incidencia internacional → Cifra: país (uno) | Laura (singular) |
+| desde | Bajo el año de la primera participación. | Incidencia internacional → Cifra: «desde» | Ref. incidencia |
+| Nuestras participaciones | Sobre el título de la lista. | Incidencia internacional → Participaciones: etiqueta | Ref. incidencia |
+| Donde hemos alzado la voz | Título de la lista de participaciones. | Incidencia internacional → Participaciones: título | Ref. incidencia |
+| Todos | Primer botón del filtro por organismo. | Incidencia internacional → Filtro: «Todos» | Alicia |
+| Leer la nota | En cada participación. | Incidencia internacional → Enlace a la nota | Ref. incidencia |
+| Descargar {documento} | En cada participación con documento. {documento} se cambia por su título. | Incidencia internacional → Enlace al documento | Laura (la referencia dice «Descargar posicionamiento») |
+| Documentos | Sobre el título de los documentos (solo si hay). | Incidencia internacional → Documentos: etiqueta | Ref. incidencia |
+| Posicionamientos e informes | Título de la lista de documentos. | Incidencia internacional → Documentos: título | Ref. incidencia |
+| [Una línea sobre los documentos que hemos presentado — por aprobar] | Bajo el título de los documentos. | Incidencia internacional → Documentos: texto | Ref. incidencia |
+| Llevemos juntas la voz afromexicana | Llamado coral al final de la página. | Incidencia internacional → Llamado: título | Ref. incidencia |
+| [Invitación a apoyar o hacer alianza para la incidencia — por aprobar] | Bajo el título del llamado. | Incidencia internacional → Llamado: texto | Ref. incidencia |
 
 ## Nota
 
@@ -184,11 +253,11 @@ La lista de campos vive en `studio/schemas/textosSitio.json`: si se agrega un te
 | Texto | Dónde aparece | Dónde se edita | Origen |
 |---|---|---|---|
 | Saberes Itinerantes | Pie de página, bajo el nombre. | Pie de página → Lema bajo el logo | Ref. Inicio |
-| Colectiva antirracista y afrofeminista de mujeres afromexicanas. Afropulco y Costa Chica, Guerrero. | Pie de página, bajo el logo. **Imagen para redes:** `public/imagen-redes.png` lleva escrita la frase «Colectiva antirracista y afrofeminista de mujeres afromexicanas»; si cambia, volver a correr `node scripts/imagen-redes.mjs`. | Pie de página → Descripción | Ref. Inicio |
+| Colectiva antirracista y afrofeminista de mujeres afromexicanas. Afropulco y Costa Chica, Guerrero. | Pie de página, bajo el logo. **Imagen para redes: public/imagen-redes.png lleva escrita la frase «Colectiva antirracista y afrofeminista de mujeres afromexicanas»; si cambia, volver a correr node scripts/imagen-redes.mjs.** | Pie de página → Descripción | Ref. Inicio |
 | Sitio | Título de la columna de enlaces. | Pie de página → Columna «Sitio» | Ref. Inicio |
 | Contacto | Título de la columna de contacto. | Pie de página → Columna «Contacto» | Ref. Inicio |
 | Aviso de privacidad | Enlace del pie de página y título de su página. | Pie de página → Aviso de privacidad | Alicia |
-| Colectiva antirracista y afrofeminista de mujeres afromexicanas en Afropulco y la Costa Chica de Guerrero. | Lo que ven buscadores y redes en las páginas que no tienen descripción propia. **Imagen para redes:** `public/imagen-redes.png` lleva escrita la frase «Colectiva antirracista y afrofeminista de mujeres afromexicanas»; si cambia, volver a correr `node scripts/imagen-redes.mjs`. | Pie de página → Descripción para buscadores | Laura (con las palabras de CLAUDE.md) |
+| Colectiva antirracista y afrofeminista de mujeres afromexicanas en Afropulco y la Costa Chica de Guerrero. | Lo que ven buscadores y redes en las páginas que no tienen descripción propia. **Imagen para redes: public/imagen-redes.png lleva escrita la frase «Colectiva antirracista y afrofeminista de mujeres afromexicanas»; si cambia, volver a correr node scripts/imagen-redes.mjs.** | Pie de página → Descripción para buscadores | Laura (con las palabras de CLAUDE.md) |
 
 ## Página no encontrada
 
