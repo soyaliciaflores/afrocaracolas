@@ -1,0 +1,181 @@
+---
+// Tarjeta de campaña. Toda la tarjeta enlaza a su página.
+//   clara: blanca con sombra del color del eje (/campanas).
+//   oscura: negra con sombra blanca, para fondos de color (Inicio y página de eje).
+import ChipEje from './ChipEje.astro';
+import ImagenSanity from './ImagenSanity.astro';
+import Marcador from './Marcador.astro';
+import { anioCampana, colorCampana } from '../lib/campanas';
+import { getTextos, type CampanaResumen } from '../lib/queries';
+
+interface Props {
+  campana: CampanaResumen;
+  variante?: 'clara' | 'oscura';
+  /** Nivel del título según la página. */
+  nivel?: 'h2' | 'h3';
+}
+const { campana: c, variante = 'clara', nivel = 'h3' } = Astro.props;
+const t = (await getTextos()).campanas;
+const { color } = colorCampana(c);
+const Titulo = nivel;
+const anio = anioCampana(c);
+// En la clara, el chip gris dice estado y año; en la oscura, solo el año (como en el Inicio de la referencia).
+const detalle = variante === 'clara' ? [c.estado === 'activa' ? t.activa : t.concluida, anio].filter(Boolean).join(' · ') : anio;
+---
+
+<article class:list={['tarjeta-campana', `tarjeta-campana--${variante}`]} style={`--c-eje: ${color}`}>
+  <div class="foto">
+    {
+      c.imagen ? (
+        <ImagenSanity imagen={c.imagen} proporcion={4 / 3} sizes="(min-width: 1240px) 380px, (min-width: 720px) 45vw, 86vw" anchos={[360, 560, 760, 960]} />
+      ) : (
+        <Marcador
+          texto="Imagen de la campaña: súbela en el Studio"
+          proporcion="4 / 3"
+          fondo={variante === 'clara' ? '#e6e0e7' : 'var(--color-negro-2)'}
+          tinta={variante === 'clara' ? '#3a3245' : 'var(--color-blanco)'}
+        />
+      )
+    }
+  </div>
+  <div class="cuerpo">
+    <ul class="chips" aria-label="Ejes y estado">
+      {
+        c.ejes.map((e) => (
+          <li>
+            <ChipEje eje={e} />
+          </li>
+        ))
+      }
+      {detalle && <li class="chip-detalle">{detalle}</li>}
+    </ul>
+    <Titulo class="nombre">
+      <a href={`/campanas/${c.slug}`}>{c.nombre}</a>
+    </Titulo>
+    {
+      c.resumen ? (
+        <p class="resumen">{c.resumen}</p>
+      ) : (
+        <Marcador
+          texto="Resumen de la campaña: cárgalo en el Studio"
+          fondo={variante === 'clara' ? '#f1eef2' : 'var(--color-negro-2)'}
+          tinta={variante === 'clara' ? 'var(--color-negro)' : 'var(--color-blanco)'}
+        />
+      )
+    }
+    <span class="ver" aria-hidden="true">
+      {t.verCampana}
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 12h14M13 6l6 6-6 6" />
+      </svg>
+    </span>
+  </div>
+</article>
+
+<style>
+  .tarjeta-campana {
+    position: relative;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    margin: 0 10px 10px 0;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .tarjeta-campana--clara {
+    background: var(--color-blanco);
+    color: var(--color-negro);
+    box-shadow: var(--sombra-solida) var(--c-eje);
+    --t-sombra: var(--c-eje);
+    --t-secundario: #3a3245;
+    --t-ver: var(--color-negro);
+  }
+  .tarjeta-campana--oscura {
+    background: var(--color-negro);
+    color: var(--color-blanco);
+    box-shadow: var(--sombra-solida) var(--color-blanco);
+    --t-sombra: var(--color-blanco);
+    --t-secundario: var(--color-gris-texto);
+    --t-ver: var(--color-mango);
+  }
+  .tarjeta-campana:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: 13px 13px 0 var(--t-sombra);
+  }
+  /* El foco se marca en toda la tarjeta. */
+  .tarjeta-campana:has(a:focus-visible) {
+    outline: 3px solid var(--color-foco);
+    outline-offset: 4px;
+  }
+  .tarjeta-campana a:focus-visible {
+    outline: none;
+  }
+  .foto :global(img) {
+    width: 100%;
+    height: auto;
+  }
+  .cuerpo {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: var(--space-5);
+  }
+  .chips {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .chip-detalle {
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.3;
+    padding: 3px 9px;
+    border: 2px solid transparent;
+    border-radius: var(--radius-sm);
+  }
+  .tarjeta-campana--clara .chip-detalle {
+    background: #f1eef2;
+    color: #3a3245;
+  }
+  .tarjeta-campana--oscura .chip-detalle {
+    background: var(--color-blanco);
+    color: var(--color-negro);
+  }
+  .nombre {
+    font-size: clamp(22px, 2.6vw, 26px);
+    line-height: 1.1;
+    hyphens: auto;
+  }
+  .nombre a {
+    color: inherit;
+    text-decoration: none;
+  }
+  /* El enlace cubre toda la tarjeta. */
+  .nombre a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  .tarjeta-campana:hover .nombre a {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .resumen {
+    font-size: var(--font-size-sm);
+    color: var(--t-secundario);
+  }
+  .ver {
+    margin-top: auto;
+    padding-top: var(--space-1);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-weight: 800;
+    font-size: 15px;
+    color: var(--t-ver);
+  }
+</style>

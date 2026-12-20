@@ -1,0 +1,167 @@
+---
+// Campañas en el Inicio: fila de tarjetas que se desplaza con el dedo (scroll-snap) y con flechas.
+// Sin movimiento automático. Hasta 6: destacadas, luego activas, luego las más recientes.
+// Si no hay campañas, la sección no aparece.
+import TarjetaCampana from '../TarjetaCampana.astro';
+import { campanasParaInicio } from '../../lib/campanas';
+import { getTextos, type CampanaResumen } from '../../lib/queries';
+
+interface Props {
+  campanas: CampanaResumen[];
+}
+const lista = campanasParaInicio(Astro.props.campanas);
+const t = (await getTextos()).inicio;
+---
+
+{
+  lista.length > 0 && (
+    <section class="seccion seccion--clara campanas" aria-labelledby="campanas-titulo" data-carrusel>
+      <div class="contenedor">
+        <div class="encabezado">
+          <div class="encabezado-texto">
+            <p class="etiqueta">{t.campanasEtiqueta}</p>
+            <h2 id="campanas-titulo" class="titulo-seccion">
+              {t.campanasTitulo}
+            </h2>
+            <p class="intro">{t.campanasIntro}</p>
+          </div>
+          <div class="controles">
+            <button type="button" class="flecha" data-mover="-1" aria-label="Campañas anteriores" aria-controls="campanas-pista">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M15 18l-6-6 6-6" />
+              </svg>
+            </button>
+            <button type="button" class="flecha flecha--negra" data-mover="1" aria-label="Más campañas" aria-controls="campanas-pista">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 18l6-6-6-6" />
+              </svg>
+            </button>
+            <a class="ver-todas" href="/campanas">
+              {t.campanasVerTodas}
+            </a>
+          </div>
+        </div>
+
+        <ul class="pista" id="campanas-pista" aria-label={t.campanasEtiqueta} data-pista>
+          {lista.map((c) => (
+            <li>
+              <TarjetaCampana campana={c} variante="oscura" />
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}
+
+<script>
+  for (const raiz of document.querySelectorAll<HTMLElement>('[data-carrusel]')) {
+    const pista = raiz.querySelector<HTMLElement>('[data-pista]');
+    const botones = [...raiz.querySelectorAll<HTMLButtonElement>('[data-mover]')];
+    if (!pista) continue;
+
+    // Las flechas se apagan en los extremos y se ocultan si todo cabe en pantalla.
+    const actualizar = () => {
+      const max = pista.scrollWidth - pista.clientWidth;
+      for (const b of botones) {
+        b.hidden = max <= 2;
+        b.disabled = b.dataset.mover === '-1' ? pista.scrollLeft <= 2 : pista.scrollLeft >= max - 2;
+      }
+    };
+
+    for (const b of botones) {
+      b.addEventListener('click', () => {
+        const tarjeta = pista.querySelector<HTMLElement>('li');
+        const paso = tarjeta ? tarjeta.getBoundingClientRect().width + parseFloat(getComputedStyle(pista).columnGap || '0') : pista.clientWidth;
+        const quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        pista.scrollBy({ left: Number(b.dataset.mover) * paso, behavior: quieto ? 'auto' : 'smooth' });
+      });
+    }
+    pista.addEventListener('scroll', actualizar, { passive: true });
+    window.addEventListener('resize', actualizar);
+    actualizar();
+  }
+</script>
+
+<style>
+  .campanas {
+    --s-fondo: var(--color-mango);
+    --s-tinta: var(--color-negro);
+  }
+  .contenedor {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+  }
+  .encabezado {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: var(--space-5);
+  }
+  .encabezado-texto {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    max-width: 720px;
+  }
+  .intro {
+    font-size: 19px;
+  }
+  .controles {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .flecha {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: 2px solid var(--color-negro);
+    border-radius: var(--radius);
+    background: var(--color-blanco);
+    color: var(--color-negro);
+    cursor: pointer;
+  }
+  .flecha--negra {
+    background: var(--color-negro);
+    color: var(--color-blanco);
+  }
+  .flecha:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+  /* Sin JavaScript las flechas no hacen nada: la fila se desplaza con el dedo o la barra. */
+  :global(html:not(.js)) .flecha {
+    display: none;
+  }
+  .ver-todas {
+    margin-left: var(--space-2);
+    font-weight: 800;
+  }
+  .pista {
+    list-style: none;
+    margin: 0 -12px 0 0;
+    padding: 0 12px 16px 0;
+    display: flex;
+    gap: var(--space-5);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-left: 0;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-negro) transparent;
+  }
+  .pista > li {
+    flex: 0 0 min(380px, 86%);
+    scroll-snap-align: start;
+    display: flex;
+  }
+  .pista > li > :global(*) {
+    flex: 1 1 auto;
+  }
+</style>

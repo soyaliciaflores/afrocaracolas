@@ -4,6 +4,7 @@ import Portada from '../components/inicio/Portada.astro';
 import QuienesSomos from '../components/inicio/QuienesSomos.astro';
 import EjesSelector from '../components/inicio/EjesSelector.astro';
 import DesdeTerritorio from '../components/DesdeTerritorio.astro';
+import Campanas from '../components/inicio/Campanas.astro';
 import Donativo from '../components/inicio/Donativo.astro';
 import LineaTiempo from '../components/LineaTiempo.astro';
 import Observatorio from '../components/inicio/Observatorio.astro';
@@ -12,6 +13,7 @@ import logo from '../assets/logo.jpeg';
 import { SITE_TITLE, SITE_URL } from '../consts';
 import {
   getAjustes,
+  getCampanas,
   getEjes,
   getMomentosRecientes,
   getPaginaDona,
@@ -20,13 +22,14 @@ import {
 } from '../lib/queries';
 import { urlImagenRedes } from '../lib/sanity';
 
-const [inicio, ejes, publicaciones, dona, momentos, ajustes] = await Promise.all([
+const [inicio, ejes, publicaciones, dona, momentos, ajustes, campanas] = await Promise.all([
   getPaginaInicio(),
   getEjes(),
   getPublicacionesRedes(4),
   getPaginaDona(),
   getMomentosRecientes(4),
   getAjustes(),
+  getCampanas(),
 ]);
 
 const fotoRedes = inicio?.fotosPortada[0];
@@ -49,6 +52,7 @@ const organizacion = {
   <Portada inicio={inicio} />
   <QuienesSomos inicio={inicio} totalEjes={ejes.length} />
   <EjesSelector ejes={ejes} />
+  <Campanas campanas={campanas} />
   <DesdeTerritorio publicaciones={publicaciones} instagram={ajustes?.redes.instagram} />
   <Donativo dona={dona} />
   <LineaTiempo momentos={momentos} />

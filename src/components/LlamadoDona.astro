@@ -9,10 +9,12 @@ interface Props {
   texto?: string | null;
   /** Ancla para enlazar a la sección, por ejemplo «apoya-eje». */
   id?: string;
+  /** Texto del botón blanco, que lleva a Contacto («Otras formas de apoyar» o «Escríbenos»). */
+  botonSecundario?: string;
 }
 
 const t = (await getTextos()).inicio;
-const { titulo = t.llamadoTitulo, id, texto = t.llamadoTexto } = Astro.props;
+const { titulo = t.llamadoTitulo, id, texto = t.llamadoTexto, botonSecundario = t.llamadoBotonOtras } = Astro.props;
 ---
 
 <section id={id} class="seccion seccion--clara llamado" aria-labelledby="llamado-titulo">
@@ -24,7 +26,7 @@ const { titulo = t.llamadoTitulo, id, texto = t.llamadoTexto } = Astro.props;
     <div class="botones">
       <a class="boton" href="/dona">{t.llamadoBotonDona}</a>
       <a class="boton" href="/contacto" style="--b-fondo: var(--color-blanco); --b-tinta: var(--color-negro)">
-        {t.llamadoBotonOtras}
+        {botonSecundario}
       </a>
     </div>
   </div>
