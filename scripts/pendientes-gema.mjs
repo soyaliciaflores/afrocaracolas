@@ -2,6 +2,7 @@
 // que hay en el contenido publicado de Sanity, agrupadas por página y con dónde se editan en el Studio.
 //
 //   node scripts/pendientes-gema.mjs
+import './lib/errores-seguros.mjs';
 import { writeFileSync } from 'node:fs';
 import { createClient } from '@sanity/client';
 

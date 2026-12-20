@@ -10,6 +10,7 @@
 //
 // Antes de escribir guarda los documentos completos en respaldos/ (fuera de git).
 
+import './lib/errores-seguros.mjs';
 import { randomUUID } from 'node:crypto';
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';

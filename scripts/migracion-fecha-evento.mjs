@@ -6,6 +6,7 @@
 // Copia a `fechaEvento` (date, sin hora) el día de `publishedAt` en hora de México,
 // en las notas que todavía no tienen fechaEvento. Incluye borradores. No toca nada más.
 
+import './lib/errores-seguros.mjs';
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { createClient } from '@sanity/client';

@@ -8,6 +8,7 @@
 // Usa SANITY_WRITE_TOKEN de .env.local. Se puede correr varias veces: los documentos tienen
 // _id fijo (no se duplican) y, sin --forzar, solo se llenan los campos vacíos.
 
+import './lib/errores-seguros.mjs';
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';

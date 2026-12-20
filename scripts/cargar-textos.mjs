@@ -12,6 +12,7 @@
 // - Campo con otro texto → se reemplaza solo si lo cargó un script nuestro. Si el documento lo editó
 //   Alicia a mano en el Studio (PROTEGIDOS o historial con otra autoría), se deja y se reporta.
 // - Si un documento tiene un borrador abierto en el Studio, no se toca (se reporta).
+import './lib/errores-seguros.mjs';
 import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createClient } from '@sanity/client';

@@ -6,6 +6,7 @@
 //
 // Incluye el borrador si existe. Solo llena organismo y foro si están vacíos. Se puede volver a correr.
 
+import './lib/errores-seguros.mjs';
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { createClient } from '@sanity/client';

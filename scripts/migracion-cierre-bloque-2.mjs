@@ -8,6 +8,7 @@
 // 2. ajustesSitio: vacía la leyenda de donataria.
 // 3. paginaDona: vacía porQueDonar y usos (la colectiva escribirá textos nuevos).
 
+import './lib/errores-seguros.mjs';
 import { existsSync } from 'node:fs';
 import { isDeepStrictEqual } from 'node:util';
 import { fileURLToPath } from 'node:url';

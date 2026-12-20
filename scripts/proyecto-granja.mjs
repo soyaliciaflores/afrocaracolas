@@ -5,6 +5,7 @@
 //
 // Se puede volver a correr: si el proyecto ya existe, solo llena los campos vacíos y avisa de los que
 // tengan otro texto (no los reemplaza). Desde, Con quién, Cifras, Qué falta y fotos quedan vacíos.
+import './lib/errores-seguros.mjs';
 import { createHash } from 'node:crypto';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { createClient } from '@sanity/client';
@@ -95,9 +96,5 @@ await client
   .transaction()
   .createIfNotExists({ _id: ID, _type: 'proyecto' })
   .patch(ID, (p) => p.set(llenar))
-  .commit()
-  .catch((e) => {
-    console.log('Error al escribir:', e.statusCode ?? e.code ?? 'desconocido');
-    process.exit(1);
-  });
+  .commit();
 console.log('Listo.');
