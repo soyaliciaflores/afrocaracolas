@@ -251,6 +251,10 @@ Para agregar un texto: súmalo a `studio/schemas/textosSitio.json`, corre `npm r
 | Índice de Armonización Constitucional Afromexicana (IACA) | Título de la portada del Observatorio y de su sección en el Inicio (primera vez que se nombra en cada página). | Observatorio → Nombre completo del índice | textos-propuesta.md (propuesta, por aprobar) |
 | ¿Qué tanto han avanzado las constituciones de los 32 estados en reconocer a los pueblos y comunidades afromexicanas y sus derechos? Publicaremos el índice con los resultados por entidad. | Bajo el nombre del índice (Observatorio e Inicio). También es la descripción para buscadores. | Observatorio → Pregunta | textos-propuesta.md (propuesta, por aprobar) |
 | ¿Qué será el Observatorio? | Título de la segunda sección del Observatorio. | Observatorio → Título sobre el párrafo | Laura |
+| Lo que medimos | Observatorio, sobre las tarjetas numeradas de «Lo que medimos». | Observatorio → Título de las variables | textos-propuesta.md (propuesta, por aprobar) |
+| Cómo se calcula | Observatorio, sobre «Cómo se calcula». | Observatorio → Título del cálculo | textos-propuesta.md (propuesta, por aprobar) |
+| Semáforo | Observatorio, sobre los cuatro niveles del índice. | Observatorio → Título del semáforo | textos-propuesta.md (propuesta, por aprobar) |
+| Qué viene en 2027 | Observatorio, sobre «Qué viene». | Observatorio → Título de lo que viene | textos-propuesta.md (propuesta, por aprobar) |
 | Parte del eje | Antes del enlace al eje Investigación afrocentrada (Observatorio e Inicio). | Observatorio → «Parte del eje» | Ref. Inicio |
 
 ## Pie de página
@@ -269,5 +273,6 @@ Para agregar un texto: súmalo a `studio/schemas/textosSitio.json`, corre `npm r
 | Texto | Dónde aparece | Dónde se edita | Origen |
 |---|---|---|---|
 | No encontramos esta página | Página que aparece cuando una dirección no existe (404). | Página no encontrada → Título | Alicia |
+| La dirección que buscas no existe o cambió de lugar. | Página 404, debajo del título. | Página no encontrada → Frase bajo el título | textos-propuesta.md (propuesta, por aprobar) |
 | Ir al Inicio | Página 404. | Página no encontrada → Botón al Inicio | Laura |
 | Ver los ejes de trabajo | Página 404. | Página no encontrada → Botón a los ejes | Laura |

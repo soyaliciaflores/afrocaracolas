@@ -15,7 +15,7 @@ const client = createClient({
 });
 const catalogo = (await import('../studio/schemas/textosSitio.json', { with: { type: 'json' } })).default;
 
-const docs = await client.fetch(`*[_type in ["textosSitio","paginaInicio","paginaNosotras","paginaDona","ajustesSitio","eje","proyecto","nota","campana","integrante"]]{
+const docs = await client.fetch(`*[_type in ["textosSitio","paginaInicio","paginaNosotras","paginaDona","paginaObservatorio","ajustesSitio","eje","proyecto","nota","campana","integrante"]]{
   ..., "ejeSlug": eje->slug.current, "ejeNombre": eje->nombre.es
 }`);
 
@@ -29,6 +29,8 @@ const CAMPOS = {
   comoEmpezamos: 'Cómo empezamos', fraseCierre: 'Frase de cierre', porQueDonar: '¿Por qué donar?',
   usos: '¿En qué usamos tu donativo?', otrasFormas: 'Otras formas de apoyar', preguntasFrecuentes: 'Preguntas frecuentes',
   avisoPrivacidad: 'Aviso de privacidad', textoContacto: 'Texto de bienvenida de Contacto',
+  textoDonativo: 'Tu donativo en territorio: texto', queSera: '¿Qué será el Observatorio?', variables: 'Lo que medimos',
+  comoSeCalcula: 'Cómo se calcula', semaforo: 'Semáforo', queViene: 'Qué viene', contacto: 'Contacto',
   tituloPortada: 'Título de la portada', subtituloPortada: 'Subtítulo de la portada', fraseQuienesSomos: 'Frase de «Quiénes somos»',
 };
 
@@ -39,6 +41,7 @@ function ubicar(d) {
     case 'paginaInicio': return ['Inicio (/)', 'Página de Inicio'];
     case 'paginaNosotras': return ['Nosotras (/nosotras)', 'Página Nosotras'];
     case 'paginaDona': return ['Dona (/dona)', 'Página Dona'];
+    case 'paginaObservatorio': return ['Observatorio (/observatorio)', 'Página Observatorio'];
     case 'ajustesSitio': return ['Contacto y aviso de privacidad', 'Ajustes del sitio'];
     case 'eje': return [`Eje ${n(d.nombre)} (/ejes/${d.slug?.current})`, `Ejes → ${n(d.nombre)}`];
     case 'proyecto': return [`Proyecto ${n(d.nombre)} (/ejes/${d.ejeSlug}/${d.slug?.current})`, `Proyectos → ${n(d.nombre)}`];
@@ -90,7 +93,8 @@ for (const [pagina, lista] of grupos) {
 md += `## Por confirmar que no se ve en el sitio\n\nEstos datos también están pendientes, pero sus campos son opcionales y quedaron vacíos para que el sitio los oculte:\n\n`;
 md += [
   'Proyectos: fecha de inicio («Desde») y «Con quién» de Jurismemoria; lugar, fechas y aliadas de Agenda Política, Cartilla, Afroemprendimiento e investigación de salud (Otis).',
-  'IACA: «Con quién» (lo llena Alicia cuando el equipo confirme), si se publica el contacto de Daniela y el mes de publicación del observatorio en 2027.',
+  'IACA: «Con quién» (lo llena Alicia cuando el equipo confirme).',
+  'Observatorio: si se publica el contacto de Daniela (campo «Contacto», opcional) y, si el equipo quiere, un texto corto para cada nivel del semáforo.',
   'Incidencia: lugar, país, fecha y documento de la participación ante el Grupo de Trabajo de Expertos de la ONU, y las participaciones en el Foro Permanente.',
   'Campaña «Las mujeres afromexicanas somos»: lugar, con quién, hashtag, y nombre o descripción de cada retrato.',
   'Campaña contra el cambio climático: todos sus datos e imágenes.',

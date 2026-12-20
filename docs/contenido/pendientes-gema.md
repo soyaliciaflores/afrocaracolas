@@ -2,7 +2,7 @@
 
 Generado el 20 de diciembre de 2026 con `node scripts/pendientes-gema.mjs` a partir del contenido publicado en Sanity.
 
-Son las **16 marcas** «[Por confirmar…]» que hoy se ven en el sitio. Cada una dice qué falta y dónde se edita en el Studio (https://afrocaracolas.sanity.studio). Cuando Gema responda, se reemplaza la marca por el texto y se publica.
+Son las **18 marcas** «[Por confirmar…]» que hoy se ven en el sitio. Cada una dice qué falta y dónde se edita en el Studio (https://afrocaracolas.sanity.studio). Cuando Gema responda, se reemplaza la marca por el texto y se publica.
 
 ## Contacto y aviso de privacidad
 
@@ -43,6 +43,18 @@ Son las **16 marcas** «[Por confirmar…]» que hoy se ven en el sitio. Cada un
 | --- | --- |
 | [Por confirmar con Gema: qué se trabajó ese día] | Notas y momentos → Nuestra primera Asamblea-Tallercita → Contenido |
 
+## Inicio (/)
+
+| Qué falta | Dónde se edita |
+| --- | --- |
+| [Por confirmar con Gema: en qué se usan los donativos] | Página de Inicio → Tu donativo en territorio: texto |
+
+## Observatorio (/observatorio)
+
+| Qué falta | Dónde se edita |
+| --- | --- |
+| [Por confirmar con el equipo: mes de publicación en 2027] | Página Observatorio → Qué viene |
+
 ## Proyecto Afroemprendimiento (/ejes/autonomia-economica/afroemprendimiento)
 
 | Qué falta | Dónde se edita |
@@ -80,7 +92,8 @@ Son las **16 marcas** «[Por confirmar…]» que hoy se ven en el sitio. Cada un
 Estos datos también están pendientes, pero sus campos son opcionales y quedaron vacíos para que el sitio los oculte:
 
 - Proyectos: fecha de inicio («Desde») y «Con quién» de Jurismemoria; lugar, fechas y aliadas de Agenda Política, Cartilla, Afroemprendimiento e investigación de salud (Otis).
-- IACA: «Con quién» (lo llena Alicia cuando el equipo confirme), si se publica el contacto de Daniela y el mes de publicación del observatorio en 2027.
+- IACA: «Con quién» (lo llena Alicia cuando el equipo confirme).
+- Observatorio: si se publica el contacto de Daniela (campo «Contacto», opcional) y, si el equipo quiere, un texto corto para cada nivel del semáforo.
 - Incidencia: lugar, país, fecha y documento de la participación ante el Grupo de Trabajo de Expertos de la ONU, y las participaciones en el Foro Permanente.
 - Campaña «Las mujeres afromexicanas somos»: lugar, con quién, hashtag, y nombre o descripción de cada retrato.
 - Campaña contra el cambio climático: todos sus datos e imágenes.
