@@ -8,9 +8,11 @@ import LlamadoDona from '../../../components/LlamadoDona.astro';
 import Marcador from '../../../components/Marcador.astro';
 import OtrosEjes from '../../../components/OtrosEjes.astro';
 import RutaNavegacion from '../../../components/RutaNavegacion.astro';
+import TarjetaCampana from '../../../components/TarjetaCampana.astro';
 import TarjetaProyecto from '../../../components/TarjetaProyecto.astro';
 import TextoEnriquecido from '../../../components/TextoEnriquecido.astro';
 import { colorEje } from '../../../data/ejes';
+import { campanasParaLista } from '../../../lib/campanas';
 import { cuantosProyectos, rellenar } from '../../../lib/formato';
 import { getAjustes, getEje, getEjes, getTextos, type EjeResumen } from '../../../lib/queries';
 import { urlImagenRedes } from '../../../lib/sanity';
@@ -146,6 +148,28 @@ const frase = eje.fraseDestacada?.texto ? eje.fraseDestacada : undefined;
         instagram={ajustes?.redes.instagram}
         titulo={t.territorioTitulo}
       />
+    )
+  }
+
+  {
+    eje.campanas.length > 0 && (
+      <section class="seccion seccion--clara campanas" aria-labelledby="campanas-titulo">
+        <div class="contenedor">
+          <div class="encabezado">
+            <p class="etiqueta">{t.campanasEtiqueta}</p>
+            <h2 id="campanas-titulo" class="titulo-seccion">
+              {t.campanasTitulo}
+            </h2>
+          </div>
+          <ul>
+            {campanasParaLista(eje.campanas).map((c) => (
+              <li>
+                <TarjetaCampana campana={c} variante="oscura" />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
     )
   }
 
@@ -335,6 +359,34 @@ const frase = eje.fraseDestacada?.texto ? eje.fraseDestacada : undefined;
     display: flex;
   }
   .proyectos li > :global(*) {
+    flex: 1 1 auto;
+  }
+
+  /* Campañas del eje: sección mango con tarjetas negras, como en el Inicio. */
+  .campanas {
+    --s-fondo: var(--color-mango);
+    --s-tinta: var(--color-negro);
+  }
+  .campanas > .contenedor {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-7);
+  }
+  .campanas .encabezado .etiqueta {
+    color: var(--color-negro);
+  }
+  .campanas ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr));
+    gap: var(--space-6);
+  }
+  .campanas li {
+    display: flex;
+  }
+  .campanas li > :global(*) {
     flex: 1 1 auto;
   }
 
