@@ -3,6 +3,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ChipEje from '../../components/ChipEje.astro';
 import IconoRed from '../../components/IconoRed.astro';
+import VisorFotos from '../../components/VisorFotos.astro';
 import ImagenSanity from '../../components/ImagenSanity.astro';
 import ListaDescargables from '../../components/ListaDescargables.astro';
 import LlamadoDona from '../../components/LlamadoDona.astro';
@@ -13,7 +14,7 @@ import { NAV_LINKS } from '../../consts';
 import { anioCampana, colorCampana, cuandoCampana, NOMBRES_REDES, otrasCampanas } from '../../lib/campanas';
 import { rellenar } from '../../lib/formato';
 import { getCampana, getCampanas, getTextos, type CampanaResumen } from '../../lib/queries';
-import { urlImagenRedes } from '../../lib/sanity';
+import { urlImagen, urlImagenRedes } from '../../lib/sanity';
 
 export async function getStaticPaths() {
   const campanas = await getCampanas();
@@ -161,17 +162,21 @@ const TONOS_CIFRAS = [
               {t.piezasTitulo}
             </h2>
           </div>
-          <ul>
+          <ul data-visor>
             {c.piezas.map((img) => (
               <li>
                 <figure>
-                  <ImagenSanity imagen={img} proporcion={4 / 5} sizes="(min-width: 1240px) 290px, (min-width: 720px) 45vw, 100vw" anchos={[300, 480, 640, 900]} />
+                  <a href={urlImagen(img, 1600)} data-visor-foto data-alt={img.alt ?? ""} data-pie={img.pie ?? ""}>
+                    <ImagenSanity imagen={img} proporcion={4 / 5} sizes="(min-width: 1240px) 290px, (min-width: 720px) 45vw, 100vw" anchos={[300, 480, 640, 900]} />
+                    <span class="sr-only">{t.fotoAmpliar}</span>
+                  </a>
                   {img.pie && <figcaption>{img.pie}</figcaption>}
                 </figure>
               </li>
             ))}
           </ul>
         </div>
+        <VisorFotos cerrar={t.fotoCerrar} anterior={t.fotoAnterior} siguiente={t.fotoSiguiente} contador={t.fotoContador} />
       </section>
     )
   }
@@ -450,6 +455,13 @@ const TONOS_CIFRAS = [
     display: flex;
     flex-direction: column;
     gap: var(--space-2);
+  }
+  .piezas a {
+    display: block;
+    cursor: zoom-in;
+  }
+  .piezas a:hover :global(img) {
+    filter: brightness(1.08);
   }
   .piezas :global(img) {
     width: 100%;

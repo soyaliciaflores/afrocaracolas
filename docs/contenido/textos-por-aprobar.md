@@ -142,8 +142,13 @@ Para agregar un texto: súmalo a `studio/schemas/textosSitio.json`, corre `npm r
 | Con quién | Dato de la ficha. | Campañas → Ficha: «Con quién» | Ref. campaña |
 | Hashtag | Dato de la ficha. | Campañas → Ficha: «Hashtag» | Ref. campaña |
 | Apoya esta campaña | Botón coral de la ficha. | Campañas → Ficha: botón | Ref. campaña |
-| Piezas de la campaña | Sobre el título de las piezas (solo si hay piezas). | Campañas → Piezas: etiqueta | Ref. campaña |
-| Carteles, videos y materiales | Título de las piezas. | Campañas → Piezas: título | Ref. campaña |
+| Galería | Sobre el título de las fotos de la campaña (solo si hay fotos). | Campañas → Fotos: etiqueta | Laura (antes «Piezas de la campaña») |
+| Fotos de la campaña | Título de las fotos de la campaña. | Campañas → Fotos: título | Pedido de Alicia (antes «Carteles, videos y materiales») |
+| Ver foto grande | Lo lee el lector de pantalla en cada foto de la cuadrícula. | Campañas → Fotos: ver grande | Laura (visor de fotos) |
+| Cerrar | Botón para cerrar la foto grande. | Campañas → Visor: cerrar | Laura (visor de fotos) |
+| Foto anterior | Botón de flecha (lo lee el lector de pantalla). | Campañas → Visor: anterior | Laura (visor de fotos) |
+| Foto siguiente | Botón de flecha (lo lee el lector de pantalla). | Campañas → Visor: siguiente | Laura (visor de fotos) |
+| Foto {numero} de {total} | En la foto grande. {numero} y {total} se cambian por los números. | Campañas → Visor: contador | Laura (visor de fotos) |
 | Descargables | Sobre los archivos de la campaña (solo si hay). | Campañas → Descargables: título | Ref. campaña |
 | Comparte la campaña | Sección para compartir la campaña. | Campañas → Comparte: título | Ref. campaña |
 | Usa {hashtag} y etiqueta a @afrocaracolas. | Bajo el título, solo si la campaña tiene hashtag. {hashtag} se cambia por el hashtag. | Campañas → Comparte: texto | Ref. campaña |
