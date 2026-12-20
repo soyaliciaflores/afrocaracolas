@@ -31,3 +31,6 @@ studio/dist/
 
 # Respaldos de Sanity antes de migraciones (no se suben)
 respaldos/
+
+# Capturas de revisión (locales, no se suben)
+capturas/
