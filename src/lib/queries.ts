@@ -408,7 +408,7 @@ export function getEje(slug: string, lang: Lang = 'es') {
       ${galeria},
       "momentos": *[_type == "nota" && enLineaDelTiempo == true && ^._id in ejes[]._ref && defined(${fechaNota})] | ${ordenAsc} ${notaResumen},
       "publicaciones": *[${publicacionVisible} && ^._id in ejes[]._ref] | order(fecha desc)[0...8] ${publicacion},
-      "campanas": *[_type == "campana" && defined(slug.current) && ^._id in ejes[]._ref] | order(fechaInicio desc) ${campanaResumen}
+      "campanas": *[_type == "campana" && defined(slug.current) && defined(nombre) && ^._id in ejes[]._ref] | order(fechaInicio desc) ${campanaResumen}
     }`,
     { slug, lang },
   );
@@ -579,7 +579,7 @@ export function getPaginaDona(lang: Lang = 'es') {
 
 /** Todas las campañas, de la más reciente a la más antigua (el orden de cada página se arma en lib/campanas). */
 export function getCampanas(lang: Lang = 'es') {
-  return fetch<CampanaResumen[]>(`*[_type == "campana" && defined(slug.current)] | order(fechaInicio desc) ${campanaResumen}`, { lang });
+  return fetch<CampanaResumen[]>(`*[_type == "campana" && defined(slug.current) && defined(nombre)] | order(fechaInicio desc) ${campanaResumen}`, { lang });
 }
 
 /** Una campaña completa (/campanas/[slug]). */

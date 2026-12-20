@@ -4,7 +4,11 @@ import { createImageUrlBuilder, type ImageUrlBuilder, type SanityImageSource } f
 let _client: SanityClient | null = null;
 let _builder: ImageUrlBuilder | null = null;
 
-/** Cliente de solo lectura por el CDN: solo ve contenido publicado y no necesita token. */
+/**
+ * Cliente de solo lectura: solo ve contenido publicado y no necesita token.
+ * Sin CDN (useCdn: false): el build corre justo después de publicar en el Studio y la CDN
+ * puede devolver por unos minutos una respuesta vieja; la API directa siempre trae lo último.
+ */
 export function getSanityClient(): SanityClient {
   if (!_client) {
     const projectId = import.meta.env.SANITY_PROJECT_ID;
@@ -16,7 +20,7 @@ export function getSanityClient(): SanityClient {
       projectId,
       dataset,
       apiVersion: '2024-06-01',
-      useCdn: true,
+      useCdn: false,
       perspective: 'published',
     });
   }
