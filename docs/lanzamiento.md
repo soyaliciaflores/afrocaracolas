@@ -104,7 +104,7 @@ El reenvío de Namecheap es gratis y solo funciona con **Namecheap BasicDNS**, p
    - **Forward to:** `[el Gmail que indique Alicia]`
 3. Prueba: desde otra cuenta de correo, escribe a contacto@afrocaracolas.org. Si no llega en unos minutos, revisa la carpeta de Spam del Gmail.
 4. Las respuestas saldrán desde el Gmail, no desde contacto@: el reenvío gratuito solo recibe.
-5. Cuando funcione, carga `contacto@afrocaracolas.org` en Studio → **Ajustes del sitio → Correo de contacto**. El sitio nuevo lo muestra en Contacto y en el pie de página. No lo cargues antes de probar que llega.
+5. `contacto@afrocaracolas.org` ya está cargado en Studio → **Ajustes del sitio → Correo de contacto** (Bloque 8) y el sitio nuevo lo muestra en Contacto y en el pie de página. Antes de cambiar el dominio hay que confirmar que llega: ver el paso bloqueante de la Fase 2.
 
 ---
 
@@ -132,6 +132,14 @@ Al terminar esta fase, afrocaracolas.org muestra el sitio nuevo desde Vercel. Ca
    - Sanity (https://www.sanity.io/manage → proyecto → **API → Webhooks**): abre el webhook que ya existe, cambia la URL por la nueva y guarda.
    - De regreso en Vercel, borra el Deploy Hook viejo de `rediseno`.
 5. Prueba el hook: cambia una coma en Studio → **Textos del sitio**, publica y revisa que en 1–2 minutos haya un despliegue nuevo de `main` en Vercel. Luego regresa la coma.
+
+## Paso bloqueante · Probar el correo de contacto
+
+**Quién:** Alicia. **Tarda:** 5 minutos. **No sigas con 2c ni 2d hasta que esto funcione.**
+
+1. Desde una cuenta que no sea el Gmail de destino, envía un correo de prueba a contacto@afrocaracolas.org.
+2. Confirma que llega al Gmail de destino (revisa también Spam).
+3. **Si no llega (plan B):** en Studio → **Ajustes del sitio → Correo de contacto**, cambia `contacto@afrocaracolas.org` por el Gmail directo y publica. En 1–2 minutos el sitio muestra el Gmail en Contacto y en el pie de página. Después se revisa el reenvío del paso 1e con calma.
 
 ## 2c. Agregar los dominios en Vercel
 
